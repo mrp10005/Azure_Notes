@@ -32,8 +32,10 @@
 2. The modern azure RAG masterclass
     * https://www.youtube.com/watch?v=rD9WSxaV72o
         * **Might need to look more into Foundry ~2:50 he mentioned it**
+        * He doesn't write any code. He uses Microsoft Foundry. IDK how a client would use it in prod.
         * Classic search is good - but he doesn't do any code
         * (19:00): Agentic Retrieval aka Foundry IQ
+        * ~27:00 Azure pricing calculator to figure out how much things will cost
 3. Azure AI Agents with SharePoint: The complete Rag Setup
     * https://www.youtube.com/watch?v=tPhkwzdJL4c
 4. How to build an azure AI agent from Scratch (Email Reminder Agent)
