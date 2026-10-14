@@ -1,0 +1,5 @@
+azure-identity>=1.19.0
+azure-search-documents>=11.7.0b1
+azure-ai-projects>=2.0.0
+requests>=2.32.0
+python-dotenv>=1.0.1
