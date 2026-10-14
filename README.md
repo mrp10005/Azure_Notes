@@ -23,3 +23,42 @@
 
 6. How to Create Azure Container App
     * https://www.youtube.com/watch?v=_s0gxKuz9g0
+    * Didn't start
+
+# videos I should look into:
+## NOTE: HE HAS MASTERCLASSES BUT THEY'RE SEVERAL HOURS
+1. Build an Agentic Rag with Azure aI Search and Microfot Foundry
+    * https://www.youtube.com/watch?v=xXTuxKdzZrI
+2. The modern azure RAG masterclass
+    * https://www.youtube.com/watch?v=rD9WSxaV72o
+3. Azure AI Agents with SharePoint: The complete Rag Setup
+    * https://www.youtube.com/watch?v=tPhkwzdJL4c
+4. How to build an azure AI agent from Scratch (Email Reminder Agent)
+    * https://www.youtube.com/watch?v=t63cMt-mrnM
+5. How to do full text searh in azure ai
+    * https://www.youtube.com/watch?v=QwtscT6FwA8
+6. Microsoft Foundry from Scratch: Build a Multi-Agent Orchestrator Step by Step
+    * https://www.youtube.com/watch?v=quBnLAtyevc
+7. Build a Complete Azure Portfolio Website + 3 Project & Contact Page
+    * https://www.youtube.com/watch?v=F-P7stkNx0M
+    * 3 hours
+8. Complete Azure API Management Masterclass! | Beginner to Expert!
+    * https://www.youtube.com/watch?v=MdIsc38YruM
+    * 2 hours
+9. Complete Azure AI Search Masterclass! | Beginner to Expert!
+    * https://www.youtube.com/watch?v=yu4M7OKjnR4
+    * 1 hour 30 minutes
+4. How to use OpenAI in Azure API Management
+    * https://www.youtube.com/watch?v=mScryOtyMLM
+5. How to create AI Model deployment
+    * https://www.youtube.com/watch?v=LLO0lOufbwc
+6. how to use Microsoft Foundry - portal demo
+    * https://www.youtube.com/watch?v=9txdxa6hp7w
+7. How to create an azure management group in 2 minutes
+    * https://www.youtube.com/watch?v=-aBTmu8sSwQ
+8. How to create an azure resource grup - 1 minute
+    * https://www.youtube.com/watch?v=ChkX5J-u3KI
+9. Build an AI Agent from Scratch using microsoft foundry
+    * https://www.youtube.com/watch?v=wL8H0RySf6I
+10. This missing step after building AI Agents
+    * https://www.youtube.com/watch?v=Ar8lC6Qma0o
