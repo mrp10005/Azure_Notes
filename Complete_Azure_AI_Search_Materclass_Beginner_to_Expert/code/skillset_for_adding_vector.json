@@ -1,0 +1,59 @@
+{
+  "name": "frankies-bakery-with-vector-skillset",
+  "description": "This is the skill set to vectorize data for Frankie's Bakery Product Catalog.",
+  "skills": [
+    {
+      "@odata.type": "#Microsoft.Skills.Text.MergeSkill",
+      "name": "mergeText",
+      "description": "Merge things for embedding",
+      "context": "/document",
+      "insertPreTag": " ",
+      "insertPostTag": " ",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/description",
+          "inputs": []
+        },
+        {
+          "name": "itemsToInsert",
+          "source": "/document/tags",
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mergedText",
+          "targetName": "combined_text"
+        }
+      ]
+    },
+    {
+      "@odata.type": "#Microsoft.Skills.Text.AzureOpenAIEmbeddingSkill",
+      "name": "#2",
+      "description": "Skill to generate embeddings via Azure OpenAI",
+      "context": "/document",
+      "resourceUri": "https://<aifoundry-resource-name>.cognitiveservices.azure.com",
+      "deploymentId": "<embedding-deployment-name>",
+      "dimensions": 1024,
+      "modelName": "<embedding-model-name>",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/combined_text",
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "embedding",
+          "targetName": "embedding"
+        }
+      ]
+    }
+  ],
+  "cognitiveServices": {
+    "@odata.type": "#Microsoft.Azure.Search.CognitiveServicesByKey",
+    "key": "<cognitive-services-key-for-ai-foundry-resource>"
+  }
+}
