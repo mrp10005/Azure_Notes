@@ -27,6 +27,22 @@
 
 # videos I should look into:
 ## NOTE: HE HAS MASTERCLASSES BUT THEY'RE SEVERAL HOURS
+1. Azure AI Agents with SharePoint: The complete Rag Setup
+    * https://www.youtube.com/watch?v=tPhkwzdJL4c
+    * **This has code**
+        * Already started
+2. Complete Azure AI Search Masterclass! | Beginner to Expert!
+    * https://www.youtube.com/watch?v=yu4M7OKjnR4
+    * 1 hour 30 minutes
+    * **this has code**
+3. How to build an Azure AI Agent from Scratch (Email Reminder Agent) - (Azure Deep Dive)
+    * https://www.youtube.com/watch?v=t63cMt-mrnM
+    * **This has code**
+        * **and I can see he has "Create the Web app" at 18:44**
+4. How to Build a Microsoft Teams AI Agent Step-by-Step with Microsoft Foundry
+    * https://www.youtube.com/watch?v=Aq2BfJeJFJI
+    * **This has code**
+___
 1. Build an Agentic Rag with Azure aI Search and Microfot Foundry
     * https://www.youtube.com/watch?v=xXTuxKdzZrI
 2. The modern azure RAG masterclass
@@ -36,23 +52,18 @@
         * Classic search is good - but he doesn't do any code
         * (19:00): Agentic Retrieval aka Foundry IQ
         * ~27:00 Azure pricing calculator to figure out how much things will cost
-3. Azure AI Agents with SharePoint: The complete Rag Setup
-    * https://www.youtube.com/watch?v=tPhkwzdJL4c
-4. How to build an azure AI agent from Scratch (Email Reminder Agent)
-    * https://www.youtube.com/watch?v=t63cMt-mrnM
+
 5. How to do full text searh in azure ai
     * https://www.youtube.com/watch?v=QwtscT6FwA8
 6. Microsoft Foundry from Scratch: Build a Multi-Agent Orchestrator Step by Step
     * https://www.youtube.com/watch?v=quBnLAtyevc
+    * **no code just in foundry**
 7. Build a Complete Azure Portfolio Website + 3 Project & Contact Page
     * https://www.youtube.com/watch?v=F-P7stkNx0M
     * 3 hours
 8. Complete Azure API Management Masterclass! | Beginner to Expert!
     * https://www.youtube.com/watch?v=MdIsc38YruM
     * 2 hours
-9. Complete Azure AI Search Masterclass! | Beginner to Expert!
-    * https://www.youtube.com/watch?v=yu4M7OKjnR4
-    * 1 hour 30 minutes
 4. How to use OpenAI in Azure API Management
     * https://www.youtube.com/watch?v=mScryOtyMLM
 5. How to create AI Model deployment
