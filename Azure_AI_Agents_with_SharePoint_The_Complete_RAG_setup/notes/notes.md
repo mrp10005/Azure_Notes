@@ -1,7 +1,11 @@
+# I'm at 1:50
+
+
 https://www.youtube.com/watch?v=tPhkwzdJL4c
+* Azure AI Agent that uses RAG to connect to SharePoint Data
 
 ### Three ways to use SharePoint with an agent
-1. Foundryy SharePoint tool
+1. Foundry SharePoint tool
     * Tool the agent calls directly
     * Queries SharePoint live
     * Nothing to build or refresh
