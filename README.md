@@ -24,6 +24,11 @@
 6. How to Create Azure Container App
     * https://www.youtube.com/watch?v=_s0gxKuz9g0
     * Didn't start
+7. What is Azure AI Foundry? (Now Microsoft Foundry) | 1 Minute Overview
+    * https://www.youtube.com/watch?v=vgB1myP5lGk
+8. How to use Microsoft Foundry? | Portal Demo
+    * https://www.youtube.com/watch?v=9txdxa6hp7w&t=2s
+    * **Good high level overview**
 
 # videos I should look into:
 ## NOTE: HE HAS MASTERCLASSES BUT THEY'RE SEVERAL HOURS
