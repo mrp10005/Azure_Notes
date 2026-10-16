@@ -97,30 +97,56 @@ https://www.youtube.com/watch?v=tPhkwzdJL4c
 ![Agents_w_Sharepoint_demo](../images/Agents_w_Sharepoint_demo.png "Agents_w_Sharepoint_demo")
 15. Image below, he went very quickly to this screen after (13). He went to the Microsoft Foundry Portal from the Azure Portal. He Selected "Build" in the top right
 ![Agents_w_Sharepoint_Foundry_Portal](../images/Agents_w_Sharepoint_Foundry_Portal.png "Agents_w_Sharepoint_Foundry_Portal")
+16. Image below, After clicking "Build" it brought up this screen. We're going to deploy a couple models here. He clicked "Models" in the top left
+![Agents_w_Sharepoint_Foundry_Models](../images/Agents_w_Sharepoint_Foundry_Models.png "Agents_w_Sharepoint_Foundry_Models")
+17. Image below, In (16) he clicked "deploy base model" in the top right which brought us to the screen below
+![Agents_w_Sharepoint_Foundry_Models_search](../images/Agents_w_Sharepoint_Foundry_Models_search.png "Agents_w_Sharepoint_Foundry_Models_search")
+18. Image below, in 17 he searched "text-embedding-3-large" and it brought up this page. The embedding model is what's used to take data and create a vector representation so the data can be quickly searched for across AI Search w/in an index. LLMs allow us to take advantage of this when we're searching through text (that's converted to high dimensional vectors using things like text-embedding-3-large). Also used when we query our AI Search. It will convert our query to the same vector representation so it can be searched using the vector search to find the most relevant answers for us when it gives us back our data from AI Search
+* He then clicked, "Deploy" in the top right and selected "Default settings"
+![Agents_w_Sharepoint_Create_Foundry_text_embedding](../images/Agents_w_Sharepoint_Create_Foundry_text_embedding.png "Agents_w_Sharepoint_Create_Foundry_text_embedding")
+19. Image below, he than said "While we're in here" so I'm not exactly sure where this page is, maybe it's just from the loading. He selected the Endpoint so he could add it to the environment variables.
+![Agents_w_Sharepoint_Foundry_text_embedding_details](../images/Agents_w_Sharepoint_Foundry_text_embedding_details.png "Agents_w_Sharepoint_Foundry_text_embedding_details")
+
+#### (18:00) He's updating the .env with the text embedding endpoint
+FOUNDRY_CHAT_DEPLOYMENT=gpt-5.4-mini
+FOUNDRY_EMBEDDING_DEPLOYMENT=text-embedding-3-large
+FOUNDRY_EMBEDDING_MODEL=text-embedding-3-large
+
+* He also updated the foundry resouce
+AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azure.com
+
+* In the image below, he got the Foundry API Key and the project endpoint
+![Agents_w_Sharepoint_Create_Foundry_API_Key](../images/Agents_w_Sharepoint_Create_Foundry_API_Key.png "Agents_w_Sharepoint_Create_Foundry_API_Key")
+
+* He updated the FOUNDRY_PROJECT_ENDPOINT
+
+* He then went back to Microsoft Foundry and clicked "Models" in the top left while talking about the LLM (gpt-5.4-mini). The LLM is the brain
+![Agents_w_Sharepoint_Foundry_Models2](../images/Agents_w_Sharepoint_Foundry_Models2.png "Agents_w_Sharepoint_Foundry_Models2")
+
+* After clicking Models (from above) it brought him to this page showing the deployed text embedding model.
+![Agents_w_Sharepoint_Foundry_Models_deployments](../images/Agents_w_Sharepoint_Foundry_Models_deployments.png "Agents_w_Sharepoint_Foundry_Models_deployments")
+
+* He then clicked "Models" in the image above and searched "gpt-5.4-mini"
+![Agents_w_Sharepoint_Foundry_LLM_Models_Search](../images/Agents_w_Sharepoint_Foundry_LLM_Models_Search.png "Agents_w_Sharepoint_Foundry_LLM_Models_Search")
+
+* After clicking "gpt-5.4-mini" it brought him to the image below and he selected "Deploy" in the top right and then selected "Default Settings"
+![Agents_w_Sharepoint_Microsoft_Foundry_LLM_Model_Deploy](../images/Agents_w_Sharepoint_Microsoft_Foundry_LLM_Model_Deploy.png "Agents_w_Sharepoint_Microsoft_Foundry_LLM_Model_Deploy")
+
+#### (18:41): back to the .env file
+* Updating the AZURE_SEARCH_SERVICE_URL and AZURE_SEARCH_KEY
+* Image below, he went to Azure Overview in the Azure Portal and clicked the resource group: "rg-ais-ncus-sharepoint-demo"
+![Agents_w_Sharepoint_Azure_Overview2](../images/Agents_w_Sharepoint_Azure_Overview2.png "Agents_w_Sharepoint_Azure_Overview2")
+
+* Image below, that opened up this and he clicked "ais-ais-ncus-sharepoint-demo" which is our Azure Search Resource
+![Agents_w_Sharepoint_Azure_Portal_Overview_Resources](../images/Agents_w_Sharepoint_Azure_Portal_Overview_Resources.png "Agents_w_Sharepoint_Azure_Portal_Overview_Resources")
+
+* (18:48) Image below, after clicking the resource it opened this:
+![Agents_w_Sharepoint_AI_Search_Resource](../images/Agents_w_Sharepoint_AI_Search_Resource.png "Agents_w_Sharepoint_AI_Search_Resource")
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-* 15:18: Create
-* 15:22: Create a Foundry Resource
-15:40: Deployment
-16:02: Went to azure. Where he'll deploy models
-* embedding first: embedding model makes the vector representation. he deployed w/ defautl settings
-    * Got the endpoint and added it to the .env
 
 * 18:05: he updated .env
     * 18:10: Added the Foundry API key and endpoint
