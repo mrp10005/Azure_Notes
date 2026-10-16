@@ -195,32 +195,43 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 12. He then went to .env
 * He updated **SHAREPOINT_APP_SECRET** with the copied item from the image above
 
-13. (23:12) He went back to Azure Certificates & Secrets. im' here but prob rewind to 23:08, after he chagnes SHAREPOINT_APP_SECRET
+13. (23:12) He now needs to update **SHAREPOINT_APP_ID** so he went back to Azure. He went to Overview (top left corner) because the App ID (called Application (client) ID) is there. He copied that and put it into **SHAREPOINT_APP_ID** in the .env file. He then said we need the tenant id, so he went back to this page and copied the Directory (tenant) ID and pasted that into **SHAREPOINT_TENANT_ID**
 
+![Agents_w_Sharepoint_application_client_id](../images/Agents_w_Sharepoint_application_client_id.png "Agents_w_Sharepoint_application_client_id")
 
+14. (23:38) .env: Object Names and Azure Resource Identifiers
+* He said the Object Names were filled out and said we probably don't need the Azure Resource Identifiers
 
-
-
-
-
-
-
-
-
-            * 20:06: he shows how to do this
-            * 20:46: API permissions. Delegated: Used for user. But we want permissions itself to have the authority, not the user (I dont think this would be used for end users)
-            * 21:44: We're using application permissions. We want AI serach on it's own to access Sharepoint, that's why we do this.
-        * 22:48: Created a secret for our app regitration
-    * 23:30: Object names
-
-* 23:53: 01_setup_sharepoint_index.py
+### (23:52): 01_setup_sharepoint_index.py
+* 01_setup_sharepoint_index.py
+    * The first 71 lines are comments and imports
+    * Lines 76-93 are env variables we bring in
+    * EMBED_DIMENSIONS = 3072
+        * Dimensions of the vector
+    * API_VERSION = os.getenv("SEARCH_API_VERSION", "2026-05-01-preview")
+        * API version
+    * credential =, index_client =, and indexer_client =
+        * These are the clients themselves for the index and indexer
     * env variables are filled out so we can now create the resources for Azure AI Search
-        * azur ai serach has 4 main resources
-            * 1. index
-                * 24:43: Talking about the index: The index is what assigns the field names and where values are stored. uid, snippet_parent_id, snippet (pure raw content), snippet_vector:, main citation fields.
-                    * 25:40: Fields are what are searched and indexed
-                    * 25:50: shows vector search
-                    * 26:10: he's talking about the second step in AI Search. Semantic ranker. Two steps: query data and get info or query data and do semantic re-ranking.
+        * azure ai serach has 4 main resources
+            1. index
+                * The index is what assigns the field names and where values are stored. 
+                    * uid
+                    * snippet_parent_id: actual id of documents themselves
+                    * snippet: pure raw content in the SharePoint documents (chunks)
+                    * snippet_vector: vector representation - what's actually queried using vector querying
+                    * main citation fields
+                        * url
+                        * title: title of a document we have or similar to the snippet_parent_id
+                        * filepath
+                        * url and filepath are the actual link to the SharePoint document.
+                    * Fields are what are searched and used in an index
+                    * VectorSearch()
+                        * profiles: VectorSearchProfile(): 
+                            * The way we set up VectorSearch
+                        * algorithms: Using HnswAlgorithmConfiguration(): The specific alg for vector search
+                        * vectorizers: The embedding that will be used to embed prompts that come in for the querying the Azure Ai Search Resource
+                    * I AM HERE: SEMANTIC_CONFIG: 26:10: he's talking about the second step in AI Search. Semantic ranker. Two steps: query data and get info or query data and do semantic re-ranking.
                     * 27:30: The index is created w/ the semantic ranker and vector search
                 * 27:45 end
             * 2. datasource
