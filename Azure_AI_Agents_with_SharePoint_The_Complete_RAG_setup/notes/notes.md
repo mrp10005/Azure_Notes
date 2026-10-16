@@ -152,6 +152,56 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 1. In the Azure Portal, he's in the same screen as the image above and goes to "Search" in the top and types "App Registrations" and goes to the image below. Here he clicked "New registration"
 ![Agents_w_Sharepoint_Azure_App_Registrations](../images/Agents_w_Sharepoint_Azure_App_Registrations.png "Agents_w_Sharepoint_Azure_App_Registrations")
 
+2. In the image below, this is after clicking "New registration". He then clicked "Register" in the bottom left
+
+![Agents_w_Sharepoint_App_Registration](../images/Agents_w_Sharepoint_App_Registration.png "Agents_w_Sharepoint_App_Registration")
+
+3. After registering that, it brought him to the image below.
+
+![Agents_w_Sharepoint_Registration](../images/Agents_w_Sharepoint_Registration.png "Agents_w_Sharepoint_Registration")
+
+4. In the image in (3), he clicked "API permissions" and it brought him to API Permissions
+* Right now he has a **Delegated** Permission. This means it uses the permissions from a user that exists on here. We want an application permission to be created. That is just a permission itself having authority, not tied to a user. He deleted the **Deletaged** permission and clicked "Add a permission"
+![Agents_w_Sharepoint_Delegated_Permission](../images/Agents_w_Sharepoint_Delegated_Permission.png "Agents_w_Sharepoint_Delegated_Permission")
+
+5. Image below shows after he delete the **Delegated** permission then clicked "Add a permission". He selected "Microsoft Graph"
+
+![Agents_w_Sharepoint_add_permission](../images/Agents_w_Sharepoint_add_permission.png "Agents_w_Sharepoint_add_permission")
+
+6. In the image above (5) he selected "Microsoft Graph" and it now looks like the below. This is where we'll find the AI Search Permissions. He selected **Application permissions**. This is run in the background and not signed into a user, it runs programatically. We want AI Serach to reach out to SharePoint on its own
+
+![Agents_w_Sharepoint_add_permission_msft_graph](../images/Agents_w_Sharepoint_add_permission_msft_graph.png "Agents_w_Sharepoint_add_permission_msft_graph")
+
+7. In the image above (6), he selected "Application permissions", then searched "files". He selected **Files.Read.All**. Then clicked "Add permissions"
+
+![Agents_w_Sharepoint_application_permissions](../images/Agents_w_Sharepoint_application_permissions.png "Agents_w_Sharepoint_application_permissions")
+
+8. After adding that, you can see it in the image below, he then went back to Add Permissions and added another **Application permissions** but this time he searched **Sites** and selected **Sites.Read.All**. Then he selected "Update permissions"
+
+![Agents_w_Sharepoint_add_permission_sites](../images/Agents_w_Sharepoint_add_permission_sites.png "Agents_w_Sharepoint_add_permission_sites")
+
+9. In the image below, he is granding admin consent for our app registration. You can see in the status he has not done that yet but needed to.
+
+![Agents_w_Sharepoint_add_permission_admin_consent](../images/Agents_w_Sharepoint_add_permission_admin_consent.png "Agents_w_Sharepoint_add_permission_admin_consent")
+
+10. After the permission was granted in (9), he then created a secret for our app registration. He want to "Manage" --> "Certificates & secrets" and clicked "New client secret". He input info into the Description then selected "Add"
+
+![Agents_w_Sharepoint_App_Registration_Secret](../images/Agents_w_Sharepoint_App_Registration_Secret.png "Agents_w_Sharepoint_App_Registration_Secret")
+
+11. After creating the secret (10), it brought him to this page and he copied the "Value"
+
+![Agents_w_Sharepoint_add_secret](../images/Agents_w_Sharepoint_add_secret.png "Agents_w_Sharepoint_add_secret")
+
+12. He then went to .env
+* He updated **SHAREPOINT_APP_SECRET** with the copied item from the image above
+
+13. (23:12) He went back to Azure Certificates & Secrets. im' here but prob rewind to 23:08, after he chagnes SHAREPOINT_APP_SECRET
+
+
+
+
+
+
 
 
 
