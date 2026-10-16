@@ -140,19 +140,23 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 * Image below, that opened up this and he clicked "ais-ais-ncus-sharepoint-demo" which is our Azure Search Resource
 ![Agents_w_Sharepoint_Azure_Portal_Overview_Resources](../images/Agents_w_Sharepoint_Azure_Portal_Overview_Resources.png "Agents_w_Sharepoint_Azure_Portal_Overview_Resources")
 
-* (18:48) Image below, after clicking the resource it opened this:
+* (18:48) Image below, after clicking the AI Search Resource it opened the below and he copied the URL in the top right corner. He saved that as the **AZURE_SEARCH_SERVICE_URL**
 ![Agents_w_Sharepoint_AI_Search_Resource](../images/Agents_w_Sharepoint_AI_Search_Resource.png "Agents_w_Sharepoint_AI_Search_Resource")
 
+* He went back to the Azure Portal (same image as above) and scrolled down to Security + Networking: Keys and that brought up the image below. He copied the Primary Admin Key and pasted that into the **AZURE_SEARCH_KEY**
+![Agents_w_Sharepoint_Azure_Keys](../images/Agents_w_Sharepoint_Azure_Keys.png "Agents_w_Sharepoint_Azure_Keys")
+
+### (19:32) App Registration (Note: He's still updating the .env file)
+* The App Registration cretes a Service Principal (or identity) that will allow our AI Search Resource to create a data source that can have permissions to read the SharePoint library we have set up. For the SHAREPOIN_LIB_URL (in the .env) to be read by AI Search, we need credentials that have permissions to read the data in that SharePoint library.
+    * Need an admin to consent to this
+1. In the Azure Portal, he's in the same screen as the image above and goes to "Search" in the top and types "App Registrations" and goes to the image below. Here he clicked "New registration"
+![Agents_w_Sharepoint_Azure_App_Registrations](../images/Agents_w_Sharepoint_Azure_App_Registrations.png "Agents_w_Sharepoint_Azure_App_Registrations")
 
 
 
 
 
-* 18:05: he updated .env
-    * 18:10: Added the Foundry API key and endpoint
-    * 19:30: App registration
-        * service principal or identify. Let's the ai serach resource create a datasource that will have permissions to read the sharepoint library.
-            * need an admin to consent this.
+
             * 20:06: he shows how to do this
             * 20:46: API permissions. Delegated: Used for user. But we want permissions itself to have the authority, not the user (I dont think this would be used for end users)
             * 21:44: We're using application permissions. We want AI serach on it's own to access Sharepoint, that's why we do this.
