@@ -1,6 +1,3 @@
-# I'm at 1:50
-
-
 https://www.youtube.com/watch?v=tPhkwzdJL4c
 * Azure AI Agent that uses RAG to connect to SharePoint Data
 
@@ -21,16 +18,46 @@ https://www.youtube.com/watch?v=tPhkwzdJL4c
     * You own the index schema and the way citations are displayed
     * Azure Only: No copilot license needed
 
-(1:53-5:06): He shows three different ways to do it but at 4:43 to 5:06
-    * use an agent first
-    * Then he's showing us how to use foundry
+### The Architecture: Three Paths
+![Agents_w_Sharepoint_Architecture](../images/Agents_w_Sharepoint_Architecture.png "Agents_w_Sharepoint_Architecture")
+* Path A: Agent in Foundry connects to Sharepoint as a tool and the tool calls the copilot retrival api which goes to sahre point
+* Path B: Azure AI Search Tool: This is how we connected to indexes before foundry IQ. This connected to indexes. The sharepoint data is indexed
+* (2:33) Path C: Foundry IQ a new name for the Azure AI Search service in Azure itself. When you're calling Foundry IQ, there's a knowledge base (which may have an agent that can extract data or summarize). Knowledge Sources (probably data you load). The knowledge Base could have sources that are queired from the agent or the knowledge base agent. 
+    * The knowlege source method could use the Remote SharePoint method, which does call the Retrieval API, or you can use the indexed sharepoint.
+    * (3:27) If you're using Foundry IQ, you can have multiple knowlede sources. So, you can have your remote SharePoint live data but you acn also have other data sources.
+        * This is multiple knowlege sources connecting to the Knowledge Base. Foundry IQ can then call multiple sources.
+        * BUT, if you want to have data indexed, instead of using the copilot retrieval api you may have multiple knowlege sources and your SharePoint index.
+        * If you don't have multiple knowledge sources or aren't using Foundry IQ then you could just use the Azure AI Search tool (kinda the older way to call indexes)
+            * Azure AI Search: Could only query one index
+            * Foundry IQ allows us to query multiple different types on indexes, or knowledge sources
+* (4:42): What we'll do in this demo
+    * Create our resources and use the Azure AI Search Tool
+    * after you see how it works with an agent that's using that Azure AI search tool and the  index information from SharePoint, then we're going to set up Foundry IQ so that you can see how it works using Foundry IQ with a knowledge base and a knowledge source that calls that same indexed information from SharePoint.
 
-(5:06): The Demo: Six Steps
+### The Demo: Six Steps
+0. SharePoint Library: Review the library and submit the indexer access form. It approves automatically
+1. Create Azure Resources: Care the Azure resoucres: MSFT Foundry, Azure AI Search and the model deployments
+2. App Registration: Create the app registration and grant admin consent. AI Search reads SharePoint with it
+3. Index + Indexer + Skillset + Data source: Run the code: data source, skillset, index, indexer. The data source is the SharePoint piece
+4. Foundry to AI Search Connection: Create the Foundry connection to Azure AI Search.
+5. Foundry Agent: Wire up the agent and test it in the portal.
 
-6:49: Permissions you need
+### (6:49) Permissions you Need
+![Agents_w_Sharepoint_Permissions](../images/Agents_w_Sharepoint_Permissions.png "Agents_w_Sharepoint_Permissions")
 
-8:30: The three fields that make citation work (this is good because it makes citations for you)
+### (8:30) The three fields that make citation work (this is good because it makes citations for you)
+![Agents_w_Sharepoint_Citation_Fields](../images/Agents_w_Sharepoint_Citation_Fields.png "Agents_w_Sharepoint_Citation_Fields")
+* Allows you to have a link to the sharepoint document. To work you need these fields to be set up.
+* Fields: The AI Search tool recognizes they may have citations it can then reference with your agent.
 * The fields the ai search tool uses. Within the search index itself if they have searchable then the agent source can find them. You have to set these in code
+* item_weburi: In the field called: metadata_spo with the item_weburi. item_weburi is the prefix at the end you look for
+* item_name: Name of the document itself.
+* Searchable: The search index must have searchable True.
+    * Also set up in the code
+
+
+### (10:43): Code
+
 
 * 10:43: Code
 * 11:36: He opened the .env file and went to SharePoint
