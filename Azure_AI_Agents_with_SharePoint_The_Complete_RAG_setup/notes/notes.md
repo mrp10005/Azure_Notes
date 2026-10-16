@@ -55,21 +55,66 @@ https://www.youtube.com/watch?v=tPhkwzdJL4c
 * Searchable: The search index must have searchable True.
     * Also set up in the code
 
-
 ### (10:43): Code
-
-
-* 10:43: Code
-* 11:36: He opened the .env file and went to SharePoint
-    * 12:00: he went to the folder he has his data and found the link in details and added it to env
-
-
-13:08: Note on when using the sharepoint index method, not the copilot retrieval method. There's a form you have to fill out to do the previous version. "All requests are approved automatically"
+#### (11:46): First he opened up SharePoint
+* Showed a folder called "bakery-knowledge" in Documents. Within that there were three pdfs. This is the data that's queried when we call our agent.
+* At the bottom right, there is a Path link. This gives us the link we need to the specific folder in SharePoint with our library of data we want to reference. 
+* He copied and pasted it and put it into .env for SHAREPOINT_LIB_URL.
+* SHAREPOINT_SITE_URL: Same thing but w/o the actual library itself
+    * This is the actual location we'll be using for indexing our SharePoint data
+* **NOTE:** 13:04: Note on when using the sharepoint index method, not the copilot retrieval method, there's a form you have to fill out to do the preview version to get the indexer for sharepoint data. "All requests are approved automatically"
 * https://learn.microsoft.com/en-us/azure/search/search-how-to-index-sharepoint-online\
+![Agents_w_Sharepoint_SharePoint_Path_Link](../images/Agents_w_Sharepoint_SharePoint_Path_Link.png "Agents_w_Sharepoint_SharePoint_Path_Link")
 
-14:00: Creating Azure resources
-* Marketplace: azure ai serach --> create the resource group
-14:42: Select Pricing Tier: Serverless is new. He did Basic. But Serverless is only when you need it.
+#### (14:00) Creating Azure resources
+1. Image below is the Azure Overview Screen. He clicked Create
+![Agents_w_Sharepoint_Azure_Overview](../images/Agents_w_Sharepoint_Azure_Overview.png "Agents_w_Sharepoint_Azure_Overview")
+2. Image below Search Azure AI Search in the Marketplace in the Search Bar. He then clicked "Create" in Azure AI Search to create an AI Search Resource within our Resource Group
+![Agents_w_Sharepoint_Azure_Marketplace_Search](../images/Agents_w_Sharepoint_Azure_Marketplace_Search.png "Agents_w_Sharepoint_Azure_Marketplace_Search")
+3. Image below is after Creating the AI Search Resource. Make sure it's in the same Location (region) as the Resource Group
+![Agents_w_Sharepoint_Azure_Search_Service](../images/Agents_w_Sharepoint_Azure_Search_Service.png "Agents_w_Sharepoint_Azure_Search_Service")
+4. 14:42: He Clicked Pricing Tier. Serverless is new. He did Basic. But Serverless is good because you only get charged when you actually use the program.
+![Agents_w_Sharepoint_Azure_Pricing](../images/Agents_w_Sharepoint_Azure_Pricing.png "Agents_w_Sharepoint_Azure_Pricing")
+5. Image below, He then went back to the image under (3) and selected "Review + Create". Then Pressed "Create" at the bottom
+![Agents_w_Sharepoint_Azure_Create_Search_Service](../images/Agents_w_Sharepoint_Azure_Create_Search_Service.png "Agents_w_Sharepoint_Azure_Create_Search_Service")
+6. Image below, After doing step (5), he created the deployment
+![Agents_w_Sharepoint_Azure_Search_Service_Deployment_Loading](../images/Agents_w_Sharepoint_Azure_Search_Service_Deployment_Loading.png "Agents_w_Sharepoint_Azure_Search_Service_Deployment_Loading")
+7. Image below, After (6), he clicked the resource group: rg-ais-ncusharepoint-demo an it brought up the screen below:
+![Agents_w_Sharepoint_SharePoint_resource_group_overview](../images/Agents_w_Sharepoint_SharePoint_resource_group_overview.png "Agents_w_Sharepoint_SharePoint_resource_group_overview")
+8. Image below, after pressing "Create" in (7), he's creating in our same resource group, he searched "Foundry" to create a Foundry Resource
+![Agents_w_Sharepoint_Azure_Marketplace_Search_Foundry](../images/Agents_w_Sharepoint_Azure_Marketplace_Search_Foundry.png "Agents_w_Sharepoint_Azure_Marketplace_Search_Foundry")
+9. Image below is after step (8). In this image he then clicked "Create"
+![Agents_w_Sharepoint_Azure_Marketplace_Search_Microsoft_Foundry](../images/Agents_w_Sharepoint_Azure_Marketplace_Search_Microsoft_Foundry.png "Agents_w_Sharepoint_Azure_Marketplace_Search_Microsoft_Foundry")
+10. Image below, after clicking "Create" he is now Creating a Foundry Resource
+![Agents_w_Sharepoint_Create_Foundry_Resource](../images/Agents_w_Sharepoint_Create_Foundry_Resource.png "Agents_w_Sharepoint_Create_Foundry_Resource")
+11. Image below, after clicking "Review + Create" in (10)
+![Agents_w_Sharepoint_SharePoint_Create_Foundry_Resource](../images/Agents_w_Sharepoint_SharePoint_Create_Foundry_Resource.png "Agents_w_Sharepoint_SharePoint_Create_Foundry_Resource")
+12. Image below, he went back to Deployments for this resource group in Azure and you can see he has the searchservice and Foundry
+![Agents_w_Sharepoint_SharePoint_Deployments](../images/Agents_w_Sharepoint_SharePoint_Deployments.png "Agents_w_Sharepoint_SharePoint_Deployments")
+13. Image below, after the Foundry deployment was complete, he went to that page (I think he clicked the Foundry link in (12)). Then he clicked "Go to resource" on this page
+![Agents_w_Sharepoint_Create_Foundry_Resource2](../images/Agents_w_Sharepoint_Create_Foundry_Resource2.png "Agents_w_Sharepoint_Create_Foundry_Resource2")
+14. Image below, it then brought up this screen for a milisecond
+![Agents_w_Sharepoint_demo](../images/Agents_w_Sharepoint_demo.png "Agents_w_Sharepoint_demo")
+15. Image below, he went very quickly to this screen after (13). He went to the Microsoft Foundry Portal from the Azure Portal. He Selected "Build" in the top right
+![Agents_w_Sharepoint_Foundry_Portal](../images/Agents_w_Sharepoint_Foundry_Portal.png "Agents_w_Sharepoint_Foundry_Portal")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 * 15:18: Create
 * 15:22: Create a Foundry Resource
 15:40: Deployment
