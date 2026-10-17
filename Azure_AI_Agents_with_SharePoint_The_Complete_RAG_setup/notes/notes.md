@@ -269,6 +269,49 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
                     * field_mappings:
                         * Very important for citations. "item_weburi" and "item_name". These "url", "filepath" and "title" are important. This allows us to click the specific file within SharePoint.
                         * indexer is actually going to tell the document treewhere the URL, file path, and title are. They're in this metadata SharePoint object item URI so that in the document tree they this web URI and this name now exist in this title file path and URL so that when the index projection actually takes place which happens after an indexer starts running then they know where to fill thesefields in an index which is in the URL title file path
+
+### Running 01_setup_sharepoint_index.py (31:00)
+1. Image below, Before running it he checked Azure and went to "Search Management" and checked "Indexes", "Indexers", "Data Sources", "Aliases" and "Skillsets" to confirm they were empty.
+
+![Agents_w_Sharepoint_Search_Management](../images/Agents_w_Sharepoint_Search_Management.png "Agents_w_Sharepoint_Search_Management")
+
+2. (31:25): He created a venv, activated it, installed his requirements.txt file. Then he ran 01_setup_sharepoint_index.py
+
+![Agents_w_Sharepoint_running_01_setup_sharepoint_index](../images/Agents_w_Sharepoint_running_01_setup_sharepoint_index.png "Agents_w_Sharepoint_running_01_setup_sharepoint_index")
+
+3. He then checked AI search resource: Now it shows the Skillsets, Indexers, etc.
+
+4. Below is Indexers:
+
+![Agents_w_Sharepoint_Search_Management_Indexers](../images/Agents_w_Sharepoint_Search_Management_Indexers.png "Agents_w_Sharepoint_Search_Management_Indexers")
+
+5. Below is after clicking on "spkb-sharepoint-indexer". "Docs succeeded" is 3 because that's how many document he had
+
+![Agents_w_Sharepoint_Search_Management_Indexers_success](../images/Agents_w_Sharepoint_Search_Management_Indexers_success.png "Agents_w_Sharepoint_Search_Management_Indexers_success")
+
+6. Below is "Indexes"
+
+![Agents_w_Sharepoint_Search_Management_Indexes](../images/Agents_w_Sharepoint_Search_Management_Indexes.png "Agents_w_Sharepoint_Search_Management_Indexes")
+
+7. Below is after he clicked the Index and clicked "Search". This pulls all the data. It's telling us there are 8 docuents (chunks). You can see the url, which takes us to the sharepoint documents. NOTE (he doesn't do this but says): You can also do an actual search here to see what your query would return. He could have typed, "How to make a donut" in the "Search" and it would have returned results
+
+![Agents_w_Sharepoint_Search_Management_Indexes_Search](../images/Agents_w_Sharepoint_Search_Management_Indexes_Search.png "Agents_w_Sharepoint_Search_Management_Indexes_Search")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 * 31:00: He ran the code and it opened up azure and said before we run it we don't have anything in search management. at 31:22 he ran the code.
 * 31:45: Went to Azure and showed that it succeeded. He has 3 documents in sharepoint. He showed there are 8 chunks, they each have a file path as the url, which will be used for the sitations. 
 * 32:55: Diff ways to do ai search
