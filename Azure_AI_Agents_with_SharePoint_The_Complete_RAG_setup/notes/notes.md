@@ -214,36 +214,61 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
         * These are the clients themselves for the index and indexer
     * env variables are filled out so we can now create the resources for Azure AI Search
         * azure ai serach has 4 main resources
-            1. index
-                * The index is what assigns the field names and where values are stored. 
-                    * uid
-                    * snippet_parent_id: actual id of documents themselves
-                    * snippet: pure raw content in the SharePoint documents (chunks)
-                    * snippet_vector: vector representation - what's actually queried using vector querying
-                    * main citation fields
-                        * url
-                        * title: title of a document we have or similar to the snippet_parent_id
-                        * filepath
-                        * url and filepath are the actual link to the SharePoint document.
-                    * Fields are what are searched and used in an index
-                    * VectorSearch()
-                        * profiles: VectorSearchProfile(): 
-                            * The way we set up VectorSearch
-                        * algorithms: Using HnswAlgorithmConfiguration(): The specific alg for vector search
-                        * vectorizers: The embedding that will be used to embed prompts that come in for the querying the Azure Ai Search Resource
-                    * I AM HERE: SEMANTIC_CONFIG: 26:10: he's talking about the second step in AI Search. Semantic ranker. Two steps: query data and get info or query data and do semantic re-ranking.
-                    * 27:30: The index is created w/ the semantic ranker and vector search
-                * 27:45 end
-            * 2. datasource
-                * Starts at 27:45: he's still in 01.py code. There's a function called create_datasource()
-                    * specific to how we conenct to share point. Data source is sharepoint. Connection_string is from environment variables. You need to fill out this form to do this.
-            * 3. skillset
-                * 28:24: Skillset:
-                    * What allows an indexer to interpret data from a data source to properly input
-                    * 28:40: SplitSkill(): chunks the pages
-                    * 29:15: index_projections: how the indexer can find the data. It's called a document tree. It's created by the indexer initially and it needs to be mapped to the index.
-                    * Ended at 31: He may have talked about indexer here too?
-            * 4. indexer
+            1. index: The below is explaining how an index is created
+                * def create_index()
+                    * The index is what assigns the field names and where values are stored.
+                        * fields: 
+                            * SearchField
+                                * uid
+                                * snippet_parent_id: actual id of documents themselves
+                                * snippet: pure raw content in the SharePoint documents (chunks)
+                                * snippet_vector: vector representation - what's actually queried using vector querying
+                            * main citation fields
+                                * url
+                                * title: title of a document we have or similar to the snippet_parent_id
+                                * filepath
+                                * url and filepath are the actual link to the SharePoint document.
+                            * Fields are what are searched and used in an index
+                        * vector_search:
+                            * VectorSearch()
+                                * profiles: VectorSearchProfile():
+                                    * The way we set up VectorSearch
+                                * algorithms: Using HnswAlgorithmConfiguration(): The specific alg for vector search
+                                * vectorizers: The embedding that will be used to embed prompts that come in for the querying the Azure Ai Search Resource
+                        * semantic_config: (26:10): SemanticConfiguration()
+                            * Second step in AI Search. Calls Semantic ranker. Two steps: query data and get info or query data and do the second step called semantic re-ranking. All the data that comes back, the top docs, are re-ranked using this.
+                            * What is the title and content fields in order to do the judgement. It looks at the title and snippet and decides what should be the top results
+                        * index: SearchIndex()
+                            * The index is created w/ the semantic ranker and vector search
+            * 2. datasource (27:44)
+                * def create_datasource()
+                    * Specific to how we connect to sharepoint.
+                    * The datasource is SharePoint.
+                    * We're constructing a connecting_string from the env variables we set up. The Application Id, Application Secret are used. You'd need to fill out the form in order to use this indexer to create this data source.
+            * 3. skillset (28:23)
+                * def create_skillset()
+                    * In Azure AI Serach allows an indexer to interpret data from a data source to properly put it into the index.
+                    * Will have diff types of transformations and uniquness.
+                    * SplitSkill(): (28:40)
+                        * Chunks the documents
+                        * We're doing it by pages
+                    * embedding_skill:
+                        * AzureOpenAIEmbeddingSkill():
+                            * How we vectorize the chunks.
+                            * Stored w/i the text_vector field within the index. The vectors themselves are within the text_vector field.
+                    * index_projections:
+                        * SearchIndexerIndexProjection():
+                            * Help the indexer understand where the fields in an index can find the data within the skillset.
+                                * It's called a document tree
+                                    * Document tree is created by the indexer initially to help the data exist and it needs to be mapped to the index and the index projections helps us map where the data is so it can be aligned to the proper fields
+                    * skillset:
+                        * SearchIndexerSkillset():
+                            * Create the skillset
+            * 4. indexer (29:55)
+                * def create_indexer()
+                    * field_mappings:
+                        * Very important for citations. "item_weburi" and "item_name". These "url", "filepath" and "title" are important. This allows us to click the specific file within SharePoint.
+                        * indexer is actually going to tell the document treewhere the URL, file path, and title are. They're in this metadata SharePoint object item URI so that in the document tree they this web URI and this name now exist in this title file path and URL so that when the index projection actually takes place which happens after an indexer starts running then they know where to fill thesefields in an index which is in the URL title file path
 * 31:00: He ran the code and it opened up azure and said before we run it we don't have anything in search management. at 31:22 he ran the code.
 * 31:45: Went to Azure and showed that it succeeded. He has 3 documents in sharepoint. He showed there are 8 chunks, they each have a file path as the url, which will be used for the sitations. 
 * 32:55: Diff ways to do ai search
