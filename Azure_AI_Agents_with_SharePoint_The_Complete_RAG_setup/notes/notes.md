@@ -359,19 +359,49 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 
 14. Below he's adding Tools (35:48)
 
+![Agents_w_Sharepoint_Foundry_Agent_Adding_Tools](../images/Agents_w_Sharepoint_Foundry_Agent_Adding_Tools.png "Agents_w_Sharepoint_Foundry_Agent_Adding_Tools")
+
+15. Below is after selecting "Add Tool" in the image above (14). He selects Azure AI Search here
+
+![Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Select](../images/Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Select.png "Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Select")
+
+16. Immediately after selecting "Azure AI Search" it bring up the screen below. We can connect to only one index. We'll choose the connection and then the one index will be created. This is the connection.
+
+![Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index](../images/Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index.png "Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index")
+
+17. The image below is the index. He then pressed "Add"
+
+![Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index_2](../images/Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index_2.png "Agents_w_Sharepoint_Foundry_Agent_Adding_Tools_Connect_Azure_AI_Search_Index_2")
 
 
+18. The image below shows him testing it. He asked two questions and it returned an answer and citation
 
+![Agents_w_Sharepoint_Foundry_Agent_Q_and_A](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A")
 
+#### Checking to see how the title and url come back
 
+19. He selected "Traces" and it showed the image below. 
 
+![Agents_w_Sharepoint_Foundry_Agent_Traces](../images/Agents_w_Sharepoint_Foundry_Agent_Traces.png "Agents_w_Sharepoint_Foundry_Agent_Traces")
 
+20. After selecting "Connect" to connect to App Insights resources to enable tracing. Created a new application insights resource. This allows us to see the trace of how the tools are executed and the actual document data that comes back when Azure AI Search is queried by the agent.
 
-35:00: Then he built an agent in Microsoft Foundry
-36:00: Showed an example in microsoft Foundry
-37:00 Showed how to do trace
-37:15: Went back to the playgound (this is Microsoft Foundry)
-* 37:56: He clicked the trace
+![Agents_w_Sharepoint_Foundry_Agent_Traces_Monitor_settings](../images/Agents_w_Sharepoint_Foundry_Agent_Traces_Monitor_settings.png "Agents_w_Sharepoint_Foundry_Agent_Traces_Monitor_settings")
+
+21. (37:15) Went back to the playgound (this is Microsoft Foundry) and asked another question
+
+![Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2")
+
+22. He clicked "Traces" (you can see him about to click that in (21) image above)
+
+![Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces")
+
+23. Below is what happens after he clicked the Trace
+
+![Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2")
+
+24. I'M AT 38:03
+
 
 38:35: At this point you have an agent that's in msft foundry that's connected to an ai serach tool that can call data from sharepoint and produce citations. You'd be ready now if you wanted to call this agent in code and put it in a backend service and put it in a ui so it couuld be called.
 
