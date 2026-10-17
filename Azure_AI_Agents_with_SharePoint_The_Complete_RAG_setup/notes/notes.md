@@ -293,10 +293,71 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 
 ![Agents_w_Sharepoint_Search_Management_Indexes](../images/Agents_w_Sharepoint_Search_Management_Indexes.png "Agents_w_Sharepoint_Search_Management_Indexes")
 
-7. Below is after he clicked the Index and clicked "Search". This pulls all the data. It's telling us there are 8 docuents (chunks). You can see the url, which takes us to the sharepoint documents. NOTE (he doesn't do this but says): You can also do an actual search here to see what your query would return. He could have typed, "How to make a donut" in the "Search" and it would have returned results
+7. Below is after he clicked the Index and clicked "Search". This is the "Search explorer" tab. This pulls all the data. It's telling us there are 8 docuents (chunks). You can see the url, which takes us to the sharepoint documents. NOTE (he doesn't do this but says): You can also do an actual search here to see what your query would return. He could have typed, "How to make a donut" in the "Search" and it would have returned results
 
 ![Agents_w_Sharepoint_Search_Management_Indexes_Search](../images/Agents_w_Sharepoint_Search_Management_Indexes_Search.png "Agents_w_Sharepoint_Search_Management_Indexes_Search")
 
+8. In the image below, he clicked "Fields". He set the Field name "snippet_vector" (which is the vector field) to Retrievable and showed what Search explorer looks like and it added the vector. You can see it added the "snippet_vector". **NOTE: OBVIOUSLY WHEN YOU'RE QUERYING YOU WANT TO INCLUDE THE VECTOR FIELD AS WELL BECAUSE THAT'S WHAT'S USED TO DO THE VECTOR SEARCH ITSELF**
+
+![Agents_w_Sharepoint_Search_Management_Indexes_Search_snippet_vector](../images/Agents_w_Sharepoint_Search_Management_Indexes_Search_snippet_vector.png "Agents_w_Sharepoint_Search_Management_Indexes_Search_snippet_vector")
+
+### Create a msft foundry Connection to our ai search resource then we can connect to a foundry agent (33:32)
+1. He's in Foundry and clicked "Operate"
+
+![Agents_w_Sharepoint_Foundry_home](../images/Agents_w_Sharepoint_Foundry_home.png "Agents_w_Sharepoint_Foundry_home")
+
+2. Below is what "Operate" looks like
+
+![Agents_w_Sharepoint_Foundry_Operate_Overview](../images/Agents_w_Sharepoint_Foundry_Operate_Overview.png "Agents_w_Sharepoint_Foundry_Operate_Overview")
+
+3. Below is after clicking "Admin" in (2)
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin](../images/Agents_w_Sharepoint_Foundry_Operate_Admin.png "Agents_w_Sharepoint_Foundry_Operate_Admin")
+
+4. Below is after clicking "prj-ais-ncus-sharepoint-demo" in (3)
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project")
+
+5. Below is after clicking "Connected resources". Currently there are no connections.
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources")
+
+6. Below is after clicking "Add connection".
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project_add_connection](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project_add_connection.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project_add_connection")
+
+7. Below is after selecting "Azure AI Search" in the image above. Did Auth Type: API Key because that creates a new connection
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project_create_new](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project_create_new.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project_create_new")
+
+8. Below is when you toggle to "Connect Manually". 
+    * He got the "Endpoint" from the .env file (AZURE_SEARCH_SERVICE_URL): https://ais-ais-ncus-sharepoint-demo.search.windows.net
+    * He got from the "API Key" from the .env file (AZURE_SEARCH_KEY): IR9jkFu2qWUMBRXTs5xckeKshcX1Ba7spL7Wgu7j5AzSeB5wm3g
+    * He got the "Connection Name" from the .env file (SPKB_CONNECTION_NAME): spkb-search-connection
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project_connect_manually](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project_connect_manually.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project_connect_manually")
+
+9. Below is after pressing Connect in the above image. Now we have a connection
+
+![Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources_2](../images/Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources_2.png "Agents_w_Sharepoint_Foundry_Operate_Admin_project_connected_resources_2")
+
+10. Below he's in Agents and adding a new agent
+
+![Agents_w_Sharepoint_Foundry_Agent_Build_Agent](../images/Agents_w_Sharepoint_Foundry_Agent_Build_Agent.png "Agents_w_Sharepoint_Foundry_Agent_Build_Agent")
+
+11. Below is creating an agent. He named it "sharepoint-agent-azure-ai-search-tool" and pressed "Create and open playground". He said we're going to connect directly to the Azure AI Serach Tool for this agent
+
+![Agents_w_Sharepoint_Foundry_Agent_Build_Agent_create](../images/Agents_w_Sharepoint_Foundry_Agent_Build_Agent_create.png "Agents_w_Sharepoint_Foundry_Agent_Build_Agent_create")
+
+12. Below is after connecting. NOTE: He removed the websearch, which is a default tool.
+
+![Agents_w_Sharepoint_Foundry_Agent_2](../images/Agents_w_Sharepoint_Foundry_Agent_2.png "Agents_w_Sharepoint_Foundry_Agent_2")
+
+13. In the README.md he has instructions under "Agent 1: Azure AI Search tool (direct to the index)". He added those under "Instructions" and clicked save
+
+![Agents_w_Sharepoint_Foundry_Agent_Instructions](../images/Agents_w_Sharepoint_Foundry_Agent_Instructions.png "Agents_w_Sharepoint_Foundry_Agent_Instructions")
+
+14. Below he's adding Tools (35:48)
 
 
 
@@ -306,19 +367,6 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 
 
 
-
-
-
-
-
-
-* 31:00: He ran the code and it opened up azure and said before we run it we don't have anything in search management. at 31:22 he ran the code.
-* 31:45: Went to Azure and showed that it succeeded. He has 3 documents in sharepoint. He showed there are 8 chunks, they each have a file path as the url, which will be used for the sitations. 
-* 32:55: Diff ways to do ai search
-
-
-33:35: Create a msft foundry connecting to our ai search resource then we can connect to a foundry agent.
-* He input the details manually from the .env file
 35:00: Then he built an agent in Microsoft Foundry
 36:00: Showed an example in microsoft Foundry
 37:00 Showed how to do trace
