@@ -400,11 +400,108 @@ AI_FOUNDRY_AI_SERVICES_URL=https://msf-ais-ncus-sharepoint-demo.services.ai.azur
 
 ![Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_2")
 
-24. I'M AT 38:03
+24. Below, he clicked the Execute Tool (on the left top under "Chat") and on the right you can see the documents that come back
+* id: is the document id in the AI Search Resource. This is what's in the index.
+* content: The content that's coming back (snippet or chunk of data)
+* filepath, title, url: (not in screenshot)
+
+![Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_3](../images/Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_3.png "Agents_w_Sharepoint_Foundry_Agent_Q_and_A_2_Traces_3")
+
+### At this point you have an Agent in MSFT Foundry connected to an AI Search Tool
+38:35: At this point you have an agent that's in msft foundry that's connected to an ai serach tool that can call data from Sharepoint and produce citations in this oconveration state. You'd be ready now if you wanted to call this agent in code and put it in a backend service which then is called by some front end UI in order to deploy this agent. and put it in a ui so it couuld be called.
+* NOTE: Image below is not showing: before running the sample do: pip install azure-ai-projects>=2.1.0
+
+![Agents_w_Sharepoint_Foundry_Agent_code](../images/Agents_w_Sharepoint_Foundry_Agent_code.png "Agents_w_Sharepoint_Foundry_Agent_code")
+
+# End
+---
+
+## Setting Up in Foundry IQ and not just the direct Azure AI search resource (39:09)
+* **Sometimes you want to have multiple different sources that you're querying at once and NOT just one**
+* Need to do something else for the citations
+* This example shows: Use MSFT Foundry Agent connecting to Foundry IQ that has a knowledge base and a knowledge source where the knowledge source is connected to your SharePoint index that's indexed data from SharePoint.
+
+### 02_foundryiq_kb_ks.py
+* Creates a knowledge base and knowledge source. Knowledge sources are required to create knowledge bases (duh, makes sense).
+* def create_knowledge_base()
+    * knowledge base is always the basic thing that you need to have for any Foundry IQ connection that you're going to set up with Microsoft Foundry. 
+    * So, Microsoft Foundry, if it's going to use Foundry IQ in order to query documents, it needs to have a knowledge base where the knowledge base then has multiple knowledge sources. 
+    * The knowledge base could use an agent to summarize data that it gets back from all of the different knowledge sources. You can even give it extra context to decide how to query the different knowledge sources. We're going to be extremely basic with the way that we set up our knowledge base and knowledge source. basically just trying to simulate the exact same thing with our direct search tool, but we're just going to use the knowledge base and knowledge source so you can see how that worked.
+* def create_knowledge_source():
+    * In order to set up the citations now because the fields that come back from the knowledge source have to know what fields to share with the agent that's querying Foundry IQ is that we have this special field called source_data_fields
+        * source_data_fiields
+            * We're able to tell the agent in this source data fields this is where our fields that have citation info exist so that when the agent calls Foundry IQ and it gets information from data in this knowledge source, the knowledge source will share these specific fields and the agent will know these are the citation fields when we get information or documents from this knowledge source. 
+
+### Showing us Where it Exits in Foundry
+1. In the image below he should us Microsoft Foundry and clicked "Knowledge". There's nothing in there, just our "Connection". NOTE: You could also create a knowledge base in the portal but you don't have the functionality in the portal to specify in a knowledge source the data source fields, like you can with the code, so the citations wouldn't work
+
+![Agents_w_Sharepoint_Foundry_Knowledge_Empty](../images/Agents_w_Sharepoint_Foundry_Knowledge_Empty.png "Agents_w_Sharepoint_Foundry_Knowledge_Empty")
+
+### Went to the terminal and ran 02_foundryiq_kb_ks_setup.py
+
+1. Image below is running the python code
+
+![Agents_w_Sharepoint_Foundry_Running_02_code](../images/Agents_w_Sharepoint_Foundry_Running_02_code.png "Agents_w_Sharepoint_Foundry_Running_02_code")
+
+2. Image below is Knowledgebase in Foundry
+
+![Agents_w_Sharepoint_Foundry_Knowledge_Knowledgebase](../images/Agents_w_Sharepoint_Foundry_Knowledge_Knowledgebase.png "Agents_w_Sharepoint_Foundry_Knowledge_Knowledgebase")
+
+3. Image below is after clicking on the Knowledgebase link
+* In the Knowledgebase you can specify:
+    * Chat Completions Model: LLM that is the reasoning brain - like GPT 5.1
+    * Retrieval Reasoning Effort: How much effort you want that model to put into querying info
+        * Minimal: You're not using a model
+        * Low/Medium: Have to choose a model
+    * Output Mode:
+        * Answer Synthesis: AI model would take all the queried information from the different knowledge sources and synthesize the data
+        * Extractive Data: 
+    * Retrieval Instructions: U to decide how to retrieve information where if you want the AI model to specify certain things to keep in mind related to the knowledge sources
+        * Left blank and it tries to query the knowledge sources based on the knowledge sources themselves.
+
+![Agents_w_Sharepoint_Foundry_Knowledgebase](../images/Agents_w_Sharepoint_Foundry_Knowledgebase.png "Agents_w_Sharepoint_Foundry_Knowledgebase")
+
+4. Image below, he clicked the bottom link "spkb-sharepoint-knowledgesource
+* Note: You can add more info to the description to add context about the knowlege source. This description would help guide the agent so you could add what's in the knowledge source.
+    * Help you guide the brains for querying information from Foundry IQ on when to choose this knowledge source
+
+![Agents_w_Sharepoint_Foundry_Knowledgebase_knowledgesource](../images/Agents_w_Sharepoint_Foundry_Knowledgebase_knowledgesource.png "Agents_w_Sharepoint_Foundry_Knowledgebase_knowledgesource")
+
+5. Then he went to Agents and selected "New agent"
+
+![Agents_w_Sharepoint_Foundry_Agents_Create_new](../images/Agents_w_Sharepoint_Foundry_Agents_Create_new.png "Agents_w_Sharepoint_Foundry_Agents_Create_new")
 
 
-38:35: At this point you have an agent that's in msft foundry that's connected to an ai serach tool that can call data from sharepoint and produce citations. You'd be ready now if you wanted to call this agent in code and put it in a backend service and put it in a ui so it couuld be called.
+6. After selecting "New agent", then "Build agent" to create an agent he got this screen
 
-39:05: Now I'll show you how you can set it up in Foundry IQ and not just the direct Azure AI Search resource because sometimes you want multiple sources. And you'd get multiple citations
-* 39:25: He showed the 02_foundry.py code
-    * 41:23: showing us where it'll exist. In foundry, Knowledge. (use code because you can input the source)
+![Agents_w_Sharepoint_Foundry_Agents_Create_new_agent](../images/Agents_w_Sharepoint_Foundry_Agents_Create_new_agent.png "Agents_w_Sharepoint_Foundry_Agents_Create_new_agent")
+
+7. He then went to the README and copied lines 129 to 134 under "Agent 2: Foundry IQ Knowlege base"
+* The citation format is a little bit different because for this we we want to specify the  reference data that's going to be within what comes back from Foundry IQ not, necessarily just the fields that are recognized by Microsoft Foundry within the AI Search Tool directly.
+    * NOTE: The data comes back differently when using Foundry IQ vs Azure AI Search Tool directly so we need to guide the information to be referenced slightly differently too.
+* He copied and pasted that into "Instructions"
+
+![Agents_w_Sharepoint_Foundry_Agents_Create_new_Instructions](../images/Agents_w_Sharepoint_Foundry_Agents_Create_new_Instructions.png "Agents_w_Sharepoint_Foundry_Agents_Create_new_Instructions")
+
+8. He then selected "Knowldge" and added a connection to Foundry IQ (note he's not using Azure AI Search tool)
+
+![Agents_w_Sharepoint_Foundry_Agents_Create_new_Knowledge](../images/Agents_w_Sharepoint_Foundry_Agents_Create_new_Knowledge.png "Agents_w_Sharepoint_Foundry_Agents_Create_new_Knowledge")
+
+9. Below image, we see we have a connection to our Azure AI Search resource, spkb-search-connection and now we're connecting to the Knowledge base we just created
+
+![Agents_w_Sharepoint_Foundry_Agents_Create_connect_foundry_iq](../images/Agents_w_Sharepoint_Foundry_Agents_Create_connect_foundry_iq.png "Agents_w_Sharepoint_Foundry_Agents_Create_connect_foundry_iq")
+
+10. NOTE: We already have App Insights set up. He asked it "What types of sourdoughs do you sell?"
+
+![Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A](../images/Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A.png "Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A")
+
+11. Below he clicked "Traces" and it brought us to this image below
+
+![Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces](../images/Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces.png "Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces")
+
+12. He clicked the link and it brough us to this image below
+* The retrieved document have the content, utl, title, filepath, snippet all returned from the knowledge base
+
+![Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces_2](../images/Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces_2.png "Agents_w_Sharepoint_Foundry_Agents_Foundry_IQ_Q_and_A_traces_2")
+
+#### You can deploy this agent now to some backend server with a front-end UI and you'd be able to add in new knowledge sources if you want to get more complex.
