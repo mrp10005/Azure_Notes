@@ -30,12 +30,74 @@
     * https://www.youtube.com/watch?v=9txdxa6hp7w&t=2s
     * **Good high level overview**
 
+# Articles to Read
+## MLOps
+1. Generative AI operations for organizations with MLOps investments
+    * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/genaiops-for-mlops
+        * **THIS IS REALLY GOOD**
+2. Observability in generative AI
+    * https://learn.microsoft.com/en-us/azure/foundry/concepts/observability
+        * **THIS IS REALLY GOOD**
+        * Observability enables teams to measure and improve both the quality and safety of AI outputs throughout the development lifecycle - from model selection through production monitoring.
+        * AI observability refers to the ability to monitor, understand, and troubleshoot AI systems throughout their lifecycle. You can trace, evaluate, integrate automated quality gates into CI/CD pipelines, and collect signals such as evaluation metrics, logs, traces, and model outputs to gain visibility into performance, quality, safety, and operational health.
+3. Introduction to Application Insights - OpenTelemetry observability
+    * https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview?tabs=webapps
+        * **Good overview to be able to talk about things**
+4. Analyze metrics with Azure Monitor metrics explorer
+    * https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/analyze-metrics
+        * From here: https://learn.microsoft.com/en-us/azure/azure-monitor/
+## Foundry
+1. Baseline Microsoft Foundry chat reference architecture
+    * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat
+        * **THIS IS PROB REALLY GOOD**
+2. Tutorial: Build a RAG application
+    * https://learn.microsoft.com/en-us/azure/foundry-local/tutorials/tutorial-build-rag-app?tabs=windows
+1. What is Microsoft Foundry?
+    * https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
+2. Endpoints for Microsoft Foundry Models
+    * https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints?tabs=python
+3. Instant access to models in Microsoft Foundry (preview)
+    * https://learn.microsoft.com/en-us/azure/foundry/concepts/instant-models?tabs=python%2Crest-api
+4. Deployment overview for Microsoft Foundry Models
+    * https://learn.microsoft.com/en-us/azure/foundry/concepts/deployments-overview
+        * **SEEMS LIKE THE WORST WAY TO DO IT**
+## Setting things up for GraphRAG
+1. Can I use Azure Blob files to create a vector store
+* https://learn.microsoft.com/en-us/answers/questions/2155222/can-i-use-azure-blob-files-to-create-a-vector-stor
+2. Choose an Azure service for vector search
+    * https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search
+        * You **CAN** use SQL Database: 
+            * Has built-in vector search. 
+            * DOES NO HAVE built-in rereanking. 
+            * Vector data indexing algorithms: DiskANN and Ek-NN DOES NOT HAVE HNSW
+            * Integration with Azure OpenAI and other components
+                * Foundry IQ integration: No
+                * Foundry Agent Service integration: Yes
+                * Integrated Azure OpenAI embedding generation: Yes
+                * **Semantic Kernel Integration**: Yes **This is big because TR and DR love this and use it**
+## API Management
+1. AI gateway in Azure API Management
+    * https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+## Blob Storage
+1. Manage blob containers using the Azure portal
+* https://learn.microsoft.com/en-us/azure/storage/blobs/blob-containers-portal
+## Authorizing data access in Azure
+#### This probably is the least important. I'm not sure how an attorney would load and store data. I'm not sure if we give them some managed identity.
+1. Authorize access to data in Azure Storage
+* https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access?tabs=blobs
+2. What is managed identities for Azure resources?
+* https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+3. Grant limited access to Azure Storage resources using shared access signatures (SAS)
+* https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+
+
+
 # videos I should look into:
 ## NOTE: HE HAS MASTERCLASSES BUT THEY'RE SEVERAL HOURS
 1. Azure AI Agents with SharePoint: The complete Rag Setup
     * https://www.youtube.com/watch?v=tPhkwzdJL4c
     * **This has code**
-        * Already started
+    * Done
 2. Complete Azure AI Search Masterclass! | Beginner to Expert!
     * https://www.youtube.com/watch?v=yu4M7OKjnR4
     * 1 hour 30 minutes
