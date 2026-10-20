@@ -50,6 +50,16 @@
 1. Baseline Microsoft Foundry chat reference architecture
     * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat
         * **THIS IS PROB REALLY GOOD**
+        * Restricting each attorney to their matters
+            * “Security filters for trimming results in Azure AI Search”
+                * https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search
+        * How to store pdfs
+            * “Document-level access control in Azure AI Search”
+                * https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview
+        * Multiplex multiple users in one hosted agent session
+            * https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/multiplex-session-users?tabs=python
+        * **(not sure if this is helpful yet)** Baseline Highly available zone-redundant web application
+            * https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant
 2. Tutorial: Build a RAG application
     * https://learn.microsoft.com/en-us/azure/foundry-local/tutorials/tutorial-build-rag-app?tabs=windows
 1. What is Microsoft Foundry?
