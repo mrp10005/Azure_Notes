@@ -1,3 +1,40 @@
+# For my made up graph rag
+* https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
+    * I think I can say:
+        * Single-tenant RAG architecture with Responses API file search
+            * NOTE: Obviously we need multitenant
+                * The Responses API file search tool integrates with vector stores, but the deployed model itself doesn't. The model receives grounding data in the same way as it does when an orchestrator retrieves the data.
+            * Workflow
+                1. A user issues a request to the intelligent web application.
+                2. An identity provider authenticates the requestor.
+                3. The intelligent application derives the tenant context and authorization rules from the authenticated request. It configures the Responses API file search tool with authorized vector stores and file-attribute filters.
+                4. The intelligent application calls the Responses API with the user's query. The file search tool retrieves authorized grounding data, adds it to the model context, and returns the model response to the intelligent application.
+        * Multitenancy in RAG architecture
+            * In multitenant solutions, tenant data might exist in a tenant-specific store or coexist with other tenants in a multitenant store. Data might also be in a store that's shared across tenants. Only data that the user is authorized to access should be used as grounding data. The user should see only common or all-tenant data or data from their tenant that's filtered to help ensure that they see only the data that they're authorized to access.
+            * Workflow
+                1. A user issues a request to the intelligent web application.
+                2. An identity provider authenticates the requestor.
+                3. The intelligent application calls the orchestrator API with the user's query and the authorization token for the user.
+                4. The orchestration logic extracts the user's query from the request and calls the appropriate data stores to fetch tenant-authorized, relevant grounding data for the query. The grounding data is added to the prompt that's sent to a deployed Foundry Model in the next step. Some or all of the following steps are included:
+                    1. The orchestration logic fetches grounding data from the appropriate tenant-specific data store instance and potentially applies security filtering rules to return only the data that the user is authorized to access.
+                    2. The orchestration logic fetches the appropriate tenant's grounding data from the multitenant data store and potentially applies security filtering rules to return only the data that the user is authorized to access.
+                    3. The orchestration logic fetches data from a data store that's shared across tenants.
+                5. The orchestration logic connects to the foundation model's inferencing API and sends the prompt that includes the retrieved grounding data. The results are returned to the intelligent application.
+        * Design considerations for multitenant data in RAG
+
+
+
+    * https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search
+        * You **CAN** use SQL Database: 
+            * Has built-in vector search. 
+            * DOES NO HAVE built-in rereanking. 
+            * Vector data indexing algorithms: DiskANN and Ek-NN DOES NOT HAVE HNSW
+            * Integration with Azure OpenAI and other components
+                * Foundry IQ integration: No
+                * Foundry Agent Service integration: Yes
+                * Integrated Azure OpenAI embedding generation: Yes
+                * **Semantic Kernel Integration**: Yes **This is big because TR and DR love this and use it**
+
 ### Getting Started
 1. 
     * Source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started
@@ -26,6 +63,12 @@
     * Reliability
         * https://learn.microsoft.com/en-us/azure/well-architected/reliability/checklist
             * *VERY* high level
+    * Security
+        * https://learn.microsoft.com/en-us/azure/well-architected/security/checklist
+            * *VERY* high level
+    * Cost Optimization
+        * https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/checklist
+            * *VERY* high level
 ### RAG
 1. (**For the most part I know this**)Design and develop a RAG solution
     * Source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide
@@ -35,6 +78,7 @@
         * chunk enrichment phase: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase
         * embedding phase: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings
         * information retrieval phase: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval 
+        * RAG prompt engineering: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-prompt-engineering
         * language model end-to-end evaluation phase: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase
     * I know most of this, although the language model end-to-end evaluation phase has things like relevance and how to calculate it, etc
 2. (**for the most part I know this**)Choose an Azure service for vector search
@@ -44,7 +88,12 @@
     * Search methods: full-text, hybrid, built-in reranking
     * Vector data indexing algorithms
     * Similarity and distance calculation capabilities
-3. Agentic Retrieval (this is part of Foundry Tools because it's from teh Azure AI Search Documentation)
+3. Design a secure multitenant RAG inferencing solution
+    * **I THINK THIS IS ACTUALLY GOOD!!!!!!**
+    * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
+
+
+4. Agentic Retrieval (this is part of Foundry Tools because it's from teh Azure AI Search Documentation)
     * Available Foundry Tools: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
         * This lists Azure AI Search
         * https://learn.microsoft.com/en-us/azure/search/
