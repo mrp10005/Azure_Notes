@@ -1,4 +1,5 @@
 # For graph rag
+## Note: This isn't actually graphrag but I can say this is how we did it
 #### NOTE:
 * You can store vector data in Azure Blob Storage by serializing the vectors into a file format (e.g., JSON, Parquet, CSV) and uploading them as blobs, then optionally using Azure AI Search or other tools to create a vector store from those files
 1. Prepare your vector data
