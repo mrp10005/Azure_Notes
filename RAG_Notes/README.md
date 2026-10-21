@@ -1,4 +1,24 @@
-# For my made up graph rag
+# For graph rag
+#### NOTE:
+* You can store vector data in Azure Blob Storage by serializing the vectors into a file format (e.g., JSON, Parquet, CSV) and uploading them as blobs, then optionally using Azure AI Search or other tools to create a vector store from those files
+1. Prepare your vector data
+    * Store each vector as a structured record (e.g., JSON object with metadata + vector array).
+    * For large datasets, consider binary formats like Parquet for efficiency
+* https://learn.microsoft.com/en-us/answers/questions/2155222/can-i-use-azure-blob-files-to-create-a-vector-stor
+    2. Upload to Azure Blob Storage
+        * Use the Azure CLI, Python SDK, or Azure Storage Explorer to upload each record as a blob file.
+    3. (Optional) Create a vector store
+        * Use the Azure AI Search service to create a vector store from the blobs. You can do this by using the Create Index REST API or an equivalent Azure SDK method. The vector store will be created in a search index.
+        * Manage Vector Store: Once the vector store is created, you can manage it using Azure AI Search. This includes adding, updating, and deleting files from the vector store.
+        * AI Search Vector Store:
+            * Used for semantic search over large datasets.
+            * Requires indexing data in Azure AI Search, where embeddings are created and stored.
+            * Works with vector search queries to retrieve relevant results.
+    4. Lifecycle Management: You can create a rule-based policy to delete blobs after a specified period. This helps in keeping the number of files uploaded low and ensures data privacy and security.
+    5. Retrieval and querying
+        * For direct access, download blobs and parse the vector data in your application.
+        * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
+    
 * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
     * I think I can say:
         * Single-tenant RAG architecture with Responses API file search
@@ -21,6 +41,8 @@
                     3. The orchestration logic fetches data from a data store that's shared across tenants.
                 5. The orchestration logic connects to the foundation model's inferencing API and sends the prompt that includes the retrieved grounding data. The results are returned to the intelligent application.
         * Design considerations for multitenant data in RAG
+            * Choose a store isolation model
+                * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
 
 
 
