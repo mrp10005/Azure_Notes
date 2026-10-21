@@ -20,49 +20,60 @@
         * For direct access, download blobs and parse the vector data in your application.
         * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
     
-* https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
-    * I think I can say:
-        * Single-tenant RAG architecture with Responses API file search
-            * NOTE: Obviously we need multitenant
-                * This variant of the single-tenant RAG architecture uses the Responses API file search tool with a deployed Foundry Model to retrieve grounding data from vector stores like Azure AI Search.
-                * In this architecture, you either don't have your own orchestrator, or your orchestrator has fewer responsibilities. The Responses API file search tool retrieves relevant content from configured vector stores and adds it to the model context. This method gives you less control over indexing, retrieval, tenant routing, and authorization enforcement than application-controlled retrieval, such as a direct Azure AI Search query.
-                * The Responses API (https://learn.microsoft.com/en-us/rest/api/microsoft-foundry/azureopenai/responses) file search tool integrates with vector stores, but the deployed model itself doesn't. The model receives grounding data in the same way as it does when an orchestrator retrieves the data.
-            * Workflow (italicized are same as multitenancy)
-                * In this RAG architecture, the Responses API file search tool retrieves relevant tenant data from configured vector stores and adds it to the model context. The following steps describe a high-level workflow
-                1. *A user issues a request to the intelligent web application.*
-                2. *An identity provider authenticates the requestor.*
-                3. The intelligent application derives the tenant context and authorization rules from the authenticated request. It configures the Responses API file search tool with authorized vector stores and file-attribute filters.
-                4. The intelligent application calls the Responses API with the user's query. The file search tool retrieves authorized grounding data, adds it to the model context, and returns the model response to the intelligent application.
-        * Multitenancy in RAG architecture
-            * In multitenant solutions, tenant data might exist in a tenant-specific store or coexist with other tenants in a multitenant store. Data might also be in a store that's shared across tenants. Only data that the user is authorized to access should be used as grounding data. The user should see only common or all-tenant data or data from their tenant that's filtered to help ensure that they see only the data that they're authorized to access.
-            * Workflow (italicize steps are same as above)
-                ![multitenancy_rag_architecture](../images/multitenancy_rag_architecture.png "multitenancy_rag_architecture")
-                1. *A user issues a request to the intelligent web application.*
-                2. *An identity provider authenticates the requestor.*
-                3. *The intelligent application calls the orchestrator API with the user's query and the authorization token for the user.*
-                4. The orchestration logic extracts the user's query from the request and calls the appropriate data stores to fetch tenant-authorized, relevant grounding data for the query. The grounding data is added to the prompt that's sent to a deployed Foundry Model in the next step. Some or all of the following steps are included:
-                    1. The orchestration logic fetches grounding data from the appropriate tenant-specific data store instance and potentially applies security filtering rules to return only the data that the user is authorized to access.
-                    2. The orchestration logic fetches the appropriate tenant's grounding data from the multitenant data store and potentially applies security filtering rules to return only the data that the user is authorized to access.
-                    3. The orchestration logic fetches data from a data store that's shared across tenants.
-                5. *The orchestration logic connects to the foundation model's inferencing API and sends the prompt that includes the retrieved grounding data. The results are returned to the intelligent application.*
-        * Design considerations for multitenant data in RAG
-            * Choose a store isolation model: Main architectural approaches are: store-per-tenant and multitenant stores. These approaches are in addition to stores that contain data shared across tenants. Your multitenant solution can use a combination of these approaches.
-                * Store-per-tenant stores
-                    * Each tenant's data is encapsulated in its own store.
-                    * In the context of this AI scenario, a store-per-tenant store means that the necessary grounding data to bring relevancy into the context comes from an existing or new data store that only contains grounding data for the tenant. In this topology, the database instance is the discriminator that's used for each tenant.
-                * Multitenant stores
-                    * Multiple tenants' data coexists in the same store
-                    * You need to implement secure approaches to help ensure that tenants can only access their data. Data management can also be challenging if tenants have different data lifecycles that require operations such as building indexes on different schedules
-                    * Some platforms have features that you can use when you implement tenant data isolation in shared stores. For example, Azure Cosmos DB has native support for data partitioning and sharding. It's typical to use a tenant identifier as a partition key to provide some isolation between tenants. Azure SQL and Azure Database for PostgreSQL support row-level security. **However, these features aren't typically used in multitenant solutions because you have to design your solution around these features if you plan to use them in your multitenant store.**
-                    * In the context of this AI scenario, grounding data for all tenants commingle in the same data store. Therefore, every retrieval request must include a tenant discriminator and any user-level authorization filters. Apply these filters before you pass grounding data to the model.
-                * Architectural approaches for storage and data in multitenant solutions (more granular)
-                    * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
-                        # TO DO
-            * Identity
-                # TO DO.
-                * Architectural considerations for identity in a multitenant solution (more granular)
-                    * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity
+### https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
+* I think I can say
+    * multitenant (tenant = matter). multiple people assigned to a tenant
+    * Single-tenant RAG architecture w/ responses API File Search: This method gives you less control over indexing, retrieval, tenant routing, and authorization enforcement than application-controlled retrieval, such as a direct **Azure AI Search query**
+        * So I think I have to use Azure AI Search.
+* I think I can say:
+    * **A multitenant solution is used by multiple customers. Each customer, or tenant, consists of multiple users from the same organization, company, or group. In multitenant scenarios, you need to make sure that tenants, or individuals within tenants, are only able to incorporate grounding data that they're authorized to access.**
+        * This would make me believe that if a matter is a tenant than I am using a multitenant solution. Multiple people need to access a specific tenant.
+    * **NOTE: This article uses Microsoft Foundry Models as an example. However, you can apply most of the principles described in this article to foundation models on any platform.**
+    * Single-tenant RAG architecture with Responses API file search
+        * NOTE: I'm not sure if I need multitenant. The tenant will be a mattter. bviously we need multitenant
+            * This variant of the single-tenant RAG architecture uses the Responses API file search tool with a deployed Foundry Model to retrieve grounding data from vector stores like Azure AI Search.
+            * In this architecture, you either don't have your own orchestrator, or your orchestrator has fewer responsibilities. The Responses API file search tool retrieves relevant content from configured vector stores and adds it to the model context. This method gives you less control over indexing, retrieval, tenant routing, and authorization enforcement than application-controlled retrieval, such as a direct Azure AI Search query.
+            * The Responses API (https://learn.microsoft.com/en-us/rest/api/microsoft-foundry/azureopenai/responses) file search tool integrates with vector stores, but the deployed model itself doesn't. The model receives grounding data in the same way as it does when an orchestrator retrieves the data.
+        * Workflow (italicized are same as multitenancy)
+            * In this RAG architecture, the Responses API file search tool retrieves relevant tenant data from configured vector stores and adds it to the model context. The following steps describe a high-level workflow
+            1. *A user issues a request to the intelligent web application.*
+            2. *An identity provider authenticates the requestor.*
+            3. The intelligent application derives the tenant context and authorization rules from the authenticated request. It configures the Responses API file search tool with authorized vector stores and file-attribute filters.
+            4. The intelligent application calls the Responses API with the user's query. The file search tool retrieves authorized grounding data, adds it to the model context, and returns the model response to the intelligent application.
+    * Multitenancy in RAG architecture
+        * In multitenant solutions, tenant data might exist in a tenant-specific store or coexist with other tenants in a multitenant store. Data might also be in a store that's shared across tenants. Only data that the user is authorized to access should be used as grounding data. The user should see only common or all-tenant data or data from their tenant that's filtered to help ensure that they see only the data that they're authorized to access.
+        * Workflow (italicize steps are same as above)
+            ![multitenancy_rag_architecture](../images/multitenancy_rag_architecture.png "multitenancy_rag_architecture")
+            1. *A user issues a request to the intelligent web application.*
+            2. *An identity provider authenticates the requestor.*
+            3. *The intelligent application calls the orchestrator API with the user's query and the authorization token for the user.*
+            4. The orchestration logic extracts the user's query from the request and calls the appropriate data stores to fetch tenant-authorized, relevant grounding data for the query. The grounding data is added to the prompt that's sent to a deployed Foundry Model in the next step. Some or all of the following steps are included:
+                1. The orchestration logic fetches grounding data from the appropriate tenant-specific data store instance and potentially applies security filtering rules to return only the data that the user is authorized to access.
+                2. The orchestration logic fetches the appropriate tenant's grounding data from the multitenant data store and potentially applies security filtering rules to return only the data that the user is authorized to access.
+                3. The orchestration logic fetches data from a data store that's shared across tenants.
+            5. *The orchestration logic connects to the foundation model's inferencing API and sends the prompt that includes the retrieved grounding data. The results are returned to the intelligent application.*
+    * Design considerations for multitenant data in RAG
+        * Choose a store isolation model: Main architectural approaches are: store-per-tenant and multitenant stores. These approaches are in addition to stores that contain data shared across tenants. Your multitenant solution can use a combination of these approaches.
+            * Store-per-tenant stores
+                * Each tenant's data is encapsulated in its own store.
+                * In the context of this AI scenario, a store-per-tenant store means that the necessary grounding data to bring relevancy into the context comes from an existing or new data store that only contains grounding data for the tenant. In this topology, the database instance is the discriminator that's used for each tenant.
+            * Multitenant stores
+                * Multiple tenants' data coexists in the same store
+                * You need to implement secure approaches to help ensure that tenants can only access their data. Data management can also be challenging if tenants have different data lifecycles that require operations such as building indexes on different schedules
+                * Some platforms have features that you can use when you implement tenant data isolation in shared stores. For example, Azure Cosmos DB has native support for data partitioning and sharding. It's typical to use a tenant identifier as a partition key to provide some isolation between tenants. Azure SQL and Azure Database for PostgreSQL support row-level security. **However, these features aren't typically used in multitenant solutions because you have to design your solution around these features if you plan to use them in your multitenant store.**
+                * In the context of this AI scenario, grounding data for all tenants commingle in the same data store. Therefore, every retrieval request must include a tenant discriminator and any user-level authorization filters. Apply these filters before you pass grounding data to the model.
+            * Architectural approaches for storage and data in multitenant solutions (more granular)
+                * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
                     # TO DO
+        * Identity
+            * Identity is a key aspect of multitenant solutions (https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity), including multitenant RAG solutions. 
+            * The intelligent application should integrate with an identity provider to authenticate the identity of the user.
+            * The multitenant RAG solution needs an identity directory that stores authoritative identities or references to identities. 
+            * This identity needs to flow through the request chain and allow downstream services, such as the orchestrator or the data store itself, to identify the user.
+            * You also need a way to map a user to a tenant so that you can grant access to that tenant data.
+            * Architectural considerations for identity in a multitenant solution (more granular)
+                * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity
+                # TO DO
 
 
 
