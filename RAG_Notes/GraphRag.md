@@ -177,7 +177,7 @@
                 * Some solutions might require tenant administrators to approve user sign-ups. This approval process allows for administrative control over who joins a tenant.
                 * Define whether your solution automatically revokes user access to a tenant when appropriate. For example, when users leave an organization, there should be a manual or automated process in place to remove their access.
     * Define your tenant and authorization requirements
-        * 
+        # I am here
 
 
 
