@@ -39,7 +39,28 @@
         * **Data Isolation** **Need to think about. Where is the data being stored????**
             * He gives 4 different examples. Honestly I'm not sure which to use. There's also the issue of encryption keys, restore policies and storing them in different geographical locations.
         * Complexity of Implementation
-            
+            * keep your architecture as simple as possible
+        * Complexity of management and operations
+            * Management: Consider management operations, such as regular maintenance activities. If you use multiple servers, file stores, or databases, plan how to initiate and monitor the maintenance operations for each tenant's resources.
+        * Cost
+        * Approaches and patterns to consider
+            * Deployment stamps pattern
+                * In multitenant solutions, it's a good practice to create deployment stamps. This recommendation applies even when you use a multitenant database or sharded databases within a stamp. By modeling your solution as a stamp, you can easily redeploy it as new business opportunities arise.
+                * Shared multitenant databases and file stores
+                    * Multitenant app with dedicated databases for each tenant
+                        * I think I need to do this
+                        * Each tenant's data is isolated from the others' data, and you might be able to support some degree of customization for each tenant.
+                        * For example, when you work with Azure SQL Database, you can consider elastic pools. For Azure Cosmos DB, you can provision throughput for a database, and the throughput is shared between the containers in that database.
+                        * It's important to use automated deployment approaches when you provision databases for each tenant. Otherwise, the complexity of manually deploying and managing the databases becomes overwhelming.
+            * File and blob storage
+                * Consider the approach that you use to isolate data within a storage account. For example, you might deploy separate storage accounts for each tenant, or you might share storage accounts and deploy individual containers. Alternatively, you might create shared blob containers, and then you can use the blob path to separate data for each tenant.
+                * Consider the Valet Key pattern when you provide clients with access to Storage resources.
+                    * https://learn.microsoft.com/en-us/azure/architecture/patterns/valet-key
+                        * Valet Key pattern
+                            * Maybe I could use this but it seems like they're just assigned then taken away. We have people on our servers so this seems a bit much.
+            * Cost allocation
+                * In general, cloud-native services, like Azure Cosmos DB and Azure Blob Storage, provide more granular metrics to track and model the usage for a specific tenant. For example, Azure Cosmos DB provides the consumed throughput for every request and response.
+
 
 
 
@@ -93,30 +114,52 @@
                         * Tenants need to use their own encryption keys
                         * Tenants have individual backup and restore policies
                         * Tenants need to have their data stored in different geographical locations
-
-
-
-
-            * Store-per-tenant stores
-                * Each tenant's data is encapsulated in its own store.
-                * In the context of this AI scenario, a store-per-tenant store means that the necessary grounding data to bring relevancy into the context comes from an existing or new data store that only contains grounding data for the tenant. In this topology, the database instance is the discriminator that's used for each tenant.
-            * Multitenant stores
-                * Multiple tenants' data coexists in the same store
-                * You need to implement secure approaches to help ensure that tenants can only access their data. Data management can also be challenging if tenants have different data lifecycles that require operations such as building indexes on different schedules
-                * Some platforms have features that you can use when you implement tenant data isolation in shared stores. For example, Azure Cosmos DB has native support for data partitioning and sharding. It's typical to use a tenant identifier as a partition key to provide some isolation between tenants. Azure SQL and Azure Database for PostgreSQL support row-level security. **However, these features aren't typically used in multitenant solutions because you have to design your solution around these features if you plan to use them in your multitenant store.**
-                * In the context of this AI scenario, grounding data for all tenants commingle in the same data store. Therefore, every retrieval request must include a tenant discriminator and any user-level authorization filters. Apply these filters before you pass grounding data to the model.
-            * Architectural approaches for storage and data in multitenant solutions (more granular)
-                * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data
-                    # TO DO
-        * Identity
-            * Identity is a key aspect of multitenant solutions (https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity), including multitenant RAG solutions. 
-            * The intelligent application should integrate with an identity provider to authenticate the identity of the user.
-            * The multitenant RAG solution needs an identity directory that stores authoritative identities or references to identities. 
-            * This identity needs to flow through the request chain and allow downstream services, such as the orchestrator or the data store itself, to identify the user.
-            * You also need a way to map a user to a tenant so that you can grant access to that tenant data.
-            * Architectural considerations for identity in a multitenant solution (more granular)
-                * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity
-                # TO DO
+                4. Complexity of Implementation
+                    * It's a good practice to keep your architecture as simple as possible
+                5. Complexity of management and operations
+                    * Management: Consider management operations, such as regular maintenance activities. If you use multiple servers, file stores, or databases, plan how to initiate and monitor the maintenance operations for each tenant's resources.
+                    * Monitoring and metering: If you monitor or meter your tenants, consider how your solution reports metrics and whether it can easily link metrics to the tenant that triggered the request.
+                    * Reporting
+                    * Requirements: Consider your tenants' high availability requirements, such as uptime service-level agreements (SLAs), and disaster recovery requirements, such as recovery time objectives (RTOs) and recovery point objectives (RPOs). If tenants have different expectations, verify that you can meet each tenant's requirements.
+                    * Migration: Consider how your data isolation approach affects backup, restore, migration, and offboarding processes. In a shared database, restoring a single tenant might require you to restore the database to a separate resource and selectively recover that tenant's data. 
+                6. Cost
+            * Approaches and patterns to consider
+                * Several design patterns from the Azure Architecture Center are relevant to multitenant storage and data services. You might choose to follow one pattern consistently. Or you can consider mixing and matching patterns.
+                * Deployment stamps pattern
+                    * In multitenant solutions, it's a good practice to create deployment stamps. This recommendation applies even when you use a multitenant database or sharded databases within a stamp. By modeling your solution as a stamp, you can easily redeploy it as new business opportunities arise.
+                    * Shared multitenant databases and file stores
+                        * Multitenant app with dedicated databases for each tenant
+                            * I think I need to do this
+                            * Each tenant's data is isolated from the others' data, and you might be able to support some degree of customization for each tenant.
+                            * For example, when you work with Azure SQL Database, you can consider elastic pools. For Azure Cosmos DB, you can provision throughput for a database, and the throughput is shared between the containers in that database.
+                            * It's important to use automated deployment approaches when you provision databases for each tenant. Otherwise, the complexity of manually deploying and managing the databases becomes overwhelming.
+            * File and blob storage
+                * Consider the approach that you use to isolate data within a storage account. For example, you might deploy separate storage accounts for each tenant, or you might share storage accounts and deploy individual containers. Alternatively, you might create shared blob containers, and then you can use the blob path to separate data for each tenant.
+                * Consider the Valet Key pattern when you provide clients with access to Storage resources.
+                    * https://learn.microsoft.com/en-us/azure/architecture/patterns/valet-key
+                        * Valet Key pattern
+                            * Maybe I could use this but it seems like they're just assigned then taken away. We have people on our servers so this seems a bit much.
+            * Cost allocation
+                * In general, cloud-native services, like Azure Cosmos DB and Azure Blob Storage, provide more granular metrics to track and model the usage for a specific tenant. For example, Azure Cosmos DB provides the consumed throughput for every request and response.
+* Store-per-tenant stores
+    * **This is why I kinda think this would work**
+    * Each tenant's data is encapsulated in its own store.
+    * In the context of this AI scenario, a store-per-tenant store means that the necessary grounding data to bring relevancy into the context comes from an existing or new data store that only contains grounding data for the tenant. In this topology, the database instance is the discriminator that's used for each tenant.
+* Multitenant stores
+    * Multiple tenants' data coexists in the same store
+    * Data isolation is the most important concern when you use this approach.
+    * You need to implement secure approaches to help ensure that tenants can only access their data. Data management can also be challenging if tenants have different data lifecycles that require operations such as building indexes on different schedules
+    * Some platforms have features that you can use when you implement tenant data isolation in shared stores. For example, Azure Cosmos DB has native support for data partitioning and sharding. It's typical to use a tenant identifier as a partition key to provide some isolation between tenants. Azure SQL and Azure Database for PostgreSQL support row-level security. **However, these features aren't typically used in multitenant solutions because you have to design your solution around these features if you plan to use them in your multitenant store.**
+    * In the context of this AI scenario, grounding data for all tenants commingle in the same data store. Therefore, every retrieval request must include a tenant discriminator and any user-level authorization filters. Apply these filters before you pass grounding data to the model.
+* Identity
+    * Identity is a key aspect of multitenant solutions (https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity), including multitenant RAG solutions. 
+    * The intelligent application should integrate with an identity provider to authenticate the identity of the user.
+    * The multitenant RAG solution needs an identity directory that stores authoritative identities or references to identities. 
+    * This identity needs to flow through the request chain and allow downstream services, such as the orchestrator or the data store itself, to identify the user.
+    * You also need a way to map a user to a tenant so that you can grant access to that tenant data.
+    * Architectural considerations for identity in a multitenant solution (more granular)
+        * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity
+        # TO DO
 
 
 
