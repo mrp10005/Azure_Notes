@@ -159,7 +159,21 @@
     * You also need a way to map a user to a tenant so that you can grant access to that tenant data.
     * Architectural considerations for identity in a multitenant solution (more granular)
         * https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/identity
-        # TO DO
+            * Identity components of your app are responsible for the following tasks:
+                * authentication: Verify a user's identity
+                * Authorization: Enforcing a user's permissiosn within the scope of a tenant
+                * Store authentication and tenant authorization information
+                    * Tenant-specific information, such as tenant roles and permissions, for authorization
+                * Determine the number of identities for a user
+                    * Use a single identity for each person when possible. It simplifies account management for both the solution provider and users.
+                * Grant users access to tenant data
+                    * In some solutions, the domain name of the user's sign-up email address can identify their associated tenant
+                    * If a single user needs to be granted access to multiple tenants, consider the following decisions:
+                        * The solution must support logic for identifying users and granting appropriate permissions across tenants.
+                            * **Only read and upload? Is upload write?**
+                        * A clear mechanism should allow users to switch between tenants. This approach ensures a smooth user experience and prevents accidental cross-tenant access.
+                * User sign-up process for local identities or social identities
+                    * The user principal name (UPN) used for identifying local identities must be clearly established. Common UPNs include email addresses, usernames
 
 
 
