@@ -164,16 +164,20 @@
                 * Authorization: Enforcing a user's permissiosn within the scope of a tenant
                 * Store authentication and tenant authorization information
                     * Tenant-specific information, such as tenant roles and permissions, for authorization
-                * Determine the number of identities for a user
-                    * Use a single identity for each person when possible. It simplifies account management for both the solution provider and users.
-                * Grant users access to tenant data
-                    * In some solutions, the domain name of the user's sign-up email address can identify their associated tenant
-                    * If a single user needs to be granted access to multiple tenants, consider the following decisions:
-                        * The solution must support logic for identifying users and granting appropriate permissions across tenants.
-                            * **Only read and upload? Is upload write?**
-                        * A clear mechanism should allow users to switch between tenants. This approach ensures a smooth user experience and prevents accidental cross-tenant access.
-                * User sign-up process for local identities or social identities
-                    * The user principal name (UPN) used for identifying local identities must be clearly established. Common UPNs include email addresses, usernames
+            * Determine the number of identities for a user
+                * Use a single identity for each person when possible. It simplifies account management for both the solution provider and users.
+            * Grant users access to tenant data
+                * In some solutions, the domain name of the user's sign-up email address can identify their associated tenant
+                * If a single user needs to be granted access to multiple tenants, consider the following decisions:
+                    * The solution must support logic for identifying users and granting appropriate permissions across tenants.
+                        * **Only read and upload? Is upload write?**
+                    * A clear mechanism should allow users to switch between tenants. This approach ensures a smooth user experience and prevents accidental cross-tenant access.
+            * User sign-up process for local identities or social identities
+                * The user principal name (UPN) used for identifying local identities must be clearly established. Common UPNs include email addresses, usernames
+                * Some solutions might require tenant administrators to approve user sign-ups. This approval process allows for administrative control over who joins a tenant.
+                * Define whether your solution automatically revokes user access to a tenant when appropriate. For example, when users leave an organization, there should be a manual or automated process in place to remove their access.
+    * Define your tenant and authorization requirements
+        * 
 
 
 
