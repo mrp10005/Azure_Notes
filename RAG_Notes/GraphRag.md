@@ -20,6 +20,19 @@
     * For direct access, download blobs and parse the vector data in your application.
     * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
 
+# Database
+## Cosmos DB and Azure Functions Embedding Generator
+* Cosmos DB & Azure Functions Embedding Generator
+    * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/tree/main
+        * You can clearly create embeddings
+            * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
+## Document Indexer for Azure Cosmos DB (preview)
+* https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
+    * Document Indexer extracts text data from documents (PDFs, images, Microsoft Office documents, markdown, and plain text), then chunks the text, generates vector embeddings using Azure OpenAI, and writes the structured output to your Azure Cosmos DB container. This enables fast search experiences using full-text, vector, and hybrid search in Azure Cosmos DB.
+    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 10/22/2026: 20:01: I AM HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!
+    # I AM HERE
+    
+
 # TO DO
 # MAKE SURE COSMOS DB 
 1. SUPPORTS AZURE AI SEARCH.
