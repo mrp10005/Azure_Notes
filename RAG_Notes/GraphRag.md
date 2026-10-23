@@ -29,7 +29,12 @@
                 * This uses Azure Functions
                 * cosmos_embedding_generator()
                     * This function listens for changes to new or existing CosmosDb documents/items, and updates them in place with vector embeddings.
-                # 10/23/2026: I am writing down functions I could use here!!!!!!
+                * is_document_new_or_modified()
+                    * Checks hash for new documents and only embeds the new docs or does nothing if no new docs or embeds all if all new docs
+                * get_embeddings()
+                    * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
+                    * return response.model_dump()['data][0]['embedding']
+                # 10/23/2026 !!!!!!!!!!!!!!!!!! I think im' done with this 
 ## Document Indexer for Azure Cosmos DB (preview)
 * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
     * Document Indexer extracts text data from documents (PDFs, images, Microsoft Office documents, markdown, and plain text), then chunks the text, generates vector embeddings using Azure OpenAI, and writes the structured output to your Azure Cosmos DB container. This enables fast search experiences using full-text, vector, and hybrid search in Azure Cosmos DB.
