@@ -6,19 +6,25 @@
     * Store each vector as a structured record (e.g., JSON object with metadata + vector array).
     * For large datasets, consider binary formats like Parquet for efficiency
 * https://learn.microsoft.com/en-us/answers/questions/2155222/can-i-use-azure-blob-files-to-create-a-vector-stor
-    2. Upload to Azure Blob Storage
-        * Use the Azure CLI, Python SDK, or Azure Storage Explorer to upload each record as a blob file.
-    3. (Optional) Create a vector store
-        * Use the Azure AI Search service to create a vector store from the blobs. You can do this by using the Create Index REST API or an equivalent Azure SDK method. The vector store will be created in a search index.
-        * Manage Vector Store: Once the vector store is created, you can manage it using Azure AI Search. This includes adding, updating, and deleting files from the vector store.
-        * AI Search Vector Store:
-            * Used for semantic search over large datasets.
-            * Requires indexing data in Azure AI Search, where embeddings are created and stored.
-            * Works with vector search queries to retrieve relevant results.
-    4. Lifecycle Management: You can create a rule-based policy to delete blobs after a specified period. This helps in keeping the number of files uploaded low and ensures data privacy and security.
-    5. Retrieval and querying
-        * For direct access, download blobs and parse the vector data in your application.
-        * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
+2. Upload to Azure Blob Storage
+    * Use the Azure CLI, Python SDK, or Azure Storage Explorer to upload each record as a blob file.
+3. (Optional) Create a vector store
+    * Use the Azure AI Search service to create a vector store from the blobs. You can do this by using the Create Index REST API or an equivalent Azure SDK method. The vector store will be created in a search index.
+    * Manage Vector Store: Once the vector store is created, you can manage it using Azure AI Search. This includes adding, updating, and deleting files from the vector store.
+    * AI Search Vector Store:
+        * Used for semantic search over large datasets.
+        * Requires indexing data in Azure AI Search, where embeddings are created and stored.
+        * Works with vector search queries to retrieve relevant results.
+4. Lifecycle Management: You can create a rule-based policy to delete blobs after a specified period. This helps in keeping the number of files uploaded low and ensures data privacy and security.
+5. Retrieval and querying
+    * For direct access, download blobs and parse the vector data in your application.
+    * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
+
+# TO DO
+# MAKE SURE COSMOS DB 
+1. SUPPORTS AZURE AI SEARCH.
+2. SUPPORTS RAG
+3. YOU CAN PUT PDFS THERE AND IT CAN CONVERT THINGS TO EMBEDDINGS???
 
 # Design a secure multitenant RAG inferencing solution
 * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
@@ -60,7 +66,37 @@
                             * Maybe I could use this but it seems like they're just assigned then taken away. We have people on our servers so this seems a bit much.
             * Cost allocation
                 * In general, cloud-native services, like Azure Cosmos DB and Azure Blob Storage, provide more granular metrics to track and model the usage for a specific tenant. For example, Azure Cosmos DB provides the consumed throughput for every request and response.
-
+    * Stores: I think multitenant is the answer. Sounds like you can query based on a filter and use Azure Cosmos DB
+        # NEED TO MAKE SURE AZURE COSMOS DB SUPPORTS AZURE AI SEARCH
+    * Store-per-tenant stores
+        * **This is why I kinda think this would work**
+        * Each tenant's data is encapsulated in its own store.
+        * In the context of this AI scenario, a store-per-tenant store means that the necessary grounding data to bring relevancy into the context comes from an existing or new data store that only contains grounding data for the tenant. In this topology, the database instance is the discriminator that's used for each tenant.
+    * Multitenant stores
+        * Multiple tenants' data coexists in the same store
+        * Data isolation is the most important concern when you use this approach.
+        * You need to implement secure approaches to help ensure that tenants can only access their data. Data management can also be challenging if tenants have different data lifecycles that require operations such as building indexes on different schedules
+        * Some platforms have features that you can use when you implement tenant data isolation in shared stores. For example, Azure Cosmos DB has native support for data partitioning and sharding. It's typical to use a tenant identifier as a partition key to provide some isolation between tenants. Azure SQL and Azure Database for PostgreSQL support row-level security. **However, these features aren't typically used in multitenant solutions because you have to design your solution around these features if you plan to use them in your multitenant store.**
+        * In the context of this AI scenario, grounding data for all tenants commingle in the same data store. Therefore, every retrieval request must include a tenant discriminator and any user-level authorization filters. Apply these filters before you pass grounding data to the model.
+    * Identity
+        * Determine the number of identities for a user
+            * Use a single identity for each person when possible. It simplifies account management for both the solution provider and users.
+        * Grant users access to tenant data
+            * In some solutions, the domain name of the user's sign-up email address can identify their associated tenant
+            * If a single user needs to be granted access to multiple tenants, consider the following decisions:
+                * The solution must support logic for identifying users and granting appropriate permissions across tenants.
+                    * **Only read and upload? Is upload write?**
+        * User sign-up process for local identities or social identities
+            * The user principal name (UPN) used for identifying local identities must be clearly established. Common UPNs include email addresses, usernames
+            * Define whether your solution automatically revokes user access to a tenant when appropriate. For example, when users leave an organization, there should be a manual or automated process in place to remove their access.
+    * Define your tenant and authorization requirements
+        * At the top of gemini_answer
+        * In a document-based RAG application, you might want to restrict users' access to documents based on a tagging scheme or sensitivity levels assigned to the documents.
+        * After you have a definition of what a tenant is and have a clear understanding of the authorization rules, use that information as requirements for your data store solution
+    * Data Filtering
+    * You can use data platform capabilities like row-level security, Azure AI Search security filters, or custom logic, data, or metadata to implement filtering. Apply filtering to every retrieval request, whether the application retrieves grounding data before it calls a model or an agent retrieves data during its execution loop. These platform features require a system design that preserves the tenant and user authorization context.
+    * Encapsulate multitenant data logic
+        * We recommend that you have an API in front of the storage mechanism that you use. The API acts like a gatekeeper that helps ensure that users only get access to information they're authorized to access.
 
 
 
@@ -177,12 +213,25 @@
                 * Some solutions might require tenant administrators to approve user sign-ups. This approval process allows for administrative control over who joins a tenant.
                 * Define whether your solution automatically revokes user access to a tenant when appropriate. For example, when users leave an organization, there should be a manual or automated process in place to remove their access.
     * Define your tenant and authorization requirements
-        # I am here
+        * At the top of gemini_answer
+        * In a document-based RAG application, you might want to restrict users' access to documents based on a tagging scheme or sensitivity levels assigned to the documents.
+        * After you have a definition of what a tenant is and have a clear understanding of the authorization rules, use that information as requirements for your data store solution
+* Data Filtering
+    * You can use data platform capabilities like row-level security, Azure AI Search security filters, or custom logic, data, or metadata to implement filtering. Apply filtering to every retrieval request, whether the application retrieves grounding data before it calls a model or an agent retrieves data during its execution loop. These platform features require a system design that preserves the tenant and user authorization context.
+* Encapsulate multitenant data logic
+    * We recommend that you have an API in front of the storage mechanism that you use. The API acts like a gatekeeper that helps ensure that users only get access to information they're authorized to access.
+    ![encapsulate_multitenant_data_logic](../images/encapsulate_multitenant_data_logic.png "encapsulate_multitenant_data_logic")
+    * The API layer should:
+        * Route the query to a tenant-specific store in a store-per-tenant model.
+        * Select only data from the user's tenant in multitenant stores.
+        * Use the appropriate identity for a user to support platform-enabled authorization logic.
+        * Enforce custom security trimming logic.
+        * Store access logs of grounding information for audit purposes.
+    * Code that needs to access tenant data shouldn't be able to query the back-end stores directly. All requests for data should flow through the API layer. This API layer provides a single point of governance or security on top of your tenant data. This approach prevents the tenant and user data access authorization logic from reaching other areas of the application. This logic is encapsulated in the API layer. This encapsulation makes the solution easier to validate and test.
+    
 
 
-
-
-
+# Vector Search
     * https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search
         * You **CAN** use SQL Database: 
             * Has built-in vector search. 
