@@ -34,12 +34,50 @@
                 * get_embeddings()
                     * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
                     * return response.model_dump()['data][0]['embedding']
-                # 10/23/2026 !!!!!!!!!!!!!!!!!! I think im' done with this 
+
 ## Document Indexer for Azure Cosmos DB (preview)
 * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
     * Document Indexer extracts text data from documents (PDFs, images, Microsoft Office documents, markdown, and plain text), then chunks the text, generates vector embeddings using Azure OpenAI, and writes the structured output to your Azure Cosmos DB container. This enables fast search experiences using full-text, vector, and hybrid search in Azure Cosmos DB.
-    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! 10/22/2026: 20:01: I AM HERE !!!!!!!!!!!!!!!!!!!!!!!!!!!
-    # I AM HERE
+    * There are four templates available index documents from
+        * Azure Blob Storage using simple text parsing
+        * Azure Blob Storage using Azure Document Intelligence for OCR
+        * Microsoft SharePoint using simple text parsing
+        * Microsoft from SharePoint using Azure Document Intelligence for OCR
+    * Requirments
+        * Before using the Document Indexer, make sure the following resources are created and configured in your Azure subscription:
+            1. Logic Apps Standard Resource: Required to host and run the workflow.
+            2. Azure Cosmos DB for NoSQL Account:
+                1. A database and container must be created.
+                2. The Vector Search feature must be enabled for the account.
+                3. A vector index must be defined on the target container.
+            3. Azure OpenAI Resource
+                * An embedding model such as text-embedding-3-large must be deployed and accessible.
+            4. Azure Blob Storage
+                * Documents to be indexed must be stored in a container, or inserted in the future.
+            5. Azure Document Intelligence in Foundry Tools (optional):
+                * Used to extract structured text from complex file types such as scanned PDFs or images.
+    * Document Indexer Template
+        **1. Doc Ingestion from Azure Blob Storage using Azure Document Intelligence OCR into Azure Cosmso DB**
+            * My resume says Azure Blob Storage
+        2. Doc Ingestion from SharePoint using Azure Document Intelligence OCR into Azure Cosmos DB
+        3. Doc Ingestion from Azure Blob Storage into Azure Cosmsos DB
+        4. Doc Ingestion from SharePoint into Azure Cosmos DB.
+### Document Intelligence
+* https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0
+    * I'm going to say we used a Read model: It extracts printed and handwritten text.
+    * Document Intelligence Read Model:
+        * [Document Intelligence read model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/read?view=doc-intel-4.0.0&tabs=sample-code)
+            * Document Intelligence Read Optical Character Recognition (OCR) model runs at a higher resolution than Azure Vision Read and extracts print and handwritten text from PDF documents and scanned images. It also includes support for extracting text from Microsoft Word, Excel, PowerPoint, and HTML documents. It detects paragraphs, text lines, words, locations, and languages. 
+    * There is a REST API (also a python sdk but this is probably easier)
+        * https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api?view=doc-intel-4.0.0&preserve-view=true&pivots=programming-language-rest-api
+            * Prereqs
+                *  Once you have your Azure subscription, create a single-service or multi-service Document Intelligence resource, in the Azure portal, to get your key and endpoint.
+            * Analyze documents and get results
+                * A POST request is used to analyze documents with a prebuilt or custom model. A GET request is used to retrieve the result of a document analysis call. The modelId is used with POST and resultId with GET operations
+            * Get analyze results (GET Request)
+                * After you call the Analyze document API, call the Get analyze result API to get the status of the operation and the extracted data. Before you run the command, make these changes:
+
+
 
 
 # TO DO
