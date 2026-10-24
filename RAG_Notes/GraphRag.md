@@ -20,11 +20,31 @@
     * For direct access, download blobs and parse the vector data in your application.
     * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
 
-# 10/24/2026: How I'd actually solve it
-1. 
+# End
+___
 
-# Database: I think I can say that that coding part used the azure functions.
-## Cosmos DB and Azure Functions Embedding Generator
+# 10/24/2026: How I'd actually solve it (currently not in order)
+* To put data into Cosmos DB
+* Cosmos DB and Azure Functions Embedding Generator
+    * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/tree/main
+        * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
+            * This uses Azure Functions
+            * cosmos_embedding_generator()
+                * This function listens for changes to new or existing CosmosDb documents/items, and updates them in place with vector embeddings.
+            * is_document_new_or_modified()
+                * Checks hash for new documents and only embeds the new docs or does nothing if no new docs or embeds all if all new docs
+            * get_embeddings()
+                * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
+                * return response.model_dump()['data][0]['embedding']
+
+# End How I'd actually solve it (currently not in order)
+___
+
+
+___
+# Is this in How I'd actually solve it (currently not in order): Yes
+### Database: I think I can say that that coding part used the azure functions.
+#### Cosmos DB and Azure Functions Embedding Generator
 * Cosmos DB & Azure Functions Embedding Generator
     * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/tree/main
         * You can clearly create embeddings
@@ -37,6 +57,8 @@
                 * get_embeddings()
                     * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
                     * return response.model_dump()['data][0]['embedding']
+## End: Database: I think I can say that that coding part used the azure functions.
+___
 
 ## Document Indexer for Azure Cosmos DB (preview)
 * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
