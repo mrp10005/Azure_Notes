@@ -20,6 +20,9 @@
     * For direct access, download blobs and parse the vector data in your application.
     * For AI-powered search, use Azure AI Search’s vector search capabilities on the same data
 
+# 10/24/2026: How I'd actually solve it
+1. 
+
 # Database: I think I can say that that coding part used the azure functions.
 ## Cosmos DB and Azure Functions Embedding Generator
 * Cosmos DB & Azure Functions Embedding Generator
@@ -67,8 +70,10 @@
     * I'm going to say we used a Read model: It extracts printed and handwritten text.
     * Document Intelligence Read Model:
         * [Document Intelligence read model](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/read?view=doc-intel-4.0.0&tabs=sample-code)
-            * Document Intelligence Read Optical Character Recognition (OCR) model runs at a higher resolution than Azure Vision Read and extracts print and handwritten text from PDF documents and scanned images. It also includes support for extracting text from Microsoft Word, Excel, PowerPoint, and HTML documents. It detects paragraphs, text lines, words, locations, and languages. 
-    * There is a REST API (also a python sdk but this is probably easier)
+            * Document Intelligence Read Optical Character Recognition (OCR) model extracts print and handwritten text from PDF documents and scanned images. It also includes support for extracting text from Microsoft Word, Excel, PowerPoint, and HTML documents. It detects paragraphs, text lines, words, locations, and languages.
+            * The searchable PDF capability enables you to convert an analog PDF, such as scanned-image PDF files, to a PDF with embedded text.
+                * These aren't scanned images, they're actual PDFs
+        * There is a REST API (also a python sdk but this is probably easier)
         * https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-sdks-rest-api?view=doc-intel-4.0.0&preserve-view=true&pivots=programming-language-rest-api
             * Prereqs
                 *  Once you have your Azure subscription, create a single-service or multi-service Document Intelligence resource, in the Azure portal, to get your key and endpoint.
