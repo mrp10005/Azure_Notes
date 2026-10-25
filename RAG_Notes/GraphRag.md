@@ -51,6 +51,30 @@ ___
             2. Field Mappings: An indexer extracts text from a source field and sends it to a destination field in an index or knowledge store. Field mapping occurs after document cracking, but before transformations, when the indexer is reading from the source documents. When you define a field mapping, the value of the source field is sent as-is to the destination field with no modifications. Associate the content of source field to a destination field in a search index
             3. Skillset Execution: Skillsets can also add natural language processing. For example, you can add text translation or key phrase extraction.
             4. Output field mappings: Output field mappings associate the content of an internal enriched document (skill outputs) to destination fields in the index. Unlike field mappings, which are considered optional, an output field mapping is required for any transformed content that should be in the index.
+    * Chunking:
+        * https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit
+            * This shows how to do the chunking
+        * Output field mappings
+        * index projections
+            * https://learn.microsoft.com/en-us/azure/search/search-how-to-define-index-projections?tabs=rest-create-index%2Crest-create-index-projection
+                * The intent of an index projection is to control whether elements of the parent document, such as a file name or creation date:
+                    1. Repeat for each child (chunk) in a single index
+                    2. Are indexed as standalone search documents in the same index
+                    3. Ingested into separate indexes
+                * We recommend repeating parent fields in a single index because having different document shapes or splitting content into two indexes can be difficult to query, especially in classic search where index joins aren't supported.
+                * In Azure AI Search, chunking is performed by skills and thus depends on indexers. To define an index projection, specify it in a skillset.
+                * Prereqs
+                    1. Azure AI Search
+                    2. Indexer-based indexing pipeline
+                        * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview
+                    3. Supported data source having content that you want to chunk
+                        * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview#supported-data-sources
+                            * Azure Blob Storage and Azure Cosmso DB are listed
+                    4. A skill that chunks content, such as the Text Split Skill
+
+        * Skillsets
+            * https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets
+
 5. Formulate embeddings
 * **NOTE: When working with large embedding projects you can alternatively pass the model an array of inputs to embed rather than one input at a time. When you pass the model an array of inputs the max number of input items per call to the embedding endpoint is 2048.**
     * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
