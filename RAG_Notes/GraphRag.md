@@ -159,6 +159,9 @@ ___
                 * https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization
                     * Integrated vector embedding in Azure AI Search
                         * Integrated vectorization is an extension of the indexing and query pipelines in Azure AI Search. It adds the following capabilities:
+                            * Vector encoding during indexer-driven indexing
+                            * Vector encoding during queries
+                        * Using integrated vectorization during indexing
         * To add a vectorizer to an index, use the import wizard or index designer in the Azure portal, Indexes - Create Or Update (REST API), or an Azure SDK package. This article uses REST for illustration.
             * Indexes - Create or Update
                 * https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-04-01&tabs=HTTP
