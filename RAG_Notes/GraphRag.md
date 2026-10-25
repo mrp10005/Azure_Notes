@@ -23,9 +23,26 @@
 # End
 ___
 
-# 10/24/2026: How I'd actually solve it (currently not in order)
-* To put data into Cosmos DB
+# 10/24/2026: How I'd actually solve it
+1. Upload PDFs
+    * **TO WHERE**
+2. OCR
+3. Clean Data
+4. Chunk and Chunk Enrichment
+5. Formulate embeddings
+6. Store embedding sto vector database
+7. RAG information retrieval
+    * HNSW --> Vector Search
+    * Search Types: Vector, full text search, hybrid
+    * re-ranking
+    * Evaluate results: precision@k, recall@k
+    * Convert User query to embedding
+
+### OCR on PDFs
+* 
+### To put data into Cosmos DB as **embeddings**
 * Cosmos DB and Azure Functions Embedding Generator
+    * **NOTE: This is run once the OCR is run on the PDFs**
     * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/tree/main
         * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
             * This uses Azure Functions
@@ -40,7 +57,10 @@ ___
 # End How I'd actually solve it (currently not in order)
 ___
 
-
+# Good workflow
+* https://towardsdev.com/building-a-rag-search-app-with-gcp-bigquery-and-streamlit-a669e01741d1
+* https://github.com/jason202005/rag-gcp-streamlit/blob/main/app.py
+good_workflow
 ___
 # Is this in How I'd actually solve it (currently not in order): Yes
 ### Database: I think I can say that that coding part used the azure functions.
@@ -102,16 +122,27 @@ ___
             * Analyze documents and get results
                 * A POST request is used to analyze documents with a prebuilt or custom model. A GET request is used to retrieve the result of a document analysis call. The modelId is used with POST and resultId with GET operations
             * Get analyze results (GET Request)
-                * After you call the Analyze document API, call the Get analyze result API to get the status of the operation and the extracted data. Before you run the command, make these changes:
+                * After you call the Analyze document API, call the Get analyze result API to get the status of the operation and the extracted data. Before you run the command, make these changes
+### This might be to generate embeddings for your query
+* https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings?tabs=console
+    * Generate embeddings with Azure OpenAI
+        * **NOTE IT'S WITH FOUNDRY**
 
 
-
+### Model monitoring: Not really for rag but the traditiona stuff
+* https://github.com/statmike/gcp-mlops/blob/06bc8e2340bcce335e9e391bdf663c96fa206e5d/MLOps/Model%20Monitoring/bqml-model-monitoring-introduction.ipynb
+* https://github.com/statmike/gcp-mlops/blob/06bc8e2340bcce335e9e391bdf663c96fa206e5d/MLOps/Model%20Monitoring/bqml-model-monitoring-tutorial.ipynb
 
 # TO DO
 # MAKE SURE COSMOS DB 
 1. SUPPORTS AZURE AI SEARCH.
 2. SUPPORTS RAG
 3. YOU CAN PUT PDFS THERE AND IT CAN CONVERT THINGS TO EMBEDDINGS???
+    * You can convert things to embeddings
+    * Where do you store pdfs?
+4. ALSO NEED TO CLEAN THE DATA.
+    * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
+        * this example does: "Next we'll perform some light data cleaning by removing redundant whitespace and cleaning up the punctuation to prepare the data for tokenization."
 
 # Design a secure multitenant RAG inferencing solution
 * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
