@@ -25,12 +25,29 @@ ___
 
 # 10/24/2026: How I'd actually solve it
 1. Upload PDFs
-    * **TO WHERE**
+    * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
+        * Under requirements:
+            * Azure Blob Storage:
+                * Documents to be indexed must be stored in a container, or inserted in the future.
 2. OCR
+    * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
+        * Under 3. Choose a starting template
+            * "Doc ingestion from Azure Blob Storage using Azure Document Intelligence OCR into Azure Cosmos DB"
 3. Clean Data
+    * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
+        * Next we'll perform some light data cleaning by removing redundant whitespace and cleaning up the punctuation to prepare the data for tokenization
 4. Chunk and Chunk Enrichment
 5. Formulate embeddings
-6. Store embedding sto vector database
+6. Store embeddings to vector database
+    * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
+        * This code uses Azure Functions
+            * cosmos_embedding_generator()
+                * This function listens for changes to new or existing CosmosDb documents/items, and updates them in place with vector embeddings.
+            * is_document_new_or_modified()
+                * Checks hash for new documents and only embeds the new docs or does nothing if no new docs or embeds all if all new docs
+            * get_embeddings()
+                * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
+                * return response.model_dump()['data][0]['embedding']
 7. RAG information retrieval
     * HNSW --> Vector Search
     * Search Types: Vector, full text search, hybrid
@@ -127,6 +144,11 @@ ___
 * https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings?tabs=console
     * Generate embeddings with Azure OpenAI
         * **NOTE IT'S WITH FOUNDRY**
+
+### Azure Database to support Vector Search.
+* This was linked from this article (https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line)
+    * [Data source - Azure Cosmos DB for MongoDB vCore (classic)]https://learn.microsoft.com/en-us/azure/foundry-classic/openai/references/cosmos-db?tabs=python
+
 
 
 ### Model monitoring: Not really for rag but the traditiona stuff
