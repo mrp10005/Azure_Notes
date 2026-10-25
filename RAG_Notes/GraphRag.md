@@ -167,6 +167,19 @@ ___
                             * Vector encoding during indexer-driven indexing
                             * Vector encoding during queries
                         * Using integrated vectorization during indexing
+                            * For integrated data chunking and vector conversions, you're taking a dependency on the following components:
+                                * An indexer, which retrieves raw data from a supported data source and drives the pipeline engine.
+                                * A search index to receive the chunked and vectorized content.
+                                    * Search Indexes in Azure AI Search
+                                        * https://learn.microsoft.com/en-us/azure/search/search-what-is-an-index
+                                            * In Azure AI Search, a search index is your searchable content on a search service, available to the local search engine for indexing, agentic retrieval, full-text search, vector search, hybrid search, and filtered queries.
+                                            * An index is defined by a schema that's saved to your search service, with data ingestion following as a second step.
+                                            * Indexed content exists on your search service, apart from your primary external data stores.
+                                            * Schema of a search index
+                                                * In Azure AI Search, indexes contain search documents. Conceptually, a document is a single unit of searchable data in your index.
+                                                    * Search Index is like a table and documents are like rows in a table.
+                                                        ![index_schema](../images/index_schema.png "index_schema")
+                                                    
         * To add a vectorizer to an index, use the import wizard or index designer in the Azure portal, Indexes - Create Or Update (REST API), or an Azure SDK package. This article uses REST for illustration.
             * Indexes - Create or Update
                 * https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-04-01&tabs=HTTP
