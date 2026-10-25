@@ -44,7 +44,7 @@ ___
 3. Clean Data
     * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
         * Next we'll perform some light data cleaning by removing redundant whitespace and cleaning up the punctuation to prepare the data for tokenization
-4. Chunk and Chunk Enrichment
+4. Chunk and Chunk Enrichment: NOTE: Here I am uploading data to blob, Creating an index, datasource, skillset and indexer on Azure AI Search, chunking, enriching and saving vectors and non-vector in Azure AI Search
     * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview
         * I'm not going to say we did this because it's so much work
             1. Document Cracking: Opening files and extracting content
@@ -71,10 +71,19 @@ ___
                         * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview#supported-data-sources
                             * Azure Blob Storage and Azure Cosmso DB are listed
                     4. A skill that chunks content, such as the Text Split Skill
+                        * **NOTE: This allows you to chunk and index your data with Azure AI Search**
+                            * **The jupyternotebook example is**
+                                1. **uploading a pdf to a blob container**
+                                2. **Creates an index, datasource, skillset and indexer on Azure AI Search**
+                                * **The skillset includes a text split skill that chunks the data and calls the embedding model on Azure OpenAI.**
+                                * **Vector and non-vector chunks are indexed in Azure AI Search.**
                         * Test Split Skill
                             * https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit
-                                * Can be used as a REST API
-                                * Talks about chunking techniques
+                                * The Text Split skill breaks text into chunks of text
+                                * Can be used as a REST API 
+                        * Chunk large documents for RAG and vector search in Azure AI Search
+                            * https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents
+                                * Common Chunking Techniques
                                     * Ex: Fixed-size Chunks: Text Split Skill (splitting by pages (defined by character length))
                                 * Content overlap considerations
                                     * When you chunk data based on fixed size, overlapping a small amount of text between chunks can help maintain continuity and context. We recommend starting with a chunk size of 512 tokens (approximately 2,000 characters) and an initial overlap of 25%, which equals 128 tokens. This overlap ensures smoother transitions between chunks without excessive duplication.
