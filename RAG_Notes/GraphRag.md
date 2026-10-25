@@ -71,6 +71,27 @@ ___
                         * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview#supported-data-sources
                             * Azure Blob Storage and Azure Cosmso DB are listed
                     4. A skill that chunks content, such as the Text Split Skill
+                        * Test Split Skill
+                            * https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit
+                                * Can be used as a REST API
+                                * Talks about chunking techniques
+                                    * Ex: Fixed-size Chunks: Text Split Skill (splitting by pages (defined by character length))
+                                * Content overlap considerations
+                                    * When you chunk data based on fixed size, overlapping a small amount of text between chunks can help maintain continuity and context. We recommend starting with a chunk size of 512 tokens (approximately 2,000 characters) and an initial overlap of 25%, which equals 128 tokens. This overlap ensures smoother transitions between chunks without excessive duplication.
+                                * How chunking fits into the workflow
+                                    * If you have large documents, insert a chunking step into indexing and query workflows that breaks up large text.
+                                * Chunking Example
+                                    * Text split Skill
+                                        * pages (default). Chunks are made up of multiple sentences.
+                                        maximumPageLength defines the maximum number of characters or tokens in each chunk. 
+                                        * pageOverlapLength defines how many characters from the end of the previous page are included at the start of the next page.
+                                        * https://github.com/Azure/azure-search-vector-samples/blob/main/demo-python/code/data-chunking/textsplit-data-chunking-example.ipynb
+                                            1. Upload sample PDF for chunking. They create a blob container on Azure Storage and load a single large PDF into the container
+                                            2. Create the index and run the indexer
+                                                * This step creates an index, data source, skillset, and indexer on Azure AI Search. The skillset includes a text split skill that chunks the data and calls the embedding model on Azure OpenAI. Vector and non-vector chunks are indexed in Azure AI Search.
+
+                                                ![textsplit_data_chunking_example](../images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
+                                                
 
         * Skillsets
             * https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets
