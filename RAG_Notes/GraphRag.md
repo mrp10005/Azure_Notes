@@ -24,7 +24,15 @@
 ___
 
 # 10/24/2026: How I'd actually solve it
+# NTOE: I definitely need to use azure ai search
 1. Upload PDFs
+    * https://www.youtube.com/watch?v=sEImMaovc1Q
+        * Two azure storage accounts (us-east and us-west)
+            * Storage Browsers: This is where things are stored
+                * Blob Container: Simplest version of being able to use storage
+                    * We can add a container
+                    * Used for anything - structured, semi or unstructured
+                    * You could upload a sql file, .png file too
     * https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/document-indexer
         * Under requirements:
             * Azure Blob Storage:
@@ -37,7 +45,15 @@ ___
     * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
         * Next we'll perform some light data cleaning by removing redundant whitespace and cleaning up the punctuation to prepare the data for tokenization
 4. Chunk and Chunk Enrichment
+    * https://learn.microsoft.com/en-us/azure/search/search-indexer-overview
+        * I'm not going to say we did this because it's so much work
+            1. Document Cracking: Opening files and extracting content
+            2. Field Mappings: An indexer extracts text from a source field and sends it to a destination field in an index or knowledge store. Field mapping occurs after document cracking, but before transformations, when the indexer is reading from the source documents. When you define a field mapping, the value of the source field is sent as-is to the destination field with no modifications. Associate the content of source field to a destination field in a search index
+            3. Skillset Execution: Skillsets can also add natural language processing. For example, you can add text translation or key phrase extraction.
+            4. Output field mappings: Output field mappings associate the content of an internal enriched document (skill outputs) to destination fields in the index. Unlike field mappings, which are considered optional, an output field mapping is required for any transformed content that should be in the index.
 5. Formulate embeddings
+* **NOTE: When working with large embedding projects you can alternatively pass the model an array of inputs to embed rather than one input at a time. When you pass the model an array of inputs the max number of input items per call to the embedding endpoint is 2048.**
+    * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
 6. Store embeddings to vector database
     * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
         * This code uses Azure Functions
@@ -48,12 +64,18 @@ ___
             * get_embeddings()
                 * response = OPENAI_CLIENT.embeddings.create(input = input_text,dimensions = OPENAI_DIMENSIONS,model = OPENAI_DEPLOYMENT_NAME)
                 * return response.model_dump()['data][0]['embedding']
+    * Create an indexer in Azure AI Search
+        * https://learn.microsoft.com/en-us/azure/search/search-how-to-create-indexers?tabs=portal
+            * Skills-based indexing: Extends indexing through built-in or custom skills that generate new searchable content. For example, you can add integrated machine learning for analysis over images and unstructured text, extracting or inferring text and structure. You can also use skills to chunk and vectorize content from text and images. Skills-based indexing generates new content that doesn't exist in your external data source. New content becomes part of your index when you add fields to the index schema that accept incoming data.
 7. RAG information retrieval
     * HNSW --> Vector Search
     * Search Types: Vector, full text search, hybrid
     * re-ranking
     * Evaluate results: precision@k, recall@k
     * Convert User query to embedding
+        * I think I can just do this: 
+            * https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings?tabs=console
+                * You can just take the query, and convert it to an embedding using the same embedding model
 
 ### OCR on PDFs
 * 
@@ -145,11 +167,13 @@ ___
     * Generate embeddings with Azure OpenAI
         * **NOTE IT'S WITH FOUNDRY**
 
-### Azure Database to support Vector Search.
+### Azure Database to support Vector Search. Clearly states azure cosmos DB
 * This was linked from this article (https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line)
     * [Data source - Azure Cosmos DB for MongoDB vCore (classic)]https://learn.microsoft.com/en-us/azure/foundry-classic/openai/references/cosmos-db?tabs=python
 
-
+# AI enrichment in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/cognitive-search-concept-intro
+    * In Azure AI Search, AI enrichment refers to integration with Foundry Tools to process content that isn't searchable in its raw form. Through enrichment, analysis and inference are used to create searchable content and structure where none previously existed.
 
 ### Model monitoring: Not really for rag but the traditiona stuff
 * https://github.com/statmike/gcp-mlops/blob/06bc8e2340bcce335e9e391bdf663c96fa206e5d/MLOps/Model%20Monitoring/bqml-model-monitoring-introduction.ipynb
@@ -165,6 +189,8 @@ ___
 4. ALSO NEED TO CLEAN THE DATA.
     * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
         * this example does: "Next we'll perform some light data cleaning by removing redundant whitespace and cleaning up the punctuation to prepare the data for tokenization."
+
+
 
 # Design a secure multitenant RAG inferencing solution
 * https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag
