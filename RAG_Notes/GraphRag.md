@@ -150,6 +150,25 @@ ___
 5. Formulate embeddings
 * **NOTE: When working with large embedding projects you can alternatively pass the model an array of inputs to embed rather than one input at a time. When you pass the model an array of inputs the max number of input items per call to the embedding endpoint is 2048.**
     * https://learn.microsoft.com/en-us/azure/foundry/openai/tutorials/embeddings?tabs=command-line
+* Configure a vectorizer in a search index
+    * https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-configure-vectorizer
+        * NOTE: Azure AI Search is available as a REST API
+        * In Azure AI Search, a vectorizer converts text or images into vectors during query execution, allowing you to submit plain-text queries against vector fields without computing embeddings yourself.
+        * A vectorizer is defined in a search index and assigned to vector fields through a vector profile. **At query time, the vectorizer calls an embedding model to generate a vector from your query input.**
+            * Integrated vector embedding in Azure AI Search
+                * https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization
+                    * Integrated vector embedding in Azure AI Search
+                        * Integrated vectorization is an extension of the indexing and query pipelines in Azure AI Search. It adds the following capabilities:
+        * To add a vectorizer to an index, use the import wizard or index designer in the Azure portal, Indexes - Create Or Update (REST API), or an Azure SDK package. This article uses REST for illustration.
+            * Indexes - Create or Update
+                * https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-04-01&tabs=HTTP
+                    * VectorSearch:
+                        * Contains configuration options related to vector search.
+                    * VectorSearchAlgorithmKind:
+                        * The algorithm used for indexing and querying
+                            * hnsw: HNSW (Hierarchical Navigable Small World), a type of approximate nearest neighbors algorithm.
+                    * VectorSearchAlgorithmMetric: The similarity metric to use for vector comparisons. It is recommended to choose the same similarity metric as the embedding model was trained on.
+                        * cosine, euclidean, dotProduct
 6. Store embeddings to vector database
     * https://github.com/AzureCosmosDB/cosmos-embeddings-generator/blob/main/python/function_app.py
         * This code uses Azure Functions
