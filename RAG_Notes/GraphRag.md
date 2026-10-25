@@ -23,6 +23,11 @@
 # End
 ___
 
+# **Azure Search Classic RAG**
+## This is probably really good and probably has everything I need
+* https://github.com/Azure-Samples/azure-search-classic-rag/tree/main
+# **End Azure Search Classic RAG**
+
 # 10/24/2026: How I'd actually solve it
 # NTOE: I definitely need to use azure ai search
 1. Upload PDFs
