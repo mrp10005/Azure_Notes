@@ -85,26 +85,67 @@
 
                 ![diagnostic_settings_9](images/diagnostic_settings_9.png "diagnostic_settings_9")
 
-                
+## Plan and manage costs of an Azure AI Search service
+* https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
+* Azure AI Search is available in two pricing models:
+1. Dedicated: Provisioned capacity with fixed pricing. You select a service tier and you're billed per hour based on Search Units (SUs). Best for steady, predictable, high-utilization workloads.
+2. Serverless (preview): Consumption-based pricing measured by Compute Units per hour (CU/hr) and per-GB/month for indexed storage. Best for infrequent, bursty, or highly variable workloads.
 
+## Choose a pricing model and service tier in Azure AI Search
+* Both models provide the same core search features (with a few minor exceptions for the Serverless preview noted below). The primary difference is pricing and scale behavior, not capabilities.
+* When you create a search service, you must choose a pricing model and service tier. Azure AI Search offers two pricing models, each suited to different workload patterns, with associated service tiers that determine capacity and features:
+1. Dedicated: Best for: Steady, predictable, high-utilization workloads
+2. Serverless (preview): Best for: Infrequent, bursty, or highly variable workloads
 
+## Service limits in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-limits-quotas-capacity
+* Maximum limits on storage, workloads, and quantities of indexes and other objects depend on the pricing model of your Azure AI Search service.
+* Azure AI Search supports two pricing models, each with associated service tiers. The tier you select impacts the service limits outlined in this guidance.
 
-                
+## Estimate and manage capacity of a search service
+1. Dedicated: Plan capacity by sizing replicas and partitions and selecting a service tier.
+    * Pre-provision capacity directly by using replicas and partitions.
+    * Estimate required storage (partitions) and required throughput (replicas).
+    * Choose a service tier to provision the capacity needed based on expected peak demand.
+2. Serverless (preview): The service automatically manages capacity based on usage and service limits. You don't need to pre-provision capacity. Instead, optimize your workload efficiency to manage cost.
+    * Capacity automatically scales with demand (can scale to zero when idle).
+    * You're billed based on actual usage as measured by Compute Units (CUs) and storage.
 
-                
-
-                
-
-
-
-                
-
-                
-
-                
-
-
-
-                
-
-                
+## Azure AI Search regions list
+* East US and East US 2:
+    * Offers:
+        * AI Enrichment
+        * Agentic Retrieval
+        * Semantic ranker
+        * Availability zones
+        * Query rewrite
+* West US
+    * Offers:
+        * AI Enrichment
+        * Agentic Retrieval
+        * Semantic ranker
+        * Serverless
+        * Query rewrite
+* West US 2 and 3
+    * Offers:
+        * AI Enrichment
+        * Agentic Retrieval
+        * Semantic ranker
+        * Availability zones
+        * Serverless
+        * Query rewrite
+* UK South
+    * Offers:
+        * AI Enrichment
+        * Agentic Retrieval
+        * Semantic ranker
+        * Availability zones
+        * Serverless
+        * Query rewrite
+* Germany West Central:
+    * Offers:
+        * AI Enrichment
+        * Agentic Retrieval
+        * Semantic ranker
+        * Availability zones
+        * Query rewrite
