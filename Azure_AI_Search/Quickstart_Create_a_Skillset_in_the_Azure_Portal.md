@@ -22,5 +22,12 @@
 5. semantic ranking
 * https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic?pivots=rest
     * Quickstart: Semantic ranking
+        * In this quickstart, you add semantic ranking to an existing Azure AI Search index and run semantic queries to improve result relevance
+        * Semantic ranking is query-side functionality that uses machine reading comprehension to rescore search results, promoting the most semantically relevant matches to the top of the list.
+        * You can add a semantic configuration to an existing index with no rebuild requirement.
+        * Semantic ranking is most effective for informational or descriptive text.
+        * First need an index with descriptive text fields attributed as searchable or retrievable.
+        * Full-text query ranked by BM25, so results match on individual query terms and linguistic variants rather than the overall meaning of the query
+        * **NOTE: Probably don't use if using RAG: At the end it says this: The query and the indexed content must be closely aligned for an answer to be returned. If no candidate meets the confidence threshold, the response doesn't include an answer. This example uses a question that's known to produce a result so that you can see the syntax. If answers aren't useful for your scenario, omit the answers parameter from your request. For composed answers, consider a RAG pattern or agentic retrieval.**
 6. index scheduling
 * Not doing because not scheduled
