@@ -206,3 +206,6 @@
 
 ## Design patterns for multitenant SaaS applications and Azure AI Search
 * https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
+    * A multitenant application is one that provides the same services and capabilities to any number of tenants who can't see or share the data of any other tenant. This article discusses tenant isolation strategies for multitenant applications built with Azure AI Search.
+    * Azure AI Search concepts
+        * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
