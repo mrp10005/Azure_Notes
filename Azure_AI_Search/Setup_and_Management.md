@@ -230,3 +230,25 @@
         * Each tenant has individual ownership of API keys.
         * For applications where each tenant has a large footprint or the workload has little variability from tenant to tenant, the service-per-tenant model is an effective choice as resources aren't shared across various tenants’ workloads.
         * The service-per-tenant model is an efficient choice for applications with a global footprint. With geographically distributed tenants, it's easy to have each tenant's service in the appropriate region.
+
+## Manage your Azure AI Search service using REST APIs
+* https://learn.microsoft.com/en-us/azure/search/search-manage-rest
+* This article discusses:
+    * Create or update a service
+    * Create a service with an auto-generated DNS label
+    * Upgrade a service
+    * Change pricing tiers
+    * Configure role-based access control for data plane
+    * Configure confidential computing
+    * Enable Azure role-based access control for data plane
+    * Enforce a customer-managed key policy
+    * Disable workloads that push data to external resources
+    * Create a query key
+    * Regenerate an admin key
+    * List private endpoint connections
+    * List search operations
+    * Delete a search service
+
+## Upgrade your Azure AI Search service in the Azure portal
+* https://learn.microsoft.com/en-us/azure/search/search-how-to-upgrade
+* An upgrade brings older search services to the capabilities of new services created in the same region. Specifically, it upgrades the computing power of the underlying service. This one-time operation doesn't introduce breaking changes to your application, and you shouldn't need to change any code.
