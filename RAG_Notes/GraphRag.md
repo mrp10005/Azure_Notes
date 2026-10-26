@@ -56,6 +56,8 @@ ___
             2. Field Mappings: An indexer extracts text from a source field and sends it to a destination field in an index or knowledge store. Field mapping occurs after document cracking, but before transformations, when the indexer is reading from the source documents. When you define a field mapping, the value of the source field is sent as-is to the destination field with no modifications. Associate the content of source field to a destination field in a search index
             3. Skillset Execution: Skillsets can also add natural language processing. For example, you can add text translation or key phrase extraction.
             4. Output field mappings: Output field mappings associate the content of an internal enriched document (skill outputs) to destination fields in the index. Unlike field mappings, which are considered optional, an output field mapping is required for any transformed content that should be in the index.
+            * https://learn.microsoft.com/en-us/azure/search/search-get-started-skillset
+                * The indexer automates the process of extracting content from your data source, loading the index, and driving skillset execution.
     * Chunking:
         * https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit
             * This shows how to do the chunking
@@ -243,7 +245,9 @@ ___
         * I think I can just do this: 
             * https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings?tabs=console
                 * You can just take the query, and convert it to an embedding using the same embedding model
-
+8. re-rank
+* Quickstart: Semantic ranking
+    * https://learn.microsoft.com/en-us/azure/search/search-get-started-semantic?pivots=rest
 
 ### OCR on PDFs
 * 
