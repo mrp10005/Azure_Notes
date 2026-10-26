@@ -149,3 +149,60 @@
         * Semantic ranker
         * Availability zones
         * Query rewrite
+
+## How to manage Azure AI Search deployments in high-demand regions
+* Consider alternative regions and off-peak deployment
+1. Deploy to an alternative region. (Recommended path) Azure AI Search is available across many Azure regions with consistent APIs, SDKs, SLAs, and compliance certifications. For most workloads, the operational difference between regions within the same geography is negligible. See the following section, Criteria for selecting an alternative region, for a full evaluation framework.
+2. Retrying the service during off-peak hours is also a viable consideration.
+    * Can't do this because can't just wait for another time to do it
+* Criteria for selecting an alternative region
+    * Network latency
+    * Compliance
+    * Availability Zones
+    * Feature and model availability
+    * Data residency and sovereignty
+    * Pricing
+
+## Reliability in Azure AI Search
+* Production deployment recommendations for reliability
+    * Use a billable tier that has at least two replicas. This configuration makes your search service more resilient to transient faults and maintenance operations. It also meets the service-level agreement (SLA) for AI Search. The SLA requires two replicas for read-only workloads and three or more replicas for read-write workloads.
+* Reliability architecture overview
+    * When you use AI Search, you create a search service. Each search service supports many search indexes that store your searchable content.
+    * AI Search isn't designed as a primary data store. Instead, you use indexers to connect your search service to external data sources. An indexer crawls the source data, invokes skills that perform processing and enrichment, and populates your index with the skill outputs.
+    * You also configure the number of replicas for your service. In AI Search, a replica is a copy of your service's search engine. You can think of a replica as representing a single virtual machine (VM). Each search service can have between 1 and 12 replicas.
+* Resilience to transient faults
+    * AI Search indexers have built-in transient fault handling. If a data source is briefly unavailable, the indexer is designed to recover and retry. It uses change tracking to resume indexing from the last successfully indexed document.
+* Resilience to availability zone failures
+    * Availability zones are physically separate groups of datacenters within an Azure region. When one zone fails, services can fail over to one of the remaining zones
+* Behavior when all zones are healthy
+    * This section describes what to expect when search services are configured for zone redundancy and all availability zones are operational.
+    * Traffic routing between zones: AI Search performs automatic load balancing of all queries and writes across all of the available replicas. 
+    * Data replication between zones: Changes in data are automatically replicated between replicas across availability zones.
+* Behavior during a zone failure
+    * This section describes what to expect when search services are configured for zone redundancy and an availability zone outage occurs.
+    * Detection and response: AI Search is responsible for detecting a failure in an availability zone. 
+    * Traffic rerouting: When a zone fails, AI Search detects the failure and routes requests to active replicas in the surviving zones.
+
+## Multi-region deployments in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-multi-region?tabs=push-apis%2Capplication-gateway
+* This article describes the components of a multi-region solution, which relies on your custom script or code to handle failover if a service becomes unavailable.
+* Why use multiple regions?
+    * Resiliency to region outages. If there's an outage, Azure AI Search doesn't provide instant failover to another region.
+    * Fast performance for a globally distributed application. If indexing and query requests come from around the world, users who are closest to the host data center experience faster performance. Creating more services in regions with close proximity to these users can equalize performance for everyone.
+* Data synchronization
+    * To synchronize two or more distinct search services, you can either:
+        * Push content into an index using Documents - Index (REST API) or an equivalent API in the Azure SDKs.
+        * Pull content into an index using an indexer.
+    * Push APIs
+        * If you use the REST APIs to push content into your index, you can synchronize multiple search services by sending updates to each service whenever changes occur. Ensure that your code handles cases in which an update fails for one service but succeeds for other services.
+    * Pull APIs (indexers)
+        * If you have an indexer on one search service, you can create a second indexer on a second service to reference the same data source. Each service in each region has its own indexer and target index. Although the indexes are independent and store their own copies of the data, they remain synchronized because the indexers pull from the same source.
+* Request failover and redirection
+    * For redundancy at the request level, Azure provides several load-balancing options:
+        * Azure Application Gateway
+            * Use Azure Application Gateway to load balance between servers in a region at the application layer.
+            * By default, service endpoints are accessed through a public internet connection. Use Application Gateway if you set up a private endpoint for client connections that originate from within a virtual network.
+        * Traffic Manager doesn't provide an endpoint for a direct connection to Azure AI Search. Instead, requests are assumed to flow from Traffic Manager to a search-enabled web client to a search service on the backend. In this scenario, the service and client are in the same region. If one service goes down, the client fails, and Traffic Manager redirects to the remaining client.
+
+## Design patterns for multitenant SaaS applications and Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
