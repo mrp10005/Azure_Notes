@@ -1,5 +1,19 @@
 # Monitoring with azure ai search
 
+## **NOTE: This is what Azure Monitor has**
+* **ignore the link because it's an observability agent I can say I sometimes uses the Observability agent though**
+* https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-overview
+
+![azure_monitor](images/azure_monitor.png "azure_monitor")
+
+## Performance
+* https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/monitoring.md#dashboard
+* To see the performance data, go to the Application Insights resource in your resource group, click on the "Investigate -> Performance" blade and navigate to any HTTP request to see the timing data. To inspect the performance of chat requests, use the "Drill into Samples" button to see end-to-end traces of all the API calls made for any chat request:
+
+![performance](images/performance.png "performance")
+
+___
+
 ### NOTE: Configure diagnostic logging for Azure AI Search is also in Setup_and_Management.md
 
 ## Configure diagnostic logging for Azure AI Search
@@ -286,3 +300,23 @@ __
 
 #### Hypothetical Problem: Average query latency was up, average queries per minute didn't have any spikes but shows some variance, and indexing operations ticket up at the same time as the query latency.
 * From this insight, we can see that it took about 3 minutes for the search service to become busy enough for indexing to affect query latency. We can also see that after indexing completed, it took another 3 minutes for the search service to complete all the work from the newly indexed content, and for query latency to resolve.
+
+___
+## Tips for better performance in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-performance-tips
+
+### Index Size and Schema
+#### Be selective in field attribution
+* Only select needed fields
+* Degradation of indexing performance due to the extra work required to process the content in the field, and then store it within the search inverted index (set the "searchable" attribute only on fields that contain searchable content).
+* Creates a larger surface that each query has to cover. All fields marked as searchable are scanned in a full text search.
+* Increases operational costs due to extra storage. Filtering and sorting requires additional space for storing original (non-analyzed) strings. Avoid setting filterable or sortable on fields that don't need it.
+#### **Query design**
+* Number of searchable fields. Each additional searchable field results in more work for the search service
+* Use keyword searches, not prefix search or fuzzy search or regex search
+* Number of facets. Adding facets to queries requires aggregations for each query. Requesting a higher "count" for a facet also requires extra work by the service.
+* Limit high cardinality fields. A high cardinality field refers to a facetable or filterable field that has a significant number of unique values, and as a result, consumes significant resources when computing results. For example, setting a Product ID or Description field as facetable and filterable would count as high cardinality because most of the values from document to document are unique.
+* Add partitions for slow individual queries: A partition splits data across extra computing resources. Two partitions split data in half, a third partition splits it into thirds, and so forth.
+
+___
+
