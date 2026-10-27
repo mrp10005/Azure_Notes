@@ -106,3 +106,62 @@ AZURE_STORAGE_CONNECTION: str = "PUT YOUR AZURE STORAGE CONNECTION STRING HERE (
 * In this series, we use the Azure OpenAI embedding skill, which calls the text-embedding-3-large model on Azure OpenAI. The skill is specified in the next exercise. We set dimensions to 1024 in both the vector field and in the skill definition.
 
 ## 2-build-the-pipeline.ipynb
+* Automated indexing pipeline for a RAG solution on Azure AI Search
+* **Indexing automation is through an indexer that drives indexing and skillset execution, providing integrated data chunking and vectorization on a one-time or recurring basis for incremental updates.**
+
+#### Create an Index
+* They create a search index
+    * this has fields
+* They configure the vector search configuration
+    * This has the actual vector search (HNSW)
+    * Vectorizer - Looks like it's calling the embedding models
+* Create the serach index (it's really the index)
+index = SearchIndex(name=index_name, fields=fields, vector_search=vector_search)
+
+#### Create a data source connection to PDFs in Azure Blob Storage.
+* Note: There is a document limit for indexers of 16 MB per API call
+* NOTE: There is AI enrichment data limits
+    *  The maximum input is 50,000 characters, as measured by String.Length, for the Entity Recognition skill, Entity Linking skill, Key Phrase Extraction skill, Language Detection skill, and PII Detection skill. The Sentiment skill has a 5,000-character maximum.
+
+#### Create a skillset
+* This skillset:
+    1. chunks: Text Split skill to chunk your content
+    2. embeds data: embedding skill that create vector representations of your chunked content
+    3. uses entity recognition to detect location entities.
+        * categories: Array of categories that should be extracted. Possible category types: "Person", "Location", "Organization"
+    4. Index projection
+        * Note: For the code below:
+            * https://learn.microsoft.com/en-us/azure/search/search-how-to-define-index-projections?tabs=rest-create-index%2Crest-create-index-projection
+                * If you're chunking content for either a RAG pattern or vectorization, you can specify an index projection to control one-to-many indexing, where source content (one) is projected to one or more indexes (many).
+                * We recommend repeating parent fields in a single index because having different document shapes or splitting content into two indexes can be difficult to query, especially in classic search where index joins aren't supported.
+
+```python
+index_projections = SearchIndexerIndexProjection(  
+    selectors=[  
+        SearchIndexerIndexProjectionSelector(  
+            target_index_name=index_name,  
+            parent_key_field_name="parent_id",  
+            source_context="/document/pages/*",  
+            mappings=[  
+                InputFieldMappingEntry(name="chunk", source="/document/pages/*"),  
+                InputFieldMappingEntry(name="text_vector", source="/document/pages/*/text_vector"),
+                InputFieldMappingEntry(name="locations", source="/document/pages/*/locations"),  
+                InputFieldMappingEntry(name="title", source="/document/metadata_storage_name"),  
+            ],  
+        ),  
+    ],  
+    parameters=SearchIndexerIndexProjectionsParameters(  
+        projection_mode=IndexProjectionMode.SKIP_INDEXING_PARENT_DOCUMENTS  
+    ),  
+) 
+```
+
+#### Create an Indexer
+* Indexers are the component that sets all of the processes in motion. It drives the pipeline.
+* **In this step, create and run the indexer to retrieve the data from Blob storage, execute the skills, including chunking and vectorization, and load the index.**
+
+#### Check results
+* Send a query to confirm your index is operational. This request converts the text string "what's NASA's website?" into a vector for a vector search. **There is no chat or generative AI at this point. The results are verbatim content from your search index.**
+
+### 3-search-and-generate-answers.ipynb
+* let's see how to connect Azure AI Search to an LLM for conversational search.
