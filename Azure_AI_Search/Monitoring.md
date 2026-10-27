@@ -23,7 +23,8 @@
         2. In a query window, you can run Kusto queries against your logs.
 
         ![kusto_query](images/kusto_query.png "kusto_query")
-* Diagnostic Settings in Azure Monitor
+        
+## Diagnostic Settings in Azure Monitor
 * https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings?tabs=portal
     * You can use diagnostic settings in Azure Monitor to collect resource logs and to send platform metrics and the activity log to various destinations. Create a separate diagnostic setting for each resource that you want to collect data from. 
     * How to route platform logs using diagnostic settings
