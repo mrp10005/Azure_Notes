@@ -10,6 +10,8 @@
     * Explain what AI Search is
 5. Quickstart_Vector_Search.md
     * Using an endpoint t ocreate a vector index, upload documents to the index and query the index
+#### azure_search_classic_rag
+* Good overview
 
 # Azure_Notes
 * https://www.youtube.com/@AzureInnovationStation/videos
