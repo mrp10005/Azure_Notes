@@ -2,6 +2,41 @@
 * https://github.com/Azure-Samples/azure-search-classic-rag/tree/main
 * classic pattern for building RAG solutions on Azure AI Search. Classic RAG uses the original search engine pipeline instead of agentic retrieval, with no LLM integration except for at the end of the pipeline when you pass the search results to an LLM for answer formulation
 
+## Steps:
+1. Create the index
+    1. Create an index
+        * Include fields like: parent_id, title, Person/Location/Organization, chunk_id, chunk, text_vector
+    2. Configure the vector search configuration 
+        * Includes:
+            * VectorSearch: HNSW
+            * Embedding model
+    3. Semantic config and semantic search
+2. Create a data source connection to PDFs in Azure Blob Storage.
+3. Crete the skillset
+    1. chunks: Text Split skill to chunk your content
+    2. embeds data: embedding skill that create vector representations of your chunked content
+    3. uses entity recognition to detect location entities.
+        * categories: Array of categories that should be extracted. Possible category types: "Person", "Location", "Organization"
+    4. Index projection
+        * Note: For the code below:
+            * https://learn.microsoft.com/en-us/azure/search/search-how-to-define-index-projections?tabs=rest-create-index%2Crest-create-index-projection
+                * If you're chunking content for either a RAG pattern or vectorization, you can specify an index projection to control one-to-many indexing, where source content (one) is projected to one or more indexes (many).
+                * We recommend repeating parent fields in a single index because having different document shapes or splitting content into two indexes can be difficult to query, especially in classic search where index joins aren't supported.
+4. Create a new indexer and load the index
+    * Indexers are the component that sets all of the processes in motion. It drives the pipeline.
+    * **In this step, create and run the indexer to retrieve the data from Blob storage, execute the skills, including chunking and vectorization, and load the index.**
+5. Create the grounded_prompt
+6. Add semantic ranker
+    * A semantic configuration has a name and a prioritized list of fields to help optimize the inputs to semantic ranker.
+    * Code below explained by gemini
+        * The semantic ranker uses advanced deep learning models to understand the intent and context of a user's query, going far beyond traditional keyword matching. For this to work effectively, the search engine needs to know which fields in your index serve what purpose. This code tells Azure AI Search how to map your index fields to those specific roles.
+7. Choose hybrid, vector or text search
+* Note: They're doing hybrid: a keyword search on "query", with text-to-vector conversion for "vector_query". The vector query finds 50 nearest neighbor matches in the search index
+```python
+query="What's the NASA earth book about?"
+vector_query = VectorizableTextQuery(text=query, k_nearest_neighbors=50, fields="text_vector")
+```
+
 ### What this shows us
 * Set up your development environment. Choose your models for embeddings and chat. Learn how to structure an index for conversational search.
 * Set up an indexing pipeline that loads, chunks, embeds, and ingests searchable content.
@@ -261,3 +296,9 @@ semantic_config = SemanticConfiguration(
 # Create the semantic settings with the configuration
 semantic_search = SemanticSearch(configurations=[semantic_config])
 ```
+
+## 5-minimize-storage-and-costs.ipynb (prob don't really need to know too much about this so keeping this high level)
+* Azure AI Search offers several approaches for reducing the size of vector indexes.
+### Update the index for reduced storage
+* Vector compression. Scalar quantization provides this capability
+* Eliminate optional storage. If you only need vectors for queries and not in a response payload, you can drop the vector copy used for search results.
