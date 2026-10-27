@@ -1,3 +1,16 @@
+# 10/27/2026: To use
+#### Azure_AI_Search
+1. Setup_and_Management.md
+    * Don't need to know everything but good for setting it up
+2. Monitoring.md
+    * Don't need to know everything but this is good for just monitoring.
+3. Quickstart_Create_a_Skillset_in_the_Azure_Portal.md
+    * Very high level overview
+4. Azure_AI_Search.md
+    * Explain what AI Search is
+5. Quickstart_Vector_Search.md
+    * Using an endpoint t ocreate a vector index, upload documents to the index and query the index
+
 # Azure_Notes
 * https://www.youtube.com/@AzureInnovationStation/videos
 
