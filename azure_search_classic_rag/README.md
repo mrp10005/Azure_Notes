@@ -12,6 +12,8 @@
 * No management of chat history and context. Chat history is typically stored and managed separately from your grounding data, which means extra steps and code. This exercise assumes atomic question and answers from the LLM and the default LLM experience.
 * No per-user user security over results (what we refer to as "security trimming"). For more information and resources, start with Document-level access overview and make sure to review the links at the end of the article.
 
+## NOTE: Notebook 4 is doing what 2 and 3 are doing but with semantic ranking and scoring profiles. My notes for 2 and 3 are good but 4 adds the semantic ranking and scoring profiles so I ONLY talk about those two for that section
+
 ## 1-introduction-and-setup.ipynb
 ### 1. Set up Azure resources using the Azure portal
 #### Configure Azure Storage
@@ -215,3 +217,47 @@ print(response.choices[0].message.content)
 * You can actually make it output the sources. "Sources:\n{sources}"
 
 ## 4-maximize-relevance.ipynb
+### **NOTE: The code here is doing what books 2 and 3 are doing**
+* **Used for improving the relevance of search results in classic RAG solutions.**
+* In this example, you modify the existing search index and queries to use:
+- L2 semantic ranking
+- Scoring profile for document boosting
+* **NOTE: This example updates the search index created by the indexing pipeline. Updates don't affect the existing content, so no rebuild is necessary and you don't need to rerun the indexer.**
+
+### Update the index for semantic ranking and scoring profiles
+* Semantic ranking and scoring profile configurations exist in the index schema
+* **I'm not going to talk about the scoring profile definition because I'm not sure how that'd help me**
+* https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query?tabs=portal#example-semantic-hybrid-search
+* Whenever you use semantic ranking with vectors, make sure k is set to 50. Semantic ranker uses up to 50 matches as input. Specifying less than 50 deprives the semantic ranking models of necessary inputs.
+* https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview
+    * Why use hybrid search
+        * Hybrid search combines the strengths of vector search and keyword search.
+        * Benchmark testing on real-world and benchmark datasets indicates that hybrid retrieval with semantic ranker offers significant benefits in search relevance.
+    * How does it work
+        * In a search index, vector fields containing embeddings coexist with textual and numerical fields. You can formulate hybrid queries that execute simultaneously. Hybrid queries take advantage of existing text-based functionality like filtering, faceting, sorting, scoring profiles, and semantic ranking on your text fields, while executing a similarity search against vectors in a single search request.
+        * Hybrid search combines results from both full-text and vector queries, which use different ranking functions such as BM25 for text, and Hierarchical Navigable Small World (HNSW) and exhaustive K Nearest Neighbors (eKNN) for vectors. An RRF algorithm merges the results. The query response provides just one result set, using RRF to rank the unified results
+* A semantic configuration has a name and a prioritized list of fields to help optimize the inputs to semantic ranker.
+* Code below explained by gemini
+    * The semantic ranker uses advanced deep learning models to understand the intent and context of a user's query, going far beyond traditional keyword matching. For this to work effectively, the search engine needs to know which fields in your index serve what purpose. This code tells Azure AI Search how to map your index fields to those specific roles.
+    * title_field (title): Identifies which field holds the title of your document or chunk. Titles carry heavy semantic weight because they usually summarize what the document is about. The semantic ranker heavily weighs this field when scoring relevance.
+    * keywords_fields (locations): Points to fields containing categorical data, tags, or keywords (in this case, geographic locations). This helps the ranker understand entity-based context.
+    * content_fields (chunk): Points to the main body of text—in a RAG (Retrieval-Augmented Generation) pipeline, these are typically your document chunks. The semantic ranker reads through these fields to understand context and extract precise answers.
+    * What Actually Happens When You Run This?
+        * Re-Ranking Search Results: When a user asks a question, Azure AI Search first fetches an initial set of candidate documents using standard hybrid search (keyword + vector). The semantic ranker then takes those candidates and re-orders them based on true semantic relevance using the fields defined in your configuration.
+        * Generating Captions and Highlights: Because the semantic ranker knows where the content and title are, it can automatically extract the most relevant sentences (captions) to display to users or feed directly into your LLM, drastically improving your RAG pipeline's accuracy.
+    * In short, this code is telling Azure: "When you are evaluating how relevant a search result is, look specifically at the title for the title, locations for keywords, and chunk for the main content."
+
+```python
+# New semantic configuration
+semantic_config = SemanticConfiguration(
+    name="my-semantic-config",
+    prioritized_fields=SemanticPrioritizedFields(
+        title_field=SemanticField(field_name="title"),
+        keywords_fields=[SemanticField(field_name="locations")],
+        content_fields=[SemanticField(field_name="chunk")]
+    )
+)
+
+# Create the semantic settings with the configuration
+semantic_search = SemanticSearch(configurations=[semantic_config])
+```
