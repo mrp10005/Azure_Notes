@@ -164,4 +164,48 @@ index_projections = SearchIndexerIndexProjection(
 * Send a query to confirm your index is operational. This request converts the text string "what's NASA's website?" into a vector for a vector search. **There is no chat or generative AI at this point. The results are verbatim content from your search index.**
 
 ### 3-search-and-generate-answers.ipynb
-* let's see how to connect Azure AI Search to an LLM for conversational search.
+* Let's see how to connect Azure AI Search to an LLM for conversational search.
+* The defining characteristic of a classic RAG solution on Azure AI Search is sending queries to a Large Language Model (LLM) for a conversational search experience over your indexed content.
+* In this notebook: 
+- Write instructions for the LLM
+- Provide a query designed for LLM inputs
+- Review results and explore next steps
+
+#### Example script for prompt and query
+* Shows the Python script that instantiates the clients, defines the prompt, and sets up the query.
+* In this code we're using SearchClient() to actually search the index
+* Create a grounded_prompt
+* Then provide the actual user query (user prompt)
+* Note: They're doing hybrid: a keyword search on "query", with text-to-vector conversion for "vector_query". The vector query finds 50 nearest neighbor matches in the search index
+```python
+query="What's the NASA earth book about?"
+vector_query = VectorizableTextQuery(text=query, k_nearest_neighbors=50, fields="text_vector")
+```
+* Then they set up the serach results and the chat thread
+* Then call chat.completions.create()
+    * **sources:** Instructions in the prompt tell the LLM to use only the information in the sources, or formatted search results
+
+```python
+sources_formatted = "=================\n".join([f'TITLE: {document["title"]}, CONTENT: {document["chunk"]}, LOCATIONS: {document["locations"]}' for document in search_results])
+
+response = openai_client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": GROUNDED_PROMPT.format(query=query, sources=sources_formatted)
+        }
+    ],
+    model=deployment_name
+)
+
+print(response.choices[0].message.content)
+```
+
+* **NOTE: A few times, repeating the same request caused a deterioration in the response, most likely due to confusion in the chat history, possibly with the model registering the repeated requests as dissatisfaction with the generated answer. Managing chat history is out of scope for this example, but including it in your application code should mitigate or even eliminate this behavior.**
+
+#### Add a Filter
+* Recall that you created a locations field using applied AI, populated with places recognized by the Entity Recognition skill. The field definition for locations includes the filterable attribute. 
+* **NOTE: not sure how this would work for me because they put a filter into the code to only include articles with "ice"**
+
+#### Change the Inputs
+* **NOTE: Increasing or decreasing the number of inputs to the LLM can have a large effect on the response. Try running the same query again after setting top=8. When you increase the inputs, the model returns different results each time, even if the query doesn't change. Because the model is bound to the grounding data, the answer becomes more expansive as you increase size of the input. You can use relevance tuning to potentially generate more focused answers.**
