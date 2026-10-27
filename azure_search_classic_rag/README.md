@@ -163,7 +163,7 @@ index_projections = SearchIndexerIndexProjection(
 #### Check results
 * Send a query to confirm your index is operational. This request converts the text string "what's NASA's website?" into a vector for a vector search. **There is no chat or generative AI at this point. The results are verbatim content from your search index.**
 
-### 3-search-and-generate-answers.ipynb
+## 3-search-and-generate-answers.ipynb
 * Let's see how to connect Azure AI Search to an LLM for conversational search.
 * The defining characteristic of a classic RAG solution on Azure AI Search is sending queries to a Large Language Model (LLM) for a conversational search experience over your indexed content.
 * In this notebook: 
@@ -173,7 +173,8 @@ index_projections = SearchIndexerIndexProjection(
 
 #### Example script for prompt and query
 * Shows the Python script that instantiates the clients, defines the prompt, and sets up the query.
-* In this code we're using SearchClient() to actually search the index
+* In this code we're using SearchClient() to actually search the index.
+    * You can play around with the paramter "top". This returns the top number of chunks for the model
 * Create a grounded_prompt
 * Then provide the actual user query (user prompt)
 * Note: They're doing hybrid: a keyword search on "query", with text-to-vector conversion for "vector_query". The vector query finds 50 nearest neighbor matches in the search index
@@ -209,3 +210,8 @@ print(response.choices[0].message.content)
 
 #### Change the Inputs
 * **NOTE: Increasing or decreasing the number of inputs to the LLM can have a large effect on the response. Try running the same query again after setting top=8. When you increase the inputs, the model returns different results each time, even if the query doesn't change. Because the model is bound to the grounding data, the answer becomes more expansive as you increase size of the input. You can use relevance tuning to potentially generate more focused answers.**
+
+#### Change the Prompt
+* You can actually make it output the sources. "Sources:\n{sources}"
+
+## 4-maximize-relevance.ipynb
