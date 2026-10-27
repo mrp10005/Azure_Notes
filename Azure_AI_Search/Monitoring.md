@@ -24,6 +24,7 @@
 
         ![kusto_query](images/kusto_query.png "kusto_query")
 
+___
 ## Diagnostic Settings in Azure Monitor
 * https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings?tabs=portal
     * You can use diagnostic settings in Azure Monitor to collect resource logs and to send platform metrics and the activity log to various destinations. Create a separate diagnostic setting for each resource that you want to collect data from. 
@@ -69,6 +70,7 @@
 
         ![diagnostic_settings_9](images/diagnostic_settings_9.png "diagnostic_settings_9")
 
+___
 ## Monitor Azure AI Search (Monitor Data)
 * https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search
 #### Article discusses:
@@ -134,6 +136,7 @@
 * Storage Usage
 * Compute Usage
 
+___
 ## **Monitor query requests in Azure AI Search (Monitor queries) IMPORTANT**
 * https://learn.microsoft.com/en-us/azure/search/search-monitor-queries
 ### **NOTE: Talk about: The Azure portal shows basic metrics about query latency, query load (QPS), and throttling.**
@@ -186,6 +189,7 @@
 
 7. Last, specify Alert details. Name and describe the alert, assign a severity value, and specify whether to create the rule in an enabled or disabled state.
 
+___
 ## Monitor indexer status and results in Azure AI Search (**IMPORTANT**)
 * https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers
 * You can monitor indexer processing in the Azure portal, or programmatically through REST calls or an Azure SDK.
@@ -219,6 +223,66 @@
 
 ![azure_monitoring_metrics_skill_invocations](images/azure_monitoring_metrics_skill_invocations.png "azure_monitoring_metrics_skill_invocations")
 
-### Azure AI Search monitoring data reference
+___
+## Azure AI Search monitoring data reference
 * https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search-data-reference
 
+* This article contains all the monitoring reference information for this service.
+
+### Metrics
+* This section lists all the automatically collected platform metrics for this service
+* Note: All hte below has Rest APIs
+* Indexer Processed Files (bytes): Total bytes of source data processed by indexers from file-based datasource (e.g. Blob, ADLS Gen2, File, SharePoint, OneLake)
+* Document processed count: Number of documents processed
+* Storage Usage: Storage usage (text + vector) for the search service by index
+* Vector Storage usage: Vector storage usage for the search service by index
+* Compute units used: Compute units consumed by search service operations and index warm windows, in micro-CU-hours (divide the total by 1,000,000 to get CU-hours). Status filter is deprecated.
+* Search Latency: Average search latency for the search service. Search latency indicates how long a query takes to complete
+* Search queries per second: Search queries per second for the search service
+* Skill execution invocation count: Number of skill executions
+* Throttled search queries percentage: Percentage of search queries that were throttled for the search service
+
+### Compute units usage
+* This metric measures the compute, memory, and I/O resources consumed by your Azure AI Search service, expressed in milli Compute Units (mCUs).
+* Search service level: Aggregated compute consumption across the entire service.
+* Index level: Consumption scoped to a specific index, useful for identifying which indexes are driving the most resource usage.
+
+___
+## Troubleshoot storage and metric discrepancies in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/troubleshoot-storage-metrics
+* This article answers common questions about storage metrics that appear inconsistent across the Azure portal, REST APIs, and Azure SDKs.
+* **NOTE: I'm not looking through this**
+
+__
+## Analyze performance in Azure AI Search (**IMPORTANT TO GET BASELINE NUMBERS)
+* https://learn.microsoft.com/en-us/azure/search/search-performance-analysis
+
+* **NOTE: You run these queries in Azure portal (i believe - see above screenshots to confirm)**
+
+### **Develop baseline numbers**
+* **In any large implementation, it's critical to do a performance benchmarking test of your Azure AI Search service before you roll it into production. You should test both the search query load that you expect, but also the expected data ingestion workloads (if possible, run both workloads simultaneously). Having benchmark numbers helps to validate the proper search tier, service configuration, and expected query latency.**
+
+### **Use resource logging**
+* The most important diagnostic tool at an administrator's disposal is resource logging. Resource logging is the collection of operational data and metrics about your search service. Resource logging is enabled through Azure Monitor. 
+
+#### Throttling behaviors
+* Throttling occurs when the search service is at capacity. Throttling can occur during queries or indexing. From the client side, an API call results in a 503 HTTP response when it has been throttled. During indexing, there's also the possibility of receiving a 207 HTTP response, which indicates that one or more items failed to index. This error is an indicator that the search service is getting close to capacity.
+* **You can exampine things by writing a Kusto query**
+* Below shows the breakdown of HTTP responses from the search service that has been under load
+
+![kusto_query_1](images/kusto_query_1.png "kusto_query_1")
+
+* Below is a time series query to see times where throttling might occur more frequently
+
+![kusto_query_time_series](images/kusto_query_time_series.png "kusto_query_time_series")
+
+#### Query rates
+* One potential reason for your search service to throttle requests is due to the sheer number of queries being performed where volume is captured as queries per second (QPS) or queries per minute (QPM). 
+
+![kusto_query_query_rates](images/kusto_query_query_rates.png "kusto_query_query_rates")
+
+#### Impact of indexing on queries
+* An important factor to consider when looking at performance is that indexing uses the same resources as search queries. If you're indexing a large amount of content, you can expect to see latency grow as the service tries to accommodate both workloads.
+
+#### Hypothetical Problem: Average query latency was up, average queries per minute didn't have any spikes but shows some variance, and indexing operations ticket up at the same time as the query latency.
+* From this insight, we can see that it took about 3 minutes for the search service to become busy enough for indexing to affect query latency. We can also see that after indexing completed, it took another 3 minutes for the search service to complete all the work from the newly indexed content, and for query latency to resolve.
