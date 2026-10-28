@@ -63,6 +63,24 @@ ___
 ## RAG Chat app Evaluation Flow
 * https://github.com/Azure-Samples/ai-rag-chat-evaluator
 
+#### Sending parameters to your chat app
+* POST requests look like this:
+```python
+{"messages": [{"content": "<Actual user question goes here>", "role": "user"}],
+ "context": {...},
+}
+```
+
+* Any additional app parameters would be specified in the context of that JSON, such as temperature, search settings, prompt overrides, etc. To specify those parameters, add a target_parameters key to your config JSON. For example:
+```python
+    "target_parameters": {
+        "overrides": {
+            "semantic_ranker": false,
+            "prompt_template": "<READFILE>example_input/prompt_refined.txt"
+        }
+    }
+```
+
 #### Cost
 1. Generating Ground Truth Data: This is a one-time cost for generating the initial set of questions and answers, and involves pulling data down from your search index and sending it to the GPT model.
 2. Running evaluations: Each time you run an evaluation, you may choose to use the GPT-based evaluators (groundedness, coherence, etc) and tokens aren't free
@@ -88,3 +106,42 @@ ___
 ```python
 python -m evaltools evaluate --config=example_config.json
 ```
+
+* The config.json should contain these fields as a minimum:
+
+```python
+{
+    "testdata_path": "example_input/qa.jsonl",
+    "target_url": "http://localhost:50505/chat",
+    "requested_metrics": ["groundedness", "relevance", "coherence", "latency", "answer_length"],
+    "results_dir": "example_results/experiment<TIMESTAMP>"
+}
+```
+
+##### Running against a deployed app
+* To run against a deployed endpoint, change the target_url to the chat endpoint of the deployed app:
+
+"target_url": "https://app-backend-j25rgqsibtmlo.azurewebsites.net/chat"
+
+##### Running on a subset of questions
+* It's common to run the evaluation on a subset of the questions, to get a quick sense of how the changes are affecting the answers. To do this, use the --numquestions parameter:
+
+python -m evaltools evaluate --config=example_config.json --numquestions=2
+
+##### Specifying the evaluate metrics
+* The evaluate command will use the metrics specified in the requested_metrics field of the config JSON. Some of those metrics are built-in to the evaluation SDK
+* Built in Metrics: These metrics are calculated by sending a call to the GPT model, asking it to provide a 1-5 rating, and storing that rating. (only for English because that's what the model has for internal prompts)
+    * **gpt_relevance**: assesses the ability of answers to capture the key points of the context.
+    * **gpt_groundedness**: assesses the correspondence between claims in an AI-generated answer and the source context, making sure that these claims are substantiated by the context.
+    * **f1_score** Measures the ratio of the number of shared words between the model generation and the ground truth answers.
+    * gpt_coherence: measures how well the language model can produce output that flows smoothly, reads naturally, and resembles human-like language.
+    * gpt_similarity: measures the similarity between a source data (ground truth) sentence and the generated response by an AI model.
+    * gpt_fluency: measures the grammatical proficiency of a generative AI's predicted answer.
+* You can also create your own built-in-prompts
+
+##### Code Metrics
+* These metrics are calculated with some local code based on the results of the chat app, and do not require a call to the GPT model.
+    * latency: The time it takes for the chat app to generate an answer, in seconds.
+    * length: The length of the generated answer, in characters.
+    * has_citation: Whether the answer contains a correctly formatted citation to a source document, assuming citations are in square brackets.
+    * citation_match: Whether the answer contains at least all of the citations that were in the ground truth answer.
