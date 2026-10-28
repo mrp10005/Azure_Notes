@@ -165,6 +165,18 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
     * AI Search performs automatic load balancing of all queries and writes across all of the available replicas.
 7. Traffic rerouting
     * When a zone fails, AI Search detects the failure and routes requests to active replicas in the surviving zones
+8. Multi-region deployments in Azure AI Search
+    * Data Synchronization
+        * To synchronize two or more distinct search services, you can either Push content into an index using Document - Index (REST API) or SDKs or Pull content into an index using an indexer
+            * Push APIs
+                * If you use the REST APIs to push content into your index, you can synchronize multiple search services by sending updates to each service whenever changes occur. Ensure that your code handles cases in which an update fails for one service but succeeds for other services.
+    * Request failover and redirection
+        * For redundancy at the request level, Azure provides several load-balancing options:
+            1. Azure Application Gateway
+                * Used to load balance between servers in a region at the application layer
+9. Design patterns for multitenant SaaS applications and Azure AI Search
+    * Azure AI Search concepts
+        * As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.
 ### Plan and manage costs of an Azure AI Search service
 * https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
 * Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
