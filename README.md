@@ -149,7 +149,6 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
 
 # To do: look through: Azure_AI_Search/Setup_and_Management.md
 ## 3 Setup_and_Management
-### Maybe: Enable diagnostic logging to Plan and Manage costs of an azure ai search service. This has a bunch of images
 ### Plan and manage costs of an Azure AI Search service
 * https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
 * Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
@@ -198,4 +197,23 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
         * and more
 ___
 ___
+
+## 3. Monitoring
+### Why we did this
+1. To monitor:
+    * Application Insights
+        * Performance:
+            * HTTP requests
+                * Time
+                * HTTP status codes
+                * Click "Drill into Samples" to see end-to-end traces of all API calls for any chat request
+### Performance
+* https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/monitoring.md#dashboard
+* To see the performance data, go to the Application Insights resource in your resource group, click on the "Investigate -> Performance" blade and navigate to any HTTP request to see the timing data. To inspect the performance of chat requests, use the "Drill into Samples" button to see end-to-end traces of all the API calls made for any chat request:
+* It shows each requests timestamp, duration, response code. Can't see what they actually input
+
+![performance](Azure_AI_Search/images/performance.png "performance")
+
+___
+
 # Then read all my notes, then do the actual process
