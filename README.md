@@ -15,6 +15,17 @@ ___
 
 ## API Management:
 ### Why we did this?
+1. Observability and Governance
+    * Log prompts and completions to Azure Monitor.
+    * Track token metrics per consumer in Application Insights.
+    * Enable logging for LLM APIs in Azure API Management to track token usage, prompts, and completions for billing and auditing. After you enable logging, you can analyze the logs in Application Insights and use a built-in dashboard in API Management to view token consumption patterns across your AI APIs.
+2. Token rate limiting and quotas
+    * Limit to number of tokens based on user unique identity
+    * Pre-calculation limits - So user can't input A LOT of tokens to be sent to the LLM
+3. Native Scaling
+    * API Management also provides built-in scaling features to help the gateway handle high volumes of requests to your AI APIs. These features include automatic or manual addition of gateway scale units and addition of regional gateways for multiregion deployments
+4. Load balancer:
+    * The backend load balancer supports round-robin, weighted, priority-based, and session-aware load balancing.
 * Need a limit in case someone copies and pastes in a massive document, there's a nefarious actor who starts sending a lot of requests, fear that a bug could instantiate lots of LLM calls.
 * Our application is not agentic so the risk is minimal but still there
 * 10/27/2026: In my resume I said: Azure APIM AI Gateway for token 
