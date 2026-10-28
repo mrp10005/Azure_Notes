@@ -17,6 +17,8 @@
 #### azure_search_openai_demo_rag
 1. Evaluating_RAG_answer_quality.md
     * This is really important
+2. rag_process_evaluator.md
+    * This is really important
 
 #### Really good demo of an entire project
 * https://www.youtube.com/watch?v=j8i-OM5kwiY
