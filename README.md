@@ -235,6 +235,91 @@ ___
         2. In a query window, you can run Kusto queries against your logs.
 
         ![kusto_query](Azure_AI_Search/images/kusto_query.png "kusto_query")
-___
 
+### Monitor indexer status and results in Azure AI Search (**IMPORTANT**)
+* https://learn.microsoft.com/en-us/azure/search/search-monitor-indexers
+* You can monitor indexer processing in the Azure portal, or programmatically through REST calls or an Azure SDK.
+* In addition to status about the indexer itself, you can review start and end times, and detailed errors and warnings from a particular run.
+#### Monitor using Azure portal
+* Note: Indexers processing lots of data can restart but then immediately pick up where they left off
+
+![azure_portal_monitor_indexers](Azure_AI_Search/images/azure_portal_monitor_indexers.png "azure_portal_monitor_indexers")
+
+* To see detailed logs for a specific run, select the run’s Status value (for example, Failed), and then select "Download as CSV".
+
+* Below image, Indexer summary chart displays a graph of the number of documents processed in its most recent runs.
+![azure_portal_monitor_indexers_specific_run](Azure_AI_Search/images/azure_portal_monitor_indexers_specific_run.png "azure_portal_monitor_indexers_specific_run")
+
+* Below image, Execution details. Includes start and end times and any errors and warning that occurred
+
+![azure_portal_monitor_indexers_specific_run_execution_details](Azure_AI_Search/images/azure_portal_monitor_indexers_specific_run_execution_details.png "azure_portal_monitor_indexers_specific_run_execution_details")
+
+* Document specific problems, they're listed in the Errors and Warning field
+
+![azure_portal_monitor_indexers_specific_run_errors_and_warnings](Azure_AI_Search/images/azure_portal_monitor_indexers_specific_run_errors_and_warnings.png "azure_portal_monitor_indexers_specific_run_errors_and_warnings")
+
+#### Monitor with Azure Monitoring Metrics
+( Azure AI Search is a monitored resource in Azure Monitor, which means that you can use Metrics Explorer to see basic metrics about the number of indexer-processed documents and skill invocations. These metrics can be used to monitor indexer progress and set up alerts.)
+
+* Below shows the number of documents processed by indexers within a service over an hour, split up by indexer name.
+
+![azure_monitoring_metrics_indexers](Azure_AI_Search/images/azure_monitoring_metrics_indexers.png "azure_monitoring_metrics_indexers")
+
+* Image below shows number of skill invocations over the same hour interval.
+
+![azure_monitoring_metrics_skill_invocations](Azure_AI_Search/images/azure_monitoring_metrics_skill_invocations.png "azure_monitoring_metrics_skill_invocations")
+
+### Azure AI Search monitoring data reference
+* https://learn.microsoft.com/en-us/azure/search/monitor-azure-cognitive-search-data-reference
+
+* This article contains all the monitoring reference information for this service.
+
+#### Metrics
+* This section lists all the automatically collected platform metrics for this service
+* Note: All the below has Rest APIs
+* Indexer Processed Files (bytes): Total bytes of source data processed by indexers from file-based datasource (e.g. Blob, ADLS Gen2, File, SharePoint, OneLake)
+* Document processed count: Number of documents processed
+* Storage Usage: Storage usage (text + vector) for the search service by index
+* Vector Storage usage: Vector storage usage for the search service by index
+* Compute units used: Compute units consumed by search service operations and index warm windows, in micro-CU-hours (divide the total by 1,000,000 to get CU-hours). Status filter is deprecated.
+* Search Latency: Average search latency for the search service. Search latency indicates how long a query takes to complete
+* Search queries per second: Search queries per second for the search service
+* Skill execution invocation count: Number of skill executions
+* Throttled search queries percentage: Percentage of search queries that were throttled for the search service
+
+### Analyze performance in Azure AI Search (**IMPORTANT TO GET BASELINE NUMBERS)
+* https://learn.microsoft.com/en-us/azure/search/search-performance-analysis
+
+* **NOTE: You run these queries in Azure portal (i believe - see above screenshots to confirm)**
+
+#### **Develop baseline numbers**
+* **In any large implementation, it's critical to do a performance benchmarking test of your Azure AI Search service before you roll it into production. You should test both the search query load that you expect, but also the expected data ingestion workloads (if possible, run both workloads simultaneously). Having benchmark numbers helps to validate the proper search tier, service configuration, and expected query latency.**
+
+#### **Use resource logging**
+* The most important diagnostic tool at an administrator's disposal is resource logging. Resource logging is the collection of operational data and metrics about your search service. Resource logging is enabled through Azure Monitor. 
+
+##### Throttling behaviors
+* Throttling occurs when the search service is at capacity. Throttling can occur during queries or indexing. From the client side, an API call results in a 503 HTTP response when it has been throttled. During indexing, there's also the possibility of receiving a 207 HTTP response, which indicates that one or more items failed to index. This error is an indicator that the search service is getting close to capacity.
+* **You can exampine things by writing a Kusto query**
+
+##### Query rates
+
+##### Impact of indexing on queries
+* An important factor to consider when looking at performance is that indexing uses the same resources as search queries. If you're indexing a large amount of content, you can expect to see latency grow as the service tries to accommodate both workloads.
+
+### Tips for better performance in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-performance-tips
+
+### Index Size and Schema
+##### Be selective in field attribution
+* Only select needed fields
+* Degradation of indexing performance due to the extra work required to process the content in the field, and then store it within the search inverted index (set the "searchable" attribute only on fields that contain searchable content).
+##### **Query design**
+* Number of searchable fields. Each additional searchable field results in
+* Limit high cardinality fields. A high cardinality field refers to a facetable or filterable field that has a significant number of unique values,
+
+
+
+___
+___
 # Then read all my notes, then do the actual process
