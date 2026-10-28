@@ -72,6 +72,7 @@ ___
 ```
 
 * Any additional app parameters would be specified in the context of that JSON, such as temperature, search settings, prompt overrides, etc. To specify those parameters, add a target_parameters key to your config JSON. For example:
+* READFILE: read in a file and use its contents as the value for the parameter. That way, you can store potential (long) prompts separately from the config JSON file.
 ```python
     "target_parameters": {
         "overrides": {
