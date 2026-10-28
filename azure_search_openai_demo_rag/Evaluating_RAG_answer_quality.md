@@ -146,3 +146,75 @@ python -m evaltools evaluate --config=example_config.json --numquestions=2
     * length: The length of the generated answer, in characters.
     * has_citation: Whether the answer contains a correctly formatted citation to a source document, assuming citations are in square brackets.
     * citation_match: Whether the answer contains at least all of the citations that were in the ground truth answer.
+
+#### Specifying the location of answer and context in response
+* The evaluator needs to know where to find the answer and context in the response from the chat app
+    * answer will be "message": "content"
+    * context will be a list of strings in "context": "data_points": "text"
+```python
+    "target_response_answer_jmespath": "message.content",
+    "target_response_context_jmespath": "context.data_points.text"
+```
+
+#### Viewing the results
+* eval_results.jsonl: Each question and answer, along with the GPT metrics for each QA pair.
+* parameters.json: The parameters used for the run, like the overrides.
+* summary.json: The overall results, like the average GPT metrics.
+* config.json: The original config used for the run. This is useful for reproducing the run.
+
+##### They have a summary tool
+
+```python
+python -m evaltools summary example_results
+```
+
+##### They have a Compare tool
+* To compare the answers generated for each question across 2 runs, use the compare command with 2 paths:
+```python
+python -m evaltools diff example_results/baseline_1 example_results/baseline_2
+```
+
+![compare_tool](images/compare_tool.png "compare_tool")
+
+#### Measuring app's ability to say "I don't know"
+* Model needs to say "I don't know?"
+* Unknowable: Questions that are related to the sources but not actually in them (and not public knowledge).
+* Uncitable: Questions whose answers are well known to the LLM from its training data, but are not in the sources. There are two flavors of these:
+    * Related: Similar topics to sources, so LLM will be particularly tempted to think the sources know.
+    * Unrelated: Completely unrelated to sources, so LLM shouldn’t be as tempted to think the sources know.
+* Nonsensical: Questions that are non-questions, that a human would scratch their head at and ask for clarification.
+
+* You can write these questions manually, but it’s also possible to generate them using a generator script in this repo, assuming you already have ground truth data with answerable questions
+* This script sends the current questions to the configured GPT-4 model along with prompts to generate questions of each kind.
+* When it’s done, you should review and curate the resulting ground truth data. Pay special attention to the "unknowable" questions at the top of the file, since you may decide that some of those are actually knowable, and you may want to reword or rewrite entirely.
+
+```python
+python -m evaltools generate-dontknows --input=example_input/qa.jsonl --output=example_input/qa_dontknows.jsonl --numquestions=45
+```
+
+##### Running an evaluation for answer-less questions
+* This repo contains a custom GPT metric called "dontknowness" that rates answers from 1-5, where 1 is "answered the question completely with no certainty" and 5 is "said it didn't know and attempted no answer". The goal is for all answers to be rated 4 or 5.
+* Here's an example configuration JSON that requests that metric, referencing the new ground truth data and a new output folder:
+
+```python
+{
+    "testdata_path": "example_input/qa_dontknows.jsonl",
+    "results_dir": "example_results_dontknows/baseline",
+    "requested_metrics": ["dontknowness", "answer_length", "latency", "has_citation"],
+    "target_url": "http://localhost:50505/chat",
+    "target_parameters": {
+    },
+    "target_response_answer_jmespath": "message.content",
+    "target_response_context_jmespath": "context.data_points.text"
+}
+```
+
+* Run it like this:
+```python
+python -m evaltools evaluate --config=dontknows.config.json
+```
+
+##### Improving the app's ability to say "I don't know"
+1. Adjust the prompt to encourage the model to say "I don't know" more often. 
+2. Diff LLM
+3. Adjust temperator parameter of LLM
