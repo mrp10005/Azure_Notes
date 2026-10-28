@@ -245,7 +245,7 @@ ___
 
 ### Metrics
 * This section lists all the automatically collected platform metrics for this service
-* Note: All hte below has Rest APIs
+* Note: All the below has Rest APIs
 * Indexer Processed Files (bytes): Total bytes of source data processed by indexers from file-based datasource (e.g. Blob, ADLS Gen2, File, SharePoint, OneLake)
 * Document processed count: Number of documents processed
 * Storage Usage: Storage usage (text + vector) for the search service by index
