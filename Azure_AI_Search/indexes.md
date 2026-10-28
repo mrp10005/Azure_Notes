@@ -356,3 +356,82 @@ print(f"Deleted {len(result)} document(s)")
 3. Drop the existing index. Queries targeting the index are immediately dropped.
 4. Post a revised index, where the body of the request includes changed or modified field definitions and configurations
 5. Load the index with documents from an external source. Documents are indexed using the field definitions and configurations of the new schema
+
+# Index text
+## Add synonyms in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-synonyms?tabs=rest%2Crest-assign
+* Can use azure portal, rest apis or azure sdks
+* A synonym map is a top-level resource that can be created once and used by many indexes.
+* A synonym map applies to string fields.
+* You can create and assign a synonym map at any time with no disruption to indexing or queries.
+* Your search service can have multiple synonym maps, but within an index, a field definition can only have one synonym map assignment.
+#### Create a synonym map
+* The only supported format is solr
+* REST example:
+* In the below: 
+    * Equivalency: USA, United States, United States of America\n
+    * explicit (=>): Washington, Wash., WA => WA\n"
+```python
+POST /synonymmaps?api-version=2026-04-01
+{
+    "name": "geo-synonyms",
+    "format": "solr",
+    "synonyms": "
+        USA, United States, United States of America\n
+        Washington, Wash., WA => WA\n"
+}
+```
+#### Manage synonym maps
+* You can update a synonym map without disrupting query and indexing workload
+* Whole document operation
+
+#### Assign synonyms to fields
+* A field must be of type Edm.String or Collection(Edm.String)
+* A field must have "searchable":true
+* A field can have only one synonym map
+* REST example
+```python
+PUT /indexes?api-version=2026-04-01
+{
+    "name":"hotels-sample",
+    "fields":[
+        {
+            "name":"description",
+            "type":"Edm.String",
+            "searchable":true,
+            "synonymMaps":[
+            "en-synonyms"
+            ]
+        },
+        {
+            "name":"description_fr",
+            "type":"Edm.String",
+            "searchable":true,
+            "analyzer":"fr.microsoft",
+            "synonymMaps":[
+            "fr-synonyms"
+            ]
+        }
+    ]
+}
+```
+
+#### How synonyms are used during query execution
+* Internally, the synonyms feature rewrites the original query with synonyms by using the OR operator.
+* Synonyms apply to free-form text queries only and aren't supported for filters, facets, autocomplete, or suggestions.
+
+#### Analyzers for text processing in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-analyzers
+* Can use azure portal, rest apis or azure sdks
+* An analyzer is a component of the full text search engine that's responsible for processing strings during indexing and query execution. Text processing (also known as lexical analysis) is transformative, modifying a string through actions such as these:
+    * Remove non-essential words (stopwords) and punctuation
+    * Split up phrases and hyphenated words into component parts
+    * Lower-case any upper-case words
+    * Reduce words into primitive root forms for storage efficiency and so that matches can be found regardless of tense
+* The output of a lexical analyzer is a sequence of tokens.
+* A match is more likely to occur when the same analyzer is used for both indexing and queries
+
+#### Default analyzer = Standard Lucene analyzer
+* **In Azure AI Search, an analyzer is automatically invoked on all string fields marked as searchable.**
+* The best time to add and assign analyzers is during active development, when dropping and recreating indexes is routine.
+    * If you change the analyzer on an existing field you hae to do either of these in prod: Update Index to incorporate the new field or mergeOrUpload to populate it
