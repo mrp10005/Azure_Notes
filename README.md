@@ -15,10 +15,20 @@ ___
 
 ___
 
-# NOTE:
+# NOTE VERY KEY TO UNDERSTAND
 * https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
-* Azure AI Search concepts
-    * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+### Azure AI Search concepts
+* **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+### Search services, indexes, fields, and documents
+* When using Azure AI Search, one subscribes to a search service.
+* As data is uploaded to Azure AI Search, it's stored in an index within the search service.
+* There can be a number of indexes within a single service.
+* To use the familiar concepts of databases, the search service can be likened to a database while the indexes within a service can be likened to tables within a database.
+* Each index within a search service has its own schema, which is defined by a number of customizable fields.
+* Data is added to an Azure AI Search index in the form of individual documents.
+* Each document must be uploaded to a particular index and must fit that index's schema.
+* When searching data using Azure AI Search, the full-text search queries are issued against a particular index.
+* To compare these concepts to those of a database, fields can be likened to columns in a table and documents can be likened to rows.
 ___
 ___
 
