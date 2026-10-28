@@ -12,7 +12,7 @@
     * Using an endpoint t ocreate a vector index, upload documents to the index and query the index
 
 #### azure_search_classic_rag
-* Good overview
+* Good overview. README.md probably good enough
 
 #### azure_search_openai_demo_rag
 1. Evaluating_RAG_answer_quality.md
