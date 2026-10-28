@@ -1,6 +1,17 @@
-# Retrieval-Augmented Generation (RAG) evaluators
-* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
 
+# The below are more system evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
+* **System evaluation examines the quality of the final response in your RAG workflow.**
+* Groundedness
+    * Best Practice: System Eval
+    * Use When: You want a well-rounded groundedness definition that works with agent inputs, and bring your own GPT models as the LLM-judge
+    * Purpose: Measures how well the generated response aligns with the given context without fabricating content (precision aspect)
+    * Output: Binary: Pass/Fail based on threshold (1-5 scale)
+* Relevance
+    * Best Practice: System Eval
+    * Use When: You want to assess how well the RAG response addresses the query but don't have ground truths
+    * Purpose: Measures the accuracy, completeness, and direct relevance of the response to the query
+    * Output: Binary: Pass/Fail based on threshold (1-5 scale)
 
 # RAGChat: Evaluating RAG answer quality
 * https://www.youtube.com/watch?v=lyCLu53fb3g
