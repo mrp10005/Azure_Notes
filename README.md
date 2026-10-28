@@ -2,7 +2,7 @@
 
 # End Summary
 ___
-
+___
 # NOTE VERY KEY TO UNDERSTAND
 
 ## Design patterns for multitenant SaaS applications and Azure AI Search
@@ -26,6 +26,7 @@ ___
     * Each tenant has individual ownership of API keys.
     * For applications where each tenant has a large footprint or the workload has little variability from tenant to tenant, the service-per-tenant model is an effective choice as resources aren't shared across various tenants’ workloads.
     * The service-per-tenant model is an efficient choice for applications with a global footprint, it's easy to have each tenant's service in the appropriate region.
+# END NOTE VERY KEY TO UNDERSTAND
 ___
 ___
 
