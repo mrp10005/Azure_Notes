@@ -15,6 +15,14 @@ ___
 
 ___
 
+# NOTE:
+* https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
+* Azure AI Search concepts
+    * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+___
+___
+
+
 ## 1. API Management:
 * https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
 ### Why we did this
@@ -118,4 +126,45 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
 ```
 
 # To do: look through: Azure_AI_Search/Setup_and_Management.md
+## 3 Setup_and_Management
+### Maybe: Enable diagnostic logging to Plan and Manage costs of an azure ai search service. This has a bunch of images
+### Plan and manage costs of an Azure AI Search service
+* https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
+* Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
+### Azure AI Search regions list
+* We use US, East US 2, West US, west US 2, UK South and Germany West Central
+    * These all ovver: AI Enrichment, Semantic ranker
+### Reliability in Azure AI Search
+* Reliability Architecture Overview
+    * AI Search isn't designed as a primary data store. Instead, you use indexers to connect your search service to external data sources. An indexer crawls the source data, invokes skills that perform processing and enrichment, and populates your index with the skill outputs.
+    * You also configure the number of replicas for your service. In AI Search, a replica is a copy of your service's search engine. You can think of a replica as representing a single virtual machine (VM). Each search service can have between 1 and 12 replicas.
+* Resilience to transient faults
+    * AI Search indexers have built-in transient fault handling. If a data source is briefly unavailable, the indexer is designed to recover and retry. It uses change tracking to resume indexing from the last successfully indexed document.
+* Resilience to availability zone failures
+    * Availability zones are physically separate groups of datacenters within an Azure region. When one zone fails, services can fail over to one of the remaining zones
+* Behavior when all zones are healthy
+    * Traffic routing between zones: AI Search performs automatic load balancing of all queries and writes across all of the available replicas.
+* Behavior during a zone failure
+    * Traffic rerouting: When a zone fails, AI Search detects the failure and routes requests to active replicas in the surviving zones.
+### Multi-region deployments in Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-multi-region?tabs=push-apis%2Capplication-gateway
+* Why use multiple regions?
+    * Resiliency to region outages
+* Data Synchronization
+    * To synchronize two or more distinct search services, you can either Push content into an index using Document - Index (REST API) or SDKs or Pull content into an index using an indexer
+        * Push APIs
+            * If you use the REST APIs to push content into your index, you can synchronize multiple search services by sending updates to each service whenever changes occur. Ensure that your code handles cases in which an update fails for one service but succeeds for other services.
+* Request failover and redirection
+    * For redundancy at the request level, Azure provides several load-balancing options:
+        1. Azure Application Gateway
+            * Used to load balance between servers in a region at the application layer
+        2. Traffic Manager
+            * If one service goes down, the client fails, and Traffic Manager redirects to the remaining client.
+### Design patterns for multitenant SaaS applications and Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
+* A multitenant application is one that provides the same services and capabilities to any number of tenants who can't see or share the data of any other tenant. This article discusses tenant isolation strategies for multitenant applications built with Azure AI Search.
+* Azure AI Search concepts
+    * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+___
+___
 # Then read all my notes, then do the actual process
