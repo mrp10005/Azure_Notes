@@ -80,7 +80,7 @@ and request rate limits
 ![application_insights](images/application_insights.png "application_insights")
 
 ___
-__
+___
 
 ## 2. AI Content Safety
 * https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
