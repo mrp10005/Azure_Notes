@@ -18,6 +18,11 @@
 1. Evaluating_RAG_answer_quality.md
     * This is really important
 
+#### Really good demo of an entire project
+* https://www.youtube.com/watch?v=j8i-OM5kwiY
+* https://github.com/Azure-Samples/azure-search-openai-demo/tree/main
+    * I think this is the code they used
+
 
 # Azure_Notes
 * https://www.youtube.com/@AzureInnovationStation/videos
