@@ -182,7 +182,7 @@ ___
                                                 * In Azure AI Search, indexes contain search documents. Conceptually, a document is a single unit of searchable data in your index.
                                                     * Search Index is like a table and documents are like rows in a table.
                                                         * Ex of what an index schema looks like.
-                                                            ![index_schema](../images/index_schema.png "index_schema")
+                                                            ![index_schema](images/index_schema.png "index_schema")
                                             * Continuously available
                                                 * An index is continuously available and can't be paused or taken offline. Because it's designed for continuous operation, updates to its content and additions to the index itself happen in real time. If a request coincides with a document update, queries might temporarily return incomplete results.
                                 * Create a Search Index
