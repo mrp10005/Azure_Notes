@@ -13,7 +13,10 @@ ___
     * An indexer has a data source and points to an index.
     * An indexer might also have a skillset that adds AI enrichment and integrated vectorization to the indexing pipeline. Skillsets are always attached to an indexer. They invoke machine learning to extract or chunk text, vectorize content, infer features, or add structure to content for improved indexing by a search service.
 
+___
+
 ## API Management:
+* https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
 ### Why we did this?
 1. Observability and Governance
     * Log prompts and completions to Azure Monitor.
@@ -30,7 +33,6 @@ ___
 * Our application is not agentic so the risk is minimal but still there
 * 10/27/2026: In my resume I said: Azure APIM AI Gateway for token 
 and request rate limits
-* https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
 ### Scalability and performance
 #### Token rate limiting and quotas
 * Configure a token limit policy on your LLM APIs to manage and enforce limits per API consumer based on the usage of AI service tokens. By using this policy, you can set a TPM limit or a token quota over a specified period, such as hourly, daily, weekly, monthly, or yearly.
@@ -77,5 +79,13 @@ and request rate limits
 
 ![application_insights](images/application_insights.png "application_insights")
 
+___
+
 ## AI Content Safety
 * https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+### Content moderation features
+#### AI safety and prompt protection
+* Prompt Shields: Scans text for the risk of a User input attack on a Large Language Model.
+##### Quickstart: Detect prompt attacks with Prompt Shields
+* https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-rest
+* REST API
