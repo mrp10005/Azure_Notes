@@ -57,7 +57,7 @@
 * Can say once a week run code from the python sdk
 * If you specify an AI project you get the results in Foundry
 
-![bulk_evaluator](../images/bulk_evaluator.png "bulk_evaluator")
+![bulk_evaluator](images/bulk_evaluator.png "bulk_evaluator")
 
 ___
 ## RAG Chat app Evaluation Flow
