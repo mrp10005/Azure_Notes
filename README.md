@@ -214,6 +214,27 @@ ___
 
 ![performance](Azure_AI_Search/images/performance.png "performance")
 
+### Configure diagnostic logging for Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-monitor-enable-logging
+    * Diagnostic logs provide insight into operations that occur in your Azure AI Search resource.
+        * Monitors operations on the search service itself.
+        * Essential for effective oversight of service operations like indexing and queries.
+    * Activity Logs track operations performed on Azure resources at the subscription level, known as the control plane
+    * Enable diagnostic logging
+        * Under Logs, choose a category:
+            * Audit logs capture user or app interactions with data or the settings of the service, but don't include user or groups identities.
+            * Operation logs capture information about operations on a search service.
+            * allLogs collect everything.
+        * For a destination, we recommend Send to Log Analytics workspace so that you can run Kusto queries against the data. Provide an existing Log Analytics workspace to store your logs
+    * View logs in Log Analytics aka Azure Monitor Logs.
+        * Can also create alerts
+        1. Under Monitoring, select Logs. Query hub opens by default. You can try the available queries, or close the hub and open a query window in KQL mode to run queries written in the Kusto Query Language (KQL).
+
+        ![kql](Azure_AI_Search/images/kql.png "kql")
+
+        2. In a query window, you can run Kusto queries against your logs.
+
+        ![kusto_query](Azure_AI_Search/images/kusto_query.png "kusto_query")
 ___
 
 # Then read all my notes, then do the actual process
