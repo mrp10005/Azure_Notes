@@ -115,3 +115,6 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
   "documentsAnalysis": [{ "attackDetected": false }]
 }
 ```
+
+# To do: look through: Azure_AI_Search/Setup_and_Management.md
+# Then read all my notes, then do the actual process
