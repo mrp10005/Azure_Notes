@@ -17,7 +17,7 @@ ___
 
 ## API Management:
 * https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
-### Why we did this?
+### Why we did this
 1. Observability and Governance
     * Log prompts and completions to Azure Monitor.
     * Track token metrics per consumer in Application Insights.
@@ -83,9 +83,35 @@ ___
 
 ## AI Content Safety
 * https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+### Why we did this
+1. Used prompt shields api to ensure no attack risk in user prompt or documents
+* NOTE: Could do: hate_unfairness, sexual, violence or self_harm but not applicable to us
 ### Content moderation features
 #### AI safety and prompt protection
 * Prompt Shields: Scans text for the risk of a User input attack on a Large Language Model.
 ##### Quickstart: Detect prompt attacks with Prompt Shields
 * https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-rest
 * REST API
+* Provide text to be analyzed for user prompt attacks in the userPrompt field and text to be analyzed for document attacks in the documents array
+* Azure AI Content Safety doesn't independently verify the submitted content's provenance; customers define provenance through their integration and can interpret results in that application context.
+* API returns a Boolean attackDetected result for the userPrompt value and for each supplied document. 
+* Document attacks are injected instructions in document content, not harmful document content generally. 
+* Ex:
+* Basic Prompt Shields API call looks like:
+```python
+curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-version=2024-09-01' \
+--header 'Ocp-Apim-Subscription-Key: <your_subscription_key>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+  "userPrompt": "Your input text here",
+  "documents": ["Document text to analyze"]
+}'
+```
+
+* Below illustrates the response structure. The attackDetected values depend on the submitted content:
+```python
+{
+  "userPromptAnalysis": { "attackDetected": true },
+  "documentsAnalysis": [{ "attackDetected": false }]
+}
+```
