@@ -62,6 +62,22 @@
 ___
 ## RAG Chat app Evaluation Flow
 * https://github.com/Azure-Samples/ai-rag-chat-evaluator
+
 #### Cost
 1. Generating Ground Truth Data: This is a one-time cost for generating the initial set of questions and answers, and involves pulling data down from your search index and sending it to the GPT model.
 2. Running evaluations: Each time you run an evaluation, you may choose to use the GPT-based evaluators (groundedness, coherence, etc) and tokens aren't free
+
+#### Generating Ground Truth Data
+* In order to evaluate new answers, they must be compared to "ground truth" answers: the ideal answer for a particular question
+* Recommended to come up with 200 QA paris if possible
+* Best way to do it: Actually come up with the 200
+* Most likely way to do it: Use a generator script to generate a set of questions and answers, and then manually curate them, rewriting any answers that are subpar and adding missing citations.
+* Prune QA pairs down based on quality and overlap - remove low quality answers and remove questions that are too similar to other questions.
+* Sample questions across the knowledge space
+* Once the app is live, continually sample live user questions to make sure you're representing the sorts of questions that users are asking.
+* Here's the format they should be in:
+    * https://github.com/Azure-Samples/ai-rag-chat-evaluator/blob/main/example_input/qa.jsonl
+
+{"question": "What is balance billing and how does the Northwind Standard plan protect against it?", "truth": "Balance billing is when a provider bills you for the difference between what they charge and what your insurance company is willing to pay, which can be hundreds of dollars and often unexpected. The Northwind Standard plan protects you from balance billing when visiting in-network providers, ensuring you are not responsible for these unexpected costs.[Northwind_Standard_Benefits_Details.pdf#page=7]"}
+{"question": "What are the differences between in-network and out-of-network providers according to Northwind Health?", "truth": "In-network providers have agreed to accept the amount of payment offered by Northwind Health, meaning you pay the portion of the cost not covered by the insurance plan. They may also offer additional services or discounts not available to out-of-network providers. Out-of-network providers have not contracted with Northwind Health, so they are not required to accept the payment amount offered by Northwind Health, meaning you may be responsible for a greater portion of the cost. Additionally, out-of-network providers may not offer the additional services or discounts available to in-network providers.[Northwind_Standard_Benefits_Details.pdf#page=8]"}
+
