@@ -3,19 +3,9 @@
 # End Summary
 ___
 
-# How I Did RAG In Depth
-* Note: (from Gemini): Source documents and raw files are in Azure Blob Storage, the **processed search index and vector embeddings are stored internally within your Azure AI Search service instance itself (managed by the search service's own storage infrastructure, separate from your blob account).**
-
-* Azure AI Search has the concepts of search services, indexes, documents, indexers, data sources, skillsets, and synonym maps.
-    * A search service hosts index, indexers, data sources, skillsets, and synonym maps as top-level objects.
-    * A search index provides persistent storage of search documents. Search documents are your data, articulated as a collection of fields, loaded from external sources and pushed to an index to make it searchable.
-    * A search indexer adds automation, reading data in native formats and serializing it into JSON.
-    * An indexer has a data source and points to an index.
-    * An indexer might also have a skillset that adds AI enrichment and integrated vectorization to the indexing pipeline. Skillsets are always attached to an indexer. They invoke machine learning to extract or chunk text, vectorize content, infer features, or add structure to content for improved indexing by a search service.
-
-___
-
 # NOTE VERY KEY TO UNDERSTAND
+
+## Design patterns for multitenant SaaS applications and Azure AI Search
 * https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
 ### Azure AI Search concepts
 * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
@@ -29,8 +19,30 @@ ___
 * Each document must be uploaded to a particular index and must fit that index's schema.
 * When searching data using Azure AI Search, the full-text search queries are issued against a particular index.
 * To compare these concepts to those of a database, fields can be likened to columns in a table and documents can be likened to rows.
+### Modeling multitenancy with Azure AI Search
+* Model 2: One service per tenant
+    * Maximum level of isolation for its tenants
+    * Each service has dedicated storage and throughput for handling search requests
+    * Each tenant has individual ownership of API keys.
+    * For applications where each tenant has a large footprint or the workload has little variability from tenant to tenant, the service-per-tenant model is an effective choice as resources aren't shared across various tenants’ workloads.
+    * The service-per-tenant model is an efficient choice for applications with a global footprint, it's easy to have each tenant's service in the appropriate region.
 ___
 ___
+
+
+# How I Did RAG In Depth
+* Note: (from Gemini): Source documents and raw files are in Azure Blob Storage, the **processed search index and vector embeddings are stored internally within your Azure AI Search service instance itself (managed by the search service's own storage infrastructure, separate from your blob account).**
+
+* Azure AI Search has the concepts of search services, indexes, documents, indexers, data sources, skillsets, and synonym maps.
+    * A search service hosts index, indexers, data sources, skillsets, and synonym maps as top-level objects.
+    * A search index provides persistent storage of search documents. Search documents are your data, articulated as a collection of fields, loaded from external sources and pushed to an index to make it searchable.
+    * A search indexer adds automation, reading data in native formats and serializing it into JSON.
+    * An indexer has a data source and points to an index.
+    * An indexer might also have a skillset that adds AI enrichment and integrated vectorization to the indexing pipeline. Skillsets are always attached to an indexer. They invoke machine learning to extract or chunk text, vectorize content, infer features, or add structure to content for improved indexing by a search service.
+
+___
+___
+
 
 
 ## 1. API Management:
@@ -175,6 +187,15 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
 * A multitenant application is one that provides the same services and capabilities to any number of tenants who can't see or share the data of any other tenant. This article discusses tenant isolation strategies for multitenant applications built with Azure AI Search.
 * Azure AI Search concepts
     * **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+* Scalability
+    * Any Azure AI Search service in the Standard pricing tier can scale in two dimensions: storage and availability.
+        * **Partitions** can be added to increase the storage of a search service.
+        * **Replicas** can be added to a service to increase the throughput of requests that a search service can handle.
+### Manage your Azure AI Search service using REST APIs
+* https://learn.microsoft.com/en-us/azure/search/search-manage-rest
+    * This article discusses:
+        * Create or update a service
+        * and more
 ___
 ___
 # Then read all my notes, then do the actual process
