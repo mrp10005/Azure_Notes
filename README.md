@@ -15,7 +15,7 @@ ___
 
 ___
 
-## API Management:
+## 1. API Management:
 * https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
 ### Why we did this
 1. Observability and Governance
@@ -80,8 +80,9 @@ and request rate limits
 ![application_insights](images/application_insights.png "application_insights")
 
 ___
+__
 
-## AI Content Safety
+## 2. AI Content Safety
 * https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
 ### Why we did this
 1. Used prompt shields api to ensure no attack risk in user prompt or documents
