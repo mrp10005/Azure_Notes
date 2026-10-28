@@ -148,14 +148,29 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
 }
 ```
 
-# To do: look through: Azure_AI_Search/Setup_and_Management.md
 ## 3 Setup_and_Management
+### Why we did this
+1. Plan and manage costs
+    * Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
+2. Search Regions
+    * We use US, East US 2, West US, west US 2, UK South and Germany West Central
+        * These all cover: AI Enrichment, Semantic ranker
+3. Reliability Architecture Overview
+    * AI Search isn't designed as a primary data store. Instead, you use indexers to connect your search service to external data sources. An indexer crawls the source data, invokes skills that perform processing and enrichment, and populates your index with the skill outputs.
+4. Resilience to transient faults
+    * AI Search indexers have built-in transient fault handling.
+5. Resilience to availability zone failures
+    * When one zone fails, services can fail over to one of the remaining zones
+6. Traffic routing between zones
+    * AI Search performs automatic load balancing of all queries and writes across all of the available replicas.
+7. Traffic rerouting
+    * When a zone fails, AI Search detects the failure and routes requests to active replicas in the surviving zones
 ### Plan and manage costs of an Azure AI Search service
 * https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
 * Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
 ### Azure AI Search regions list
 * We use US, East US 2, West US, west US 2, UK South and Germany West Central
-    * These all ovver: AI Enrichment, Semantic ranker
+    * These all cover: AI Enrichment, Semantic ranker
 ### Reliability in Azure AI Search
 * Reliability Architecture Overview
     * AI Search isn't designed as a primary data store. Instead, you use indexers to connect your search service to external data sources. An indexer crawls the source data, invokes skills that perform processing and enrichment, and populates your index with the skill outputs.
