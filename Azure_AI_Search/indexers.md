@@ -309,3 +309,86 @@ api-key: [admin key]
 * An indexer "cracks a document", opening a blob to inspect content. After connecting to the data source, it's the first step in the pipeline. For blob data, this is where PDF, Office docs, and other content types are detected. Document cracking with text extraction is no charge. 
 * PDFs are a supported type as with zip, emails, doc/docx
 
+## Index data from Azure Blob Storage
+* https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-storage
+* Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs.
+* The blob indexer imports content from Azure Blob Storage and makes it searchable in Azure AI Search. The indexer receives blobs in a single container as input. The output is a search index that stores searchable content and metadata in individual fields.
+
+#### Supported tasks
+* Data indexing and incremental indexing: It detects new and updated files and metadata through built-in change detection
+* Deletion detection: The indexer can detect deletions through native soft delete or through custom metadata.
+* Applied AI through skillsets: The indexer fully supports skillsets. This support includes key features like integrated vectorization, which adds data chunking and embedding.
+
+#### 1. Determine which blobs to index
+* An indexer typically creates one search document per blob, where the text content and metadata are captured as searchable fields in an index
+
+##### 1.b. Indexing blob metadata
+* You can index blob metadata alongside content. The indexer extracts metadata properties and stores them in index fields, which is useful for creating filters and queries.
+* The indexer populates only metadata fields that are already defined in your search index.
+* If a field isn't defined, the metadata value is extracted during indexing but silently discarded
+
+##### 1.c. Standard blob metadata properties (**IMPORTANT TO MAKING SURE MATTERS ARE FOR SPECIFIC USERS ONLY)
+* For standard blob metadata, define fields in your index using the same underscored names
+* metadata_storage_name (Edm.String) is the file name of the blob. For example, if you have a blob /my-container/my-folder/subfolder/resume.pdf, the value of this field is resume.pdf.
+* metadata_storage_last_modified (Edm.DateTimeOffset) is the last modified timestamp for the blob. Azure AI Search uses this timestamp to identify changed blobs and avoid reindexing everything after the initial indexing.
+
+#### 2. Define the data source
+1. Create or update a data source to set its definition:
+```python
+{
+    "name" : "my-blob-datasource",
+    "type" : "azureblob",
+    "credentials" : { "connectionString" : "DefaultEndpointsProtocol=https;AccountName=<account name>;AccountKey=<account key>;" },
+    "container" : { "name" : "my-container", "query" : "<optional-virtual-directory-name>" }
+}
+```
+##### 2.a. Add search fields to an index
+* In a search index, add fields to accept the content and metadata of your Azure blobs.
+1. Create or update an index to define search fields that store blob content and metadata:
+```python
+POST https://[service name].search.windows.net/indexes?api-version=2026-04-01
+{
+    "name" : "my-search-index",
+    "fields": [
+        { "name": "ID", "type": "Edm.String", "key": true, "searchable": false },
+        { "name": "content", "type": "Edm.String", "searchable": true, "filterable": false },
+        { "name": "metadata_storage_name", "type": "Edm.String", "searchable": false, "filterable": true, "sortable": true  },
+        { "name": "metadata_storage_size", "type": "Edm.Int64", "searchable": false, "filterable": true, "sortable": true  },
+        { "name": "metadata_storage_content_type", "type": "Edm.String", "searchable": false, "filterable": true, "sortable": true },        
+    ]
+}
+```
+2. Add a content field to store extracted text from each file through the blob's content property. You aren't required to use this name, but by using it, you can take advantage of implicit field mappings.
+3. Add fields for standard metadata properties. The indexer can read custom metadata properties, standard metadata properties, and content-specific metadata properties.
+
+#### 3. Configure and run the blob indexer
+* After you create the index and data source, create the indexer.
+* Indexer configuration specifies the inputs, parameters, and properties that control runtime behaviors. You can also specify which parts of a blob to index.
+1. Create or update an indexer by giving it a name and referencing the data source and target index:
+2. Specify field mappings if there are differences in field name or type, or if you need multiple versions of a source field in the search index.
+    * In blob indexing, you can often omit field mappings because the indexer has built-in support for mapping the content and metadata properties to similarly named and typed fields in an index. For metadata propert
+```python
+POST https://[service name].search.windows.net/indexers?api-version=2026-04-01
+{
+  "name" : "my-blob-indexer",
+  "dataSourceName" : "my-blob-datasource",
+  "targetIndexName" : "my-search-index",
+  "parameters": {
+      "batchSize": null,
+      "maxFailedItems": null,
+      "maxFailedItemsPerBatch": null,
+      "configuration": {
+          "indexedFileNameExtensions" : ".pdf,.docx",
+          "excludedFileNameExtensions" : ".png,.jpeg",
+          "dataToExtract": "contentAndMetadata",
+          "parsingMode": "default"
+      }
+  },
+  "schedule" : { },
+  "fieldMappings" : [ ]
+}
+```
+
+#### Index data from multiple Azure Blob containers to a single index
+* **Remember that an indexer can only index data from a single container.**
+* I'm not going to write about this
