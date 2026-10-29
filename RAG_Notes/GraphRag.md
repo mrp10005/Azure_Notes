@@ -137,7 +137,7 @@ ___
                                 * Content overlap considerations
                                     * When you chunk data based on fixed size, overlapping a small amount of text between chunks can help maintain continuity and context. We recommend starting with a chunk size of 512 tokens (approximately 2,000 characters) and an initial overlap of 25%, which equals 128 tokens. This overlap ensures smoother transitions between chunks without excessive duplication.
                                 * How chunking fits into the workflow
-                                    * If you have large documents, insert a chunking step into indexing and query workflows that breaks up large text.
+                                    * If you have large documents, insert a chunking step into indexing and query workflows that breaks up large text.  When using integrated vectorization, a default chunking strategy using the Text Split skill is common. You can also apply a custom chunking strategy using a custom skill.
                                 * Chunking Example
                                     * Text split Skill
                                         * pages (default). Chunks are made up of multiple sentences.
@@ -148,7 +148,7 @@ ___
                                             2. Create the index and run the indexer
                                                 * This step creates an index, data source, skillset, and indexer on Azure AI Search. The skillset includes a text split skill that chunks the data and calls the embedding model on Azure OpenAI. Vector and non-vector chunks are indexed in Azure AI Search.
 
-                                                ![textsplit_data_chunking_example](../images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
+                                                ![textsplit_data_chunking_example](images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
                                                 
 
         * Skillsets
