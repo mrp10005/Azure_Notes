@@ -172,3 +172,19 @@
 * Number of search units determines how many indexers can run at once
 * Once indexer execution starts, you can't pause or stop it.
 #### Indexer execution environment
+* (default) A multitenant environment has content processors that Microsoft manages and secures at no extra cost. 
+#### Run without reset
+* Incremental indexing starts by locating an internal high-water mark to find the last updated search document. This document becomes the starting point for indexer execution
+#### Reset indexers
+* To rebuild all or part of an index, use Reset APIs
+* After reset, follow with a Run command to reprocess new and existing documents
+#### How to reset and run indexers
+* Reset clears the high-water mark. All documents in the search index are flagged for full overwrite, without inline updates or merging into existing content. For indexers with a skillset and enrichment caching (preview), resetting the index also implicitly resets the skillset.
+* Can't undo reset
+
+![reset_indexer](images/reset_indexer.png "reset_indexer")
+
+## Field mappings and transformations using Azure AI Search indexers
+* https://learn.microsoft.com/en-us/azure/search/search-indexer-field-mappings?tabs=rest
+* Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. 
+* This article explains how to set explicit field mappings that establish the data path between source fields in a supported data source and target fields in a search index.
