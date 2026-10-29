@@ -1,3 +1,9 @@
+# NOTE: It goes Account --> Containers --> and containers contain Blobs
+* block blob: one single file like text
+* append blob: Like block but used to append
+* page: can store up to 1 TB
+* **We add the matter number to each blob and that's used as the key field in the index**
+
 ## Indexes
 * https://learn.microsoft.com/en-us/rest/api/searchservice/indexes?view=rest-searchservice-2026-04-01
     * main page lists the operations:
