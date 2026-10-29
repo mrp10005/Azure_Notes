@@ -149,3 +149,26 @@
 * When you're ready to create an indexer on a remote search service, you need a search client. A search client can be the Azure portal, a REST client, or application code that instantiates an indexer client.
 
 ![azure_portal_create_indexer](images/azure_portal_create_indexer.png "azure_portal_create_indexer")
+
+#### Run the indexer
+* Indexer execution is the moment of truth where you find out whether there are problems with connections, field mappings, or skillset construction.
+
+#### Change detection and internal state
+* If your data source supports change detection, an indexer can detect underlying changes in the data and process just the new or updated documents on each indexer run, leaving unchanged content as-is. 
+* Azure Storage has built-in change detection, which means an indexer can recognize new and updated documents automatically. Blob Storage datetime stamps so the indexer uses this info to determine which documents to update in the index
+* Indexers keep track of the last document they processed from the data source through an internal high water mark.
+
+## Run or reset indexers, skills, or documents
+* https://learn.microsoft.com/en-us/azure/search/search-howto-run-reset-indexers?tabs=portal
+* Can use Azure portal, REST API and Azure SDKs
+* Run several ways:
+    * Immediately upon indexer creation
+    * Run on a schedule
+    * Run on demand, with or without a reset
+#### How indexers connect to Azure resources
+* Depending on the external data source, you can use keys or roles to authenticate the connection.
+#### Indexer execution
+* A search service runs one indexer job per search unit. Every search service starts with one search unit, but each new partition or replica increases the search units of your service
+* Number of search units determines how many indexers can run at once
+* Once indexer execution starts, you can't pause or stop it.
+#### Indexer execution environment
