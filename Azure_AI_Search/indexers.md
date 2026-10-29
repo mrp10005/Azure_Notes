@@ -285,3 +285,10 @@ api-key: [admin key]
 ## Search over Azure Blob Storage Content
 * https://learn.microsoft.com/en-us/azure/search/search-blob-storage-integration
 * Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs.
+* In this article, review the basic workflow for extracting content and metadata from blobs and sending it to a search index in Azure AI Search. The resulting index can be queried using full text search or vector search.
+
+#### What is means to add search over blob data
+* **NOTE: This is part of the indexer feature, that's why I wrote it here and that's why the article has it listed in the directory it's in**
+* Inputs are your blobs, in a single container, in Azure Blob Storage. Blobs can be almost any kind of text data. 
+* Output is always an Azure AI Search index, used for fast text search, retrieval, and exploration in client applications.
+* Azure AI Search integrates with Azure Blob Storage at the indexing layer, importing your blob content as search documents that are indexed into inverted indexes and other query structures that support free-form text queries, vector queries, and filter expressions.
