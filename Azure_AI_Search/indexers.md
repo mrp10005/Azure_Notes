@@ -292,3 +292,19 @@ api-key: [admin key]
 * Inputs are your blobs, in a single container, in Azure Blob Storage. Blobs can be almost any kind of text data. 
 * Output is always an Azure AI Search index, used for fast text search, retrieval, and exploration in client applications.
 * Azure AI Search integrates with Azure Blob Storage at the indexing layer, importing your blob content as search documents that are indexed into inverted indexes and other query structures that support free-form text queries, vector queries, and filter expressions.
+
+#### Resources used in a blob-search solution
+* You need Azure AI Search, Azure Blob Storage, and a client. Azure AI Search is typically one of several components in a solution, where your application code issues query API requests and handles the response. You might also write application code to handle indexing
+* Image below shows in your Storage Account portal page how to set up Azure AI Search on your blob storage
+
+![azure_data_management_blob_storage_ai_search](images/azure_data_management_blob_storage_ai_search.png "azure_data_management_blob_storage_ai_search")
+
+#### How blobs are indexed
+* By default, most blobs are indexed as a single search document in the index
+* Textual content of a document is extracted into a string field named "content". You can also extract standard and user-defined metadata.
+
+#### Use a blob indexer for content extraction (**IMPORTANT**)
+* Blobs in Azure Storage are indexed using the blob indexer. You can invoke this indexer by using the Azure AI Search command w/ a REST API
+* In code, you use this indexer by setting the type, and by providing connection information that includes an Azure Storage account along with a blob container. You can subset your blobs by creating a virtual directory, which you can then pass as a parameter, or by filtering on a file type extension.
+* An indexer "cracks a document", opening a blob to inspect content. After connecting to the data source, it's the first step in the pipeline. For blob data, this is where PDF, Office docs, and other content types are detected. Document cracking with text extraction is no charge. 
+* PDFs are a supported type as with zip, emails, doc/docx
