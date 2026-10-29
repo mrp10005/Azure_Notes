@@ -137,3 +137,15 @@
 
 #### Prepare an index
 * Indexers also require a search index. Recall that indexers pass data to the search engine for indexing. Just as indexers have properties that determine execution behavior, an index schema has properties that profoundly affect how strings are indexed (only string fields are analyzed and tokenized).
+1. Start with Create a search index.
+2. Set up the fields collection and field attributes.
+    * Fields are the only targets for incoming content
+    * Indexers can automatically map source fields to target index fields when the names and types are equivalent. 
+3. Review the analyzer assignments on each field. Analyzers can transform strings. As such, indexed strings might be different from what you passed in
+
+* During indexing, an indexer only checks field names and types. There's no validation step that ensures incoming content is correct for the corresponding search field in the index.
+
+#### Create an indexer
+* When you're ready to create an indexer on a remote search service, you need a search client. A search client can be the Azure portal, a REST client, or application code that instantiates an indexer client.
+
+![azure_portal_create_indexer](images/azure_portal_create_indexer.png "azure_portal_create_indexer")
