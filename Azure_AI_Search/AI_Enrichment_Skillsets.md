@@ -8,11 +8,25 @@
 #### **BELOW IS IMPORTANT**
 1. Import: Indexer connects to a data source and pulls content (documents) into the search service
 2. Enrich & Index: Covers most of hte AI enrichment pipeline
-    1. 
+    1. Enrichment starts when the indexer cracks documents and extracts images and text. The type of processing that occurs next depends on your data and the skills you've added to a skillset.
+        * Text content is queued for text and natural language processing.
+        * Internally, skills create an enriched document that collects transformations as they occur.
+    2. Enriched content is generated during skillset execution and is temporary unless you save it.
+    3. To get content into a search index, the indexer must have mapping information for sending enriched content to target field.
+        * Field mappings (explicit or implicit) set the data path from source data to a search index
+        * Output field mappings set the data path from enriched documents to an index
+    4. Indexing is the process wherein raw and enriched content is ingested into the physical data structures of a search index (its files and folders).
+5. Output is always a search index that you can query from a client app.
 ![ai_enrichment_progression](images/ai_enrichment_progression.png "ai_enrichment_progression")
 
+#### Use-cases for built-in skills
+* Built-in skills are based on the Foundry Tools APIs: Azure Vision and Azure Language.
+* Natural language processing analyzes chunks of text. Skills in this category include Entity Recognition, Sentiment Detection (including opinion mining), and Personal Identifiable Information Detection. With these skills, unstructured text is mapped as searchable and filterable fields in an index.
 
-
+#### Exploring Content
+##### Query a search index
+##### Use data exploration tools on a knowledge store
+* In Azure Storage, a knowledge store can assume a blob container of JSON documents 
 
 * Configure a vectorizer in a search index
     * https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-configure-vectorizer
