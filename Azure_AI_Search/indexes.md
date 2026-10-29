@@ -461,6 +461,77 @@ ___
 
         ![textsplit_data_chunking_example](../Rag_Notes/images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
 
-## Set up integrated vectorization in Azure AI Search using REST
+## Set up integrated vectorization in Azure AI Search using REST (IMPORTANT)
 * https://learn.microsoft.com/en-us/azure/search/search-how-to-integrated-vectorization?tabs=prepare-data-storage%2Cprepare-model-aoai
 * Can use azure portal, rest apis or azure sdks
+* End-to-end workflow for integrated vectorization using REST
+* In this article, you learn how to use a skillset to chunk and vectorize content from a supported data source. The skillset calls the Text Split skill or Document Layout skill for chunking and an embedding skill that's attached to a supported embedding model for chunk vectorization. You also learn how to store the chunked and vectorized content in a vector index.
+
+#### Supported data sources
+* Azure Blob Storage: This data source works with blobs and tables. You must use a standard performance (general-purpose v2) account. Access tiers can be hot, cool, or cold.
+#### Supported embedding models
+* Use one of the following embedding models for integrated vectorization
+    * Azure OpenAI resources
+        * text-embedding-ada-002
+#### Role-based access
+* You can use Microsoft Entra ID with role assignments or key-based authentication with full-access connection strings.
+* To configure role-based access for integrated vectorization:
+    1. On your search service, enable roles and configure a system-assigned managed identity.
+    2. On your data source platform and embedding model provider, create role assignments that allow your search service to access data and models.
+#### 1. Get connection information for Azure AI Search
+* In this section, you retrieve the endpoint and Microsoft Entra token for your Azure AI Search service. Both values are necessary to establish connections in REST requests.
+#### 2. Prepare your data
+* Azure Blob Storage
+    * There are lots of steps but I'll list a few
+        * To obtain a connection string:
+            * From the left pane, select Security + networking > Access keys.
+            * Copy either connection string, which you specify later in Set variables.
+        * (Optional) Synchronize deletions in your container with deletions in the search index. To configure your indexer for deletion detection:
+            * Enable soft delete
+            * Add custom metadata
+#### 3. Prepare your embedding model
+* In this section, you prepare your Azure AI resource for integrated vectorization by assigning roles, obtaining an endpoint, and deploying a supported embedding model.
+* Steps
+    1. Go to your Azure OpenAI resource in the Azure portal
+    2. Assign roles
+    3. To obtain the endpoint:
+        * Keys and endpoints
+        * Copy the endpoint for your Azure OpenAI resource. You specify this URL later in Set variables.
+    4. To deploy an embedding model:
+        * Sign in to the Foundry portal and select your Azure OpenAI resource.
+        * Deploy a supported embedding model.
+        * Copy the deployment and model names, which you specify later in Set variables. The deployment name is the custom name you chose, while the model name is the model you deployed, such as text-embedding-ada-002.
+#### 4. Set variables
+* In this section, you specify the connection information for your Azure AI Search service, your supported data source, and your supported embedding model.
+* In Visual Studio Code, paste the following placeholders into your .rest or .http file. There are some more things than just this but it's adding variables depending on data source and embedding model
+```python
+@baseUrl = PUT-YOUR-SEARCH-SERVICE-URL-HERE
+@token = PUT-YOUR-MICROSOFT-ENTRA-TOKEN-HERE
+```
+#### 5. Connect to your data
+* In this section, you connect to a supported data source for indexer-based indexing. An indexer in Azure AI Search requires a data source that specifies the type, credentials, and container.
+1. Use Create Data Source to define a data source that provides connection information during indexing.
+```python
+### Create a data source
+POST {{baseUrl}}/datasources?api-version=2026-04-01  HTTP/1.1
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+
+  {
+    "name": "my-data-source",
+    "type": "azureblob",
+    "subtype": null,
+    "credentials": {
+        "connectionString": "{{storageConnectionString}}"
+    },
+    "container": {
+        "name": "{{blobContainer}}",
+        "query": null
+    },
+    "dataChangeDetectionPolicy": null,
+    "dataDeletionDetectionPolicy": null
+  }
+```
+
+#### 6. Create a skillset
+* In this section, you create a **skillset** that calls a built-in skill to **chunk** your content and an **embedding skill** to create vector representations of the chunks. The **skillset is executed during indexing in a later section.**
