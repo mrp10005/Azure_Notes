@@ -28,6 +28,8 @@
 ##### Use data exploration tools on a knowledge store
 * In Azure Storage, a knowledge store can assume a blob container of JSON documents 
 
+
+# MIGHT NOT NEED I THINK I HAVE TO CHUNK BECAUSE I'M DOING RAG AND THAT'S IN INDEX
 * Configure a vectorizer in a search index
     * https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-configure-vectorizer
         * NOTE: Azure AI Search is available as a REST API
