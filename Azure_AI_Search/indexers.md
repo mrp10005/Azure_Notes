@@ -308,3 +308,7 @@ api-key: [admin key]
 * In code, you use this indexer by setting the type, and by providing connection information that includes an Azure Storage account along with a blob container. You can subset your blobs by creating a virtual directory, which you can then pass as a parameter, or by filtering on a file type extension.
 * An indexer "cracks a document", opening a blob to inspect content. After connecting to the data source, it's the first step in the pipeline. For blob data, this is where PDF, Office docs, and other content types are detected. Document cracking with text extraction is no charge. 
 * PDFs are a supported type as with zip, emails, doc/docx
+
+## Tutorial: Optimize indexing using the push API
+* https://learn.microsoft.com/en-us/azure/search/tutorial-optimize-indexing-push-api
+* Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs
