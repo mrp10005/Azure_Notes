@@ -80,3 +80,60 @@
 * https://learn.microsoft.com/en-us/azure/search/search-how-to-create-indexers?tabs=portal
 * Can use Azure portal, REST API and Azure SDKs
 * This article explains the basic steps for creating an indexer that automates data ingestion for supported data sources.
+* Raw content indexing (plain text or vectors): Extracts strings and metadata from textual content for full-text search scenarios. It also extracts raw vector content for vector search (for example, vectors in an Azure SQL database or Azure Cosmos DB collection).
+* Skills-based indexing: Extends indexing through built-in or custom skills that generate new searchable content. 
+#### Indexer patterns
+##### Indexer example for content-based indexing
+* Required:
+    * name: uniquely identifies the indexer in the indexer collection
+    * dataSourceName: property that points to a data source object. It specifies a connection to external data
+    * targetIndexName: property that points to the destination search index
+    * If the source is Blob Storage, you can set a parameter to filter by file extension, see below
+```python
+{
+  "name": (required) String that uniquely identifies the indexer,
+  "description": (optional),
+  "dataSourceName": (required) String indicating which existing data source to use,
+  "targetIndexName": (required) String indicating which existing index to use,
+  "parameters": {
+    "batchSize": null,
+    "maxFailedItems": 0,
+    "maxFailedItemsPerBatch": 0,
+    "base64EncodeKeys": false,
+    "configuration": { "configuration" : { "indexedFileNameExtensions" : ".pdf,.docx" } }
+  },
+  "fieldMappings": (optional) unless field discrepancies need resolution,
+  "disabled": null,
+  "schedule": null,
+  "encryptionKey": null
+}
+```
+
+* Field mappings are used to explicitly map source-to-destination fields if there are discrepancies by name or type between a field in the data source and a field in the search index.
+
+##### Indexer example for skills-based indexing
+* Skills-based indexing uses AI enrichment to process content that isn't searchable in its raw form. 
+```python
+{
+  "name": (required) String that uniquely identifies the indexer,
+  "dataSourceName": (required) String, provides raw content that will be enriched,
+  "targetIndexName": (required) String, name of an existing index,
+  "skillsetName" : (required for AI enrichment) String, name of an existing skillset,
+  "cache":  {
+    "storageConnectionString" : (required if you enable the cache) Connection string to a blob container,
+    "enableReprocessing": true
+    },
+  "parameters": { },
+  "fieldMappings": (optional) Maps fields in the underlying data source to fields in an index,
+  "outputFieldMappings" : (required) Maps skill outputs to fields in an index,
+}
+```
+
+#### Prepare external data
+* Indexers work with datasets. When you run an indexer, it connects to your data source, retrieves data from the container or folder, optionally serializes it into JSON, and then passes it to the search engine for indexing. 
+
+#### Prepare a data source
+* Indexers require a data source that specifies the type, container, and connection.
+
+#### Prepare an index
+* Indexers also require a search index. Recall that indexers pass data to the search engine for indexing. Just as indexers have properties that determine execution behavior, an index schema has properties that profoundly affect how strings are indexed (only string fields are analyzed and tokenized).
