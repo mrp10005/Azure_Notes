@@ -188,3 +188,20 @@
 * https://learn.microsoft.com/en-us/azure/search/search-indexer-field-mappings?tabs=rest
 * Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. 
 * This article explains how to set explicit field mappings that establish the data path between source fields in a supported data source and target fields in a search index.
+
+![indexer_pipeline](images/indexer_pipeline.png "indexer_pipeline")
+
+#### When to set a field mapping
+* When an Azure AI Search indexer loads a search index, it determines the data path using source-to-destination field mappings. 
+* Implicit field mappings are internal and occur when field names and data types are compatible between the source and destination. 
+* **If inputs and outputs don't match, you can define explicit field mappings to set up the data path, as described in this article.**
+* Field mappings apply to:
+    * Physical data structures on both sides of the data path. Logical data structures created by skills reside only in memory. Use outputFieldMappings to map in-memory nodes to output fields in a search index.
+    * Top-level search fields only, where the targetFieldName is either a simple field or a collection. A target field can't be a complex type.
+#### Supported scenarios
+* Use-Case: Name discrepancy: If your indexing requirements include retrieving content from multiple data sources, where field names vary among the sources, you could use a field mapping to clarify the path.
+* Use-Case: Type discrepancy: Suppose you want a source integer field to be of type Edm.String so that it's searchable in the search index. Because the types are different, you need to define a field mapping in order for the data path to succeed.
+    * Ex: Making sure patents are strings, not integers
+* If no field mappings are present, indexers assume data source fields should be mapped to index fields with the same name. Adding a field mapping overrides the default field mappings for the source and target field.
+* Complex fields aren't supported in a field mapping. Your source structure (nested or hierarchical structures) must exactly match the complex type in the index so that the default mappings work. If you get an error similar to *"Field mapping specifies target field 'Address/city' that doesn't exist in the index",* it's because target field mappings can't be a complex type.
+#### Define a field mapping
