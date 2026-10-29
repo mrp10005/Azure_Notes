@@ -204,4 +204,84 @@
     * Ex: Making sure patents are strings, not integers
 * If no field mappings are present, indexers assume data source fields should be mapped to index fields with the same name. Adding a field mapping overrides the default field mappings for the source and target field.
 * Complex fields aren't supported in a field mapping. Your source structure (nested or hierarchical structures) must exactly match the complex type in the index so that the default mappings work. If you get an error similar to *"Field mapping specifies target field 'Address/city' that doesn't exist in the index",* it's because target field mappings can't be a complex type.
-#### Define a field mapping
+#### **Define a field mapping**
+* Example is using REST APIs
+1. Use Create Indexer or Create or Update Indexer or an equivalent method in an Azure SDK. Here's an example of an indexer definition.
+2. Fill out the fieldMappings array to specify the mappings. A field mapping consists of three parts
+    1. sourceFieldName: Field in your data source
+    2. targedFieldName: Field in your search index
+    3. mappingFunction: optional. Consists of predefined functions that transform data
+```python
+{
+   "name": "myindexer",
+   "description": null,
+   "dataSourceName": "mydatasource",
+   "targetIndexName": "myindex",
+   "schedule": { },
+   "parameters": { },
+   "fieldMappings": [
+      {
+    "sourceFieldName": "_city",
+    "targetFieldName": "city",
+    "mappingFunction": null
+  }
+   ],
+   "disabled": false,
+   "encryptionKey": { }
+ }
+```
+
+#### Example: Name or type discrepancy
+* An explicit field mapping establishes a data path for cases where name and type aren't identical.
+```python
+PUT https://[service name].search.windows.net/indexers/myindexer?api-version=[api-version]
+Content-Type: application/json
+api-key: [admin key]
+{
+    "dataSourceName" : "mydatasource",
+    "targetIndexName" : "myindex",
+    "fieldMappings" : [ { "sourceFieldName" : "_city", "targetFieldName" : "city" } ]
+}
+```
+
+#### extractTokenAtPosition function
+* Splits a string field using the specified delimiter, and picks the token at the specified position in the resulting split.
+* parameters
+    * delimiter: a string to use as the separator when splitting the input string.
+    * position: an integer zero-based position of the token to pick after the input string is split.
+* For example, if the input is Jane Doe, the delimiter is " "(space) and the position is 0, the result is Jane; if the position is 1, the result is Doe. If the position refers to a token that doesn't exist, an error is returned.
+
+##### Example - extract a name (**GOOD EXAMPLE**)
+* Your data source contains a PersonName field, and you want to index it as two separate FirstName and LastName fields. You can use this function to split the input using the space character as the delimiter.
+
+```python
+"fieldMappings" : [
+  {
+    "sourceFieldName" : "PersonName",
+    "targetFieldName" : "FirstName",
+    "mappingFunction" : { "name" : "extractTokenAtPosition", "parameters" : { "delimiter" : " ", "position" : 0 } }
+  },
+  {
+    "sourceFieldName" : "PersonName",
+    "targetFieldName" : "LastName",
+    "mappingFunction" : { "name" : "extractTokenAtPosition", "parameters" : { "delimiter" : " ", "position" : 1 } }
+  }]
+  ```
+
+  #### Example - decode blob metadata
+  * Some Azure storage clients automatically URL-encode blob metadata if it contains non-ASCII characters. However, if you want to make such metadata searchable (as plain text), you can use the urlDecode function to turn the encoded data back into regular strings when populating your search index.
+```python
+"fieldMappings" : [
+  {
+    "sourceFieldName" : "UrlEncodedMetadata",
+    "targetFieldName" : "SearchableMetadata",
+    "mappingFunction" : {
+      "name" : "urlDecode"
+    }
+  }
+]
+```
+
+## Search over Azure Blob Storage Content
+* https://learn.microsoft.com/en-us/azure/search/search-blob-storage-integration
+* Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs.
