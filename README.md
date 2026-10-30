@@ -497,3 +497,12 @@ print(groundedness_score)
 1. Adjust the prompt to encourage the model to say "I don't know" more often. 
 2. Diff LLM
 3. Adjust temperator parameter of LLM
+
+### Process Evaluator
+#### Document Retrieval
+* use when: Retrieval quality is a bottleneck, and you have query relevance labels (ground truth) for precise search quality metrics for debugging and parameter optimization
+* purpose: Measures search quality metrics by comparing retrieved documents against ground truth labels
+* output:
+    * Fidelity: How well the top n retrieved chunks reflect the content for a given query: number of good documents returned out of the total number of known good documents in a dataset
+    * NDCG: How good are the rankings to an ideal order where all relevant items are at the top of the list
+    * XDCG: How good the results are in the top-k documents regardless of scoring of other index documents
