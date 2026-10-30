@@ -46,6 +46,96 @@
 1. Used prompt shields api to ensure no attack risk in user prompt or documents
 * NOTE: Could do: hate_unfairness, sexual, violence or self_harm but not applicable to us
 
+#### 3 Setup_and_Management
+1. Plan and manage costs
+    * Dedicated: Provisioned capacity with fixed pricing. Serverless is in preview but probably better for us
+2. Search Regions
+    * We use US, East US 2, West US, west US 2, UK South and Germany West Central
+        * These all cover: AI Enrichment, Semantic ranker
+3. Reliability Architecture Overview
+    * AI Search isn't designed as a primary data store. Instead, you use indexers to connect your search service to external data sources. An indexer crawls the source data, invokes skills that perform processing and enrichment, and populates your index with the skill outputs.
+4. Resilience to transient faults
+    * AI Search indexers have built-in transient fault handling.
+5. Resilience to availability zone failures
+    * When one zone fails, services can fail over to one of the remaining zones
+6. Traffic routing between zones
+    * AI Search performs automatic load balancing of all queries and writes across all of the available replicas.
+7. Traffic rerouting
+    * When a zone fails, AI Search detects the failure and routes requests to active replicas in the surviving zones
+8. Multi-region deployments in Azure AI Search
+    * Data Synchronization
+        * To synchronize two or more distinct search services, you can either Push content into an index using Document - Index (REST API) or SDKs or Pull content into an index using an indexer
+            * Push APIs
+                * If you use the REST APIs to push content into your index, you can synchronize multiple search services by sending updates to each service whenever changes occur. Ensure that your code handles cases in which an update fails for one service but succeeds for other services.
+    * Request failover and redirection
+        * For redundancy at the request level, Azure provides several load-balancing options:
+            1. Azure Application Gateway
+                * Used to load balance between servers in a region at the application layer
+9. Design patterns for multitenant SaaS applications and Azure AI Search
+    * Azure AI Search concepts
+        * As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.
+
+#### 4. Monitoring
+1. To monitor:
+    * Application Insights
+        * Performance:
+            * HTTP requests
+                * Time
+                * HTTP status codes
+                * Click "Drill into Samples" to see end-to-end traces of all API calls for any chat request
+2. Diagnostic logging for Azure AI Search
+    * Diagnostic logs provide insight into operations that occur in your Azure AI Search resource.
+        * Monitors operations on the search service itself.
+        * Essential for effective oversight of service operations like indexing and queries
+        * View things like the average duration in miliseconds of:
+            1. Indexing
+            2. Query.Search
+            3. Indexes.Get
+            4. Indexers.Status
+3. Monitor indexer status and results in Azure AI Search
+    * You can monitor indexer processing in the Azure portal, or programmatically through REST calls or an Azure SDK.
+    * In addition to status about the indexer itself, you can review start and end times, and detailed errors and warnings from a particular run.
+    * Start and end times of indexers and the number succeeded and failed documents
+    * Document specific problems: States the specific error for that document
+4. Analyze performance in Azure AI Search
+* Develop baseline numbers
+    * In any large implementation, it's critical to do a performance benchmarking test of your Azure AI Search service before you roll it into production. You should test both the search query load that you expect, but also the expected data ingestion workloads (if possible, run both workloads simultaneously). Having benchmark numbers helps to validate the proper search tier, service configuration, and expected query latency.
+    * Throttling behaviors
+    * Query rates. Indexing impacts this and can slow down querrying
+5. Tips for better performance
+    * Only selected needed fields
+
+## RAG evaluation
+### Why we did this
+1. System Evaluators: Examine the quality of the final response in your RAG workflow
+    1. Relevance: Inputs: query, response, context
+        * Purpose: Measures the accuracy, completeness, and direct relevance of the response to the query
+    2. Groundedness: Inputs: response and context. Says wether the response was grounded in the context
+        * Measures how well the generated response aligns with the given context without fabricating content (precision aspect)
+2. Process Evaluator
+    * Document Retrieval
+        * Measures search quality metrics by comparing retrieved documents against ground truth labels
+            * Fidelity: number of good documents returned out of the total number of known good documents in a dataset
+3. Things that affect quality:
+    * Search Step:
+        * Data chunk size and overlap
+        * Number of resutls returned
+        * Embedding model
+    * LLM:
+        * System prompt
+        * Model
+        * Temperature
+        * Max tokens
+4. Automated Evaluation (for system)
+    * Azure-ai-evaluation library from Azure
+5. To test
+    * Generate ground truth data
+    * Get about 200 Q/A/source pairs
+    * Make some Q/A pairs the model can't know, are uncitable and are nonsensical
+6. Code Metrics
+    * Latency
+    * Length of response
+
 ## Steps:
 1. Create the index
     1. Create an index
@@ -450,8 +540,6 @@ ___
 ##### **Query design**
 * Number of searchable fields. Each additional searchable field results in
 * Limit high cardinality fields. A high cardinality field refers to a facetable or filterable field that has a significant number of unique values,
-
-
 
 ___
 ___
