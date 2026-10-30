@@ -350,4 +350,8 @@ ___
 
 ___
 ___
-# Evaluate_RAG_in_Fabric.md
+## RAG evaluation
+* azure_search_openai_demo_rag/rag_eval.ipynb: prob not helpful
+* azure_search_openai_demo_rag/Evaluating_RAG_answer_quality.md: has some good things
+* azure_search_openai_demo_rag/rag_process_evaluator.md: has some very specific things so need this
+* Evaluate_RAG_in_Fabric.md: good
