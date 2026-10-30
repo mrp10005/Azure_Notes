@@ -351,7 +351,126 @@ ___
 ___
 ___
 ## RAG evaluation
-* azure_search_openai_demo_rag/rag_eval.ipynb: prob not helpful
+* azure_search_openai_demo_rag/rag_eval.ipynb: very good. Has azure.ai.evaluation
 * azure_search_openai_demo_rag/Evaluating_RAG_answer_quality.md: has some good things
 * azure_search_openai_demo_rag/rag_process_evaluator.md: has some very specific things so need this
 * Evaluate_RAG_in_Fabric.md: good
+#### System Evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
+* **System evaluation examines the quality of the final response in your RAG workflow.**
+##### Groundedness
+* Purpose: Measures how well the generated response aligns with the given context without fabricating content (precision aspect)
+##### Relevance
+* Purpose: Measures the accuracy, completeness, and direct relevance of the response to the query
+
+### RAGChat: Evaluating RAG answer quality
+* https://www.youtube.com/watch?v=lyCLu53fb3g
+
+### What affects the quality?
+* **NOTE: To Evaluate: Keep the seed constant and change other settings**
+#### Search Step
+1. Search engine (ie. Azure AI Search)
+2. Search query cleaning
+3. search options (hybrid, vector, reranker)
+4. Additional search options
+5. Data chunk size and overlap
+6. Number of results returned (top N)
+7. Embedding model
+#### LLM
+1. System prompt
+2. Language
+3. Message history
+4. Model (i.e. GPT 3.5)
+5. Temperature
+6. Max tokens
+
+### Automated Evaluation
+* Azure-ai-evaluation (python)
+* RAGAS
+* DeepEval
+#### Azure-ai-evaluation
+* How it's done: LLM at a Judge (rag_eval.ipynb)
+    1. Connect to openAI
+    2. Connect to Azure Search
+    3. uery query to search index --> we get sources
+    4. We ask LLM to answer based off sources
+    5. We get a response with citations
+    * Now we have user Query, response and sources (chunks)
+    * Now we can evaluate. She said these are the best.
+        * Relevance: Inputs: query, response, context
+        * Groundedness: Inputs: response and context. Says wether the response was grounded in the context
+    * Scores b/n 1 and 5 and reason (from LLM). 5 is best
+
+```python
+import os
+
+from azure.ai.evaluation import AzureOpenAIModelConfiguration, GroundednessEvaluator, RelevanceEvaluator
+
+model_config: AzureOpenAIModelConfiguration = {
+    "azure_endpoint": f"https://{AZURE_OPENAI_SERVICE}.openai.azure.com",
+    "azure_deployment": os.environ.get("AZURE_OPENAI_DEPLOYMENT_NAME"),
+}
+
+relevance_eval = RelevanceEvaluator(model_config)
+groundedness_eval = GroundednessEvaluator(model_config)
+
+relevance_score = relevance_eval(
+    query=user_question,
+    response=answer,
+    context=sources,
+)
+print(relevance_score)
+
+# If you see NaN, make sure you're using a GPT-4 level model
+groundedness_score = groundedness_eval(
+    response=answer,
+    context=sources,
+)
+print(groundedness_score)
+```
+
+##### Bulk Evaluation
+* Can say once a week run code from the python sdk
+* If you specify an AI project you get the results in Foundry
+
+![bulk_evaluator](azure_search_openai_demo_rag/images/bulk_evaluator.png "bulk_evaluator")
+
+### RAG Chat app Evaluation Flow
+* https://github.com/Azure-Samples/ai-rag-chat-evaluator
+
+#### Generating Ground Truth Data
+* In order to evaluate new answers, they must be compared to "ground truth" answers: the ideal answer for a particular question
+* Recommended to come up with 200 QA paris if possible
+
+#### Running an evaluation
+* We provide a script that loads in the current azd environment's variables, installs the requirements for the evaluation, and runs the evaluation against the local app
+
+#### Specifying the evaluate metrics
+* The evaluate command will use the metrics specified in the requested_metrics field of the config JSON. Some of those metrics are built-in to the evaluation SDK
+* Built in Metrics: These metrics are calculated by sending a call to the GPT model, asking it to provide a 1-5 rating, and storing that rating. (only for English because that's what the model has for internal prompts)
+    * **gpt_relevance**: assesses the ability of answers to capture the key points of the context.
+    * **gpt_groundedness**: assesses the correspondence between claims in an AI-generated answer and the source context, making sure that these claims are substantiated by the context.
+    * **f1_score** Measures the ratio of the number of shared words between the model generation and the ground truth answers.
+
+##### Code Metrics
+* These metrics are calculated with some local code based on the results of the chat app, and do not require a call to the GPT model.
+    * latency: The time it takes for the chat app to generate an answer, in seconds.
+    * length: The length of the generated answer, in characters.
+    * has_citation: Whether the answer contains a correctly formatted citation to a source document, assuming citations are in square brackets.
+    * citation_match: Whether the answer contains at least all of the citations that were in the ground truth answer.
+
+#### Measuring app's ability to say "I don't know"
+* Model needs to say "I don't know?"
+* Unknowable: Questions that are related to the sources but not actually in them (and not public knowledge).
+* Uncitable: Questions whose answers are well known to the LLM from its training data, but are not in the sources. There are two flavors of these:
+    * Related: Similar topics to sources, so LLM will be particularly tempted to think the sources know.
+    * Unrelated: Completely unrelated to sources, so LLM shouldn’t be as tempted to think the sources know.
+* Nonsensical: Questions that are non-questions, that a human would scratch their head at and ask for clarification.
+
+#### Viewing the results
+* They have things saved as json. I can say we stored a dataframe to MSFT Fabric.
+
+#### Improving the app's ability to say "I don't know"
+1. Adjust the prompt to encourage the model to say "I don't know" more often. 
+2. Diff LLM
+3. Adjust temperator parameter of LLM
