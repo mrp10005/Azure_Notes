@@ -373,7 +373,34 @@ ___
 ___
 ## RAG evaluation
 ### Why we did this
-1. 
+1. System Evaluators: Examine the quality of the final response in your RAG workflow
+    1. Relevance: Inputs: query, response, context
+        * Purpose: Measures the accuracy, completeness, and direct relevance of the response to the query
+    2. Groundedness: Inputs: response and context. Says wether the response was grounded in the context
+        * Measures how well the generated response aligns with the given context without fabricating content (precision aspect)
+2. Process Evaluator
+    * Document Retrieval
+        * Measures search quality metrics by comparing retrieved documents against ground truth labels
+            * Fidelity: number of good documents returned out of the total number of known good documents in a dataset
+3. Things that affect quality:
+    * Search Step:
+        * Data chunk size and overlap
+        * Number of resutls returned
+        * Embedding model
+    * LLM:
+        * System prompt
+        * Model
+        * Temperature
+        * Max tokens
+4. Automated Evaluation (for system)
+    * Azure-ai-evaluation library from Azure
+5. To test
+    * Generate ground truth data
+    * Get about 200 Q/A/source pairs
+    * Make some Q/A pairs the model can't know, are uncitable and are nonsensical
+6. Code Metrics
+    * Latency
+    * Length of response
 * azure_search_openai_demo_rag/rag_eval.ipynb: very good. Has azure.ai.evaluation
 * azure_search_openai_demo_rag/Evaluating_RAG_answer_quality.md: has some good things
 * azure_search_openai_demo_rag/rag_process_evaluator.md: has some very specific things so need this
