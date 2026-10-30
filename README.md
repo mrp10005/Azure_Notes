@@ -226,7 +226,7 @@ curl --location --request POST '<endpoint>/contentsafety/text:shieldPrompt?api-v
 ___
 ___
 
-## 3. Monitoring
+## 4. Monitoring
 ### Why we did this
 1. To monitor:
     * Application Insights
@@ -235,6 +235,27 @@ ___
                 * Time
                 * HTTP status codes
                 * Click "Drill into Samples" to see end-to-end traces of all API calls for any chat request
+2. Diagnostic logging for Azure AI Search
+    * Diagnostic logs provide insight into operations that occur in your Azure AI Search resource.
+        * Monitors operations on the search service itself.
+        * Essential for effective oversight of service operations like indexing and queries
+        * View things like the average duration in miliseconds of:
+            1. Indexing
+            2. Query.Search
+            3. Indexes.Get
+            4. Indexers.Status
+3. Monitor indexer status and results in Azure AI Search
+    * You can monitor indexer processing in the Azure portal, or programmatically through REST calls or an Azure SDK.
+    * In addition to status about the indexer itself, you can review start and end times, and detailed errors and warnings from a particular run.
+    * Start and end times of indexers and the number succeeded and failed documents
+    * Document specific problems: States the specific error for that document
+4. Analyze performance in Azure AI Search
+* Develop baseline numbers
+    * In any large implementation, it's critical to do a performance benchmarking test of your Azure AI Search service before you roll it into production. You should test both the search query load that you expect, but also the expected data ingestion workloads (if possible, run both workloads simultaneously). Having benchmark numbers helps to validate the proper search tier, service configuration, and expected query latency.
+    * Throttling behaviors
+    * Query rates. Indexing impacts this and can slow down querrying
+5. Tips for better performance
+    * Only selected needed fields
 ### Performance
 * https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/monitoring.md#dashboard
 * To see the performance data, go to the Application Insights resource in your resource group, click on the "Investigate -> Performance" blade and navigate to any HTTP request to see the timing data. To inspect the performance of chat requests, use the "Drill into Samples" button to see end-to-end traces of all the API calls made for any chat request:
@@ -351,6 +372,8 @@ ___
 ___
 ___
 ## RAG evaluation
+### Why we did this
+1. 
 * azure_search_openai_demo_rag/rag_eval.ipynb: very good. Has azure.ai.evaluation
 * azure_search_openai_demo_rag/Evaluating_RAG_answer_quality.md: has some good things
 * azure_search_openai_demo_rag/rag_process_evaluator.md: has some very specific things so need this
