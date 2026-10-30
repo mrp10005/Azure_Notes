@@ -1,3 +1,87 @@
+# Overview for 10/30/2026 Interviews
+# NOTE VERY KEY TO UNDERSTAND
+
+## Design patterns for multitenant SaaS applications and Azure AI Search
+* https://learn.microsoft.com/en-us/azure/search/search-modeling-multitenant-saas-applications
+### Azure AI Search concepts
+* **As a search-as-a-service solution, Azure AI Search allows developers to add rich search experiences to applications without managing any infrastructure or becoming an expert in information retrieval. Data is uploaded to the service and then stored in the cloud. Using simple requests to the Azure AI Search API, the data can then be modified and searched.**
+### Search services, indexes, fields, and documents
+* When using Azure AI Search, one subscribes to a search service.
+* As data is uploaded to Azure AI Search, it's stored in an index within the search service.
+* There can be a number of indexes within a single service.
+* To use the familiar concepts of databases, the search service can be likened to a database while the indexes within a service can be likened to tables within a database.
+* Each index within a search service has its own schema, which is defined by a number of customizable fields.
+* Data is added to an Azure AI Search index in the form of individual documents.
+* Each document must be uploaded to a particular index and must fit that index's schema.
+* When searching data using Azure AI Search, the full-text search queries are issued against a particular index.
+* To compare these concepts to those of a database, fields can be likened to columns in a table and documents can be likened to rows.
+### Modeling multitenancy with Azure AI Search
+* Model 2: One service per tenant
+    * Maximum level of isolation for its tenants
+    * Each service has dedicated storage and throughput for handling search requests
+    * Each tenant has individual ownership of API keys.
+    * For applications where each tenant has a large footprint or the workload has little variability from tenant to tenant, the service-per-tenant model is an effective choice as resources aren't shared across various tenants’ workloads.
+    * The service-per-tenant model is an efficient choice for applications with a global footprint, it's easy to have each tenant's service in the appropriate region.
+# END NOTE VERY KEY TO UNDERSTAND
+
+* Note: (from Gemini): Source documents and raw files are in Azure Blob Storage, the **processed search index and vector embeddings are stored internally within your Azure AI Search service instance itself (managed by the search service's own storage infrastructure, separate from your blob account).**
+
+#### 1. API Management:
+* https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+1. Observability and Governance
+    * Log prompts and completions to Azure Monitor.
+    * Track token metrics per consumer in Application Insights.
+    * Enable logging for LLM APIs in Azure API Management to track token usage, prompts, and completions for billing and auditing. After you enable logging, you can analyze the logs in Application Insights and use a built-in dashboard in API Management to view token consumption patterns across your AI APIs.
+2. Token rate limiting and quotas
+    * Limit to number of tokens based on user unique identity
+    * Pre-calculation limits - So user can't input A LOT of tokens to be sent to the LLM
+3. Native Scaling
+    * API Management also provides built-in scaling features to help the gateway handle high volumes of requests to your AI APIs. These features include automatic or manual addition of gateway scale units and addition of regional gateways for multiregion deployments
+4. Load balancer:
+    * The backend load balancer supports round-robin, weighted, priority-based, and session-aware load balancing.
+* Need a limit in case someone copies and pastes in a massive document, there's a nefarious actor who starts sending a lot of requests, fear that a bug could instantiate lots of LLM calls.
+
+#### 2. AI Content Safety
+* https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+1. Used prompt shields api to ensure no attack risk in user prompt or documents
+* NOTE: Could do: hate_unfairness, sexual, violence or self_harm but not applicable to us
+
+## Steps:
+1. Create the index
+    1. Create an index
+        * Include fields like: parent_id, title, Person/Location/Organization, chunk_id, chunk, text_vector
+    2. Configure the vector search configuration 
+        * Includes:
+            * VectorSearch: HNSW
+            * Embedding model
+    3. Semantic config and semantic search
+2. Create a data source connection to PDFs in Azure Blob Storage.
+3. Crete the skillset
+    1. chunks: Text Split skill to chunk your content
+    2. embeds data: embedding skill that create vector representations of your chunked content
+    3. uses entity recognition to detect location entities.
+        * categories: Array of categories that should be extracted. Possible category types: "Person", "Location", "Organization"
+    4. Index projection
+        * Note: For the code below:
+            * https://learn.microsoft.com/en-us/azure/search/search-how-to-define-index-projections?tabs=rest-create-index%2Crest-create-index-projection
+                * If you're chunking content for either a RAG pattern or vectorization, you can specify an index projection to control one-to-many indexing, where source content (one) is projected to one or more indexes (many).
+                * We recommend repeating parent fields in a single index because having different document shapes or splitting content into two indexes can be difficult to query, especially in classic search where index joins aren't supported.
+4. Create a new indexer and load the index
+    * Indexers are the component that sets all of the processes in motion. It drives the pipeline.
+    * **In this step, create and run the indexer to retrieve the data from Blob storage, execute the skills, including chunking and vectorization, and load the index.**
+5. Create the grounded_prompt
+6. Add semantic ranker
+    * A semantic configuration has a name and a prioritized list of fields to help optimize the inputs to semantic ranker.
+    * Code below explained by gemini
+        * The semantic ranker uses advanced deep learning models to understand the intent and context of a user's query, going far beyond traditional keyword matching. For this to work effectively, the search engine needs to know which fields in your index serve what purpose. This code tells Azure AI Search how to map your index fields to those specific roles.
+7. Choose hybrid, vector or text search
+* Note: They're doing hybrid: a keyword search on "query", with text-to-vector conversion for "vector_query". The vector query finds 50 nearest neighbor matches in the search index
+```python
+query="What's the NASA earth book about?"
+vector_query = VectorizableTextQuery(text=query, k_nearest_neighbors=50, fields="text_vector")
+```
+
+
 # Summary of How I did RAG (10/27/2026)
 
 # End Summary
