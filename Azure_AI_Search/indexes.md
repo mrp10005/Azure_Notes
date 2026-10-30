@@ -449,7 +449,7 @@ ___
 ## Chunk large documents for RAG and vector search in Azure AI Search (Ignoring this in favor of use integrated vectorization)
 * https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents
 * Can use azure portal, rest apis or azure sdks
-  #### Common Chunking Techniques
+#### Common Chunking Techniques
     * Ex: Fixed-size Chunks: Text Split Skill (splitting by pages (defined by character length))
 #### Content overlap considerations
     * When you chunk data based on fixed size, overlapping a small amount of text between chunks can help maintain continuity and context. We recommend starting with a chunk size of 512 tokens (approximately 2,000 characters) and an initial overlap of 25%, which equals 128 tokens. This overlap ensures smoother transitions between chunks without excessive duplication.
@@ -465,7 +465,7 @@ ___
     2. Create the index and run the indexer
         * This step creates an index, data source, skillset, and indexer on Azure AI Search. The skillset includes a text split skill that chunks the data and calls the embedding model on Azure OpenAI. Vector and non-vector chunks are indexed in Azure AI Search.
 
-        ![textsplit_data_chunking_example](../Rag_Notes/images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
+![textsplit_data_chunking_example](../Rag_Notes/images/textsplit_data_chunking_example.png "textsplit_data_chunking_example")
 
 ## Set up integrated vectorization in Azure AI Search using REST (IMPORTANT)
 * This is kind of confusing because it says "Send request" so I'm not sure if this example is in the Azure Portal because it says REST??
