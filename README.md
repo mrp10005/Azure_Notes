@@ -138,6 +138,19 @@
 
 ## Steps:
 1. Create the index
+    * Search Index is like a table and documents are like rows in a table. Fields are like columns
+    * Search index creation has two requirements
+        * index: must have a unique name on the search service
+        * document key: document key: unique identifier of a search document, and a search document is a collection of fields that completely describes something
+            * **matter number**
+            * **document key: If you're indexing from Blob Storage, the metadata storage path is often used as the document key because it uniquely identifies each blob in the container.**
+    * Example of one:
+        * A person name (personName) is an example
+        * Each field has a name, data type, and attributes that determine usage at query time.
+        * Field attributes:
+            * Key: Unique identifier for documents within the index. 
+            * Searchable: Full-text or vector searchable. Text fields are subject to lexical analysis such as word-breaking during indexing.
+        ![index_schema](RAG_Notes/images/index_schema.png "index_schema")
     1. Create an index
         * Include fields like: parent_id, title, Person/Location/Organization, chunk_id, chunk, text_vector
     2. Configure the vector search configuration 
@@ -146,6 +159,8 @@
             * Embedding model
     3. Semantic config and semantic search
 2. Create a data source connection to PDFs in Azure Blob Storage.
+* NOTE: It goes Account --> Containers --> and containers contain Blobs
+* We add the matter number to each blob and that's used as the key field in the index
 3. Crete the skillset
     1. chunks: Text Split skill to chunk your content
     2. embeds data: embedding skill that create vector representations of your chunked content
