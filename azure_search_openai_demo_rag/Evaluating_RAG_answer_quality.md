@@ -61,7 +61,7 @@
         * Relevance: Inputs: query, response, context
         * Groundedness: Inputs: response and context. Says wether the response was grounded in the context
     * Scores b/n 1 and 5 and reason (from LLM). 5 is best
-* SimilarityEvaluator: Looks at ground truth and response. Instead use f1-score
+* SimilarityEvaluator: Looks at ground truth and response. Answers don't have to be similar to be correct. Instead use f1-score
 * CoherenceEvaluator and FluencyEvaluator: She said she doesn't use these becuase they're alsmost always 5
 
 ##### Bulk Evaluation
