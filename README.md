@@ -1,3 +1,10 @@
+# Index
+#### LLM_Eval_and_Guardrails
+* This also contains:
+    * azure_search_openai_demo_rag/Evaluating_RAG_answer_quality.md
+    * azure_search_openai_demo_rag/rag_eval.ipynb
+    * azure_search_openai_demo_rag/rag_process_evaluator.md
+
 # Overview for 10/30/2026 Interviews
 # NOTE VERY KEY TO UNDERSTAND
 
