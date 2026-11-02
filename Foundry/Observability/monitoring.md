@@ -228,3 +228,51 @@ print(
 5. Code-based Hosted agent proposed fix
 
 ![code_based_agent_proposed_fix](../images/code_based_agent_proposed_fix.png "code_based_agent_proposed_fix")
+
+6. Route a dependency or platform issue
+* Use Azure Monitor for infrastructure availability, dependency health, quotas, throttling, and other operational incident workflows.
+
+7. Resolve, dismiss, or monitor recurrence
+* Where supported, use the Insight status to record that an Insight is active, resolved, or dismissed. Before marking an Insight resolved, verify the change against new production evidence or a relevant evaluation.
+
+#### 5. Use the code samples
+* **NOTE: They show code**
+* Repo: https://github.com/Azure/azure-sdk-for-python/blob/fedc3ab96021c2b0d42496cb4ddf0c476f77b63d/sdk/ai/azure-ai-projects/samples/agent_insights/sample_agent_insights_scheduled.py
+1. Set up the python client
+2. Run analysis on demand
+3. Review and resolve an insight
+4. Run analysis on a schedule
+
+## Log end user feedback (preview)
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/log-end-user-feedback
+* Code they have to do it:
+    * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_human_evaluations.py
+* Capture end user feedback, such as thumbs up or thumbs down reactions or numeric rating scales, from your AI application and route it to your observability backend by using OpenTelemetry (OTel) semantics. When you log user feedback, you can correlate subjective quality signals with trace data, measure user satisfaction over time, and drive continuous improvement of your agents and models
+* Thumbs up or thumbs down: Record binary user approval signals that tie to a specific agent response.
+* Rating scale: Capture numeric scores, such as 1–5 stars, to quantify user satisfaction.
+* Trace correlation: Each feedback event links back to the originating trace and span, so you can drill down from aggregate satisfaction metrics to individual interactions.
+* Standard OTel transport: Feedback events use the OpenTelemetry Events API, so they're exported through your existing OTel pipeline to Application Insights or any compatible backend.
+* Each human evaluation is emitted as a *gen_ai.evaluation.result* event
+
+## Monitor model deployments in Microsoft Foundry Models
+* https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models
+* I already have all of this. This is just specific to Foundry. *This uses Azure Monitor metrics and logs to track availability, performance and usage for model deployments in Foundry Models. Azure Monitor automatically collects and aggregates metrics and logs from your Foundry Models deployments, so you can view real-time performance data and set up alerts for issues.*
+1. Metrics
+    1. Model - Requests
+        1. Model Availability Rate: Availability percentage with the following calculation: (Total Calls - Server Errors)/Total Calls. Server Errors include any HTTP responses >=500.
+        2. Model Requests: Number of calls made to the model inference API over a period of time.
+    2. Models - Latencyy
+        1. Time To Response
+        2. Normalized Time Between Tokens
+    3. Models - Usage
+        1. Input Tokens
+        2. Output Tokens
+        3. Total Tokens
+        4. Tokens Cache Match Rate
+        5. Provisioned Utilization
+        6. Provisioned Consumed Tokens
+2. Logs
+* Resource logs provide insight into operations that were done by an Azure resource. Logs are generated automatically, but you must route them to Azure Monitor logs to save
+1. RequestResponse: status codes and latency
+2. Trace: Detailed trace logs for debugging model inference calls.
+3. Audit: Administrative operations such as deployments, configuration changes, and access control events.
