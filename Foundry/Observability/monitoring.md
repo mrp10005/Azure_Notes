@@ -121,3 +121,110 @@ print(
     f"Continuous Evaluation Rule created (id: {continuous_eval_rule.id}, name: {continuous_eval_rule.display_name})"
 )
 ```
+
+## Use Insights in Foundry (preview)
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/agent-insights
+* Insights in Foundry analyzes traces from your production agents and organizes recurring behavior into reviewable Insights.
+* Each Insight can include representative traces, affected agent versions, a likely cause, and a recommended next action.
+* Use this to answer these questions:
+    * What important behavior is happening repeatedly?
+    * Which agents, versions, or conversations are affected?
+    * What trace evidence supports the Insight?
+    * What should I investigate, evaluate, or improve next?
+#### 1. Choose a supported judge model
+* Newest GPT model is best
+
+#### 2. Choose a suitable agent
+* Start with one production agent that has:
+    * A technical owner who can review the agent's traces and Insights.
+    * Representative successful and unsuccessful traffic.
+    * Stable agent and version identities in telemetry.
+    * Repeated traffic from which patterns can emerge.
+
+#### 3. How Insights in Foundry works
+* Insights in Foundry uses trace data from the Azure Monitor Application Insights resource connected to your Foundry project
+* Agent production traffic
+  -> OpenTelemetry traces in Application Insights
+  -> recurring behavior analysis
+  -> Insight with evidence and likely cause
+  -> human review
+  -> evaluation, optimization, owner routing, or no action
+  -> continued monitoring
+
+##### 3b. Information in an Insight
+1. Title: A concise description of the recurring behavior or regression.
+2. Category: One of the following categories: Context & memory, Cost & tokens, Hallucinations, Latency, Output quality, Reliability errors, Security & risk, or Tool call failures.
+3. Severity: The potential impact of the Insight, displayed as High, Medium, or Low. Severity provides decision support and doesn't replace your organization's risk assessment.
+4. Status: The current state of the Insight, such as Active.
+5. Agent version and recency: The agent version represented in the evidence and the time when the Insight was created.
+6. Description: An AI-generated explanation of the observed behavior and likely cause.
+7. Linked traces: The broader cohort associated with the Insight.
+8. Highlighted traces: Representative examples selected for review, including a summary, duration, and token count.
+9. Proposed action or fix: A recommended investigation or improvement path. Availability and specificity vary by Insight and configuration.
+
+##### 3c. Configure Insights analysis
+* Under Instructions, enter any additional guidance for the analysis. For example:
+    * Prioritize unexpected token usage or cost spikes.
+    * Focus on failures that prevent users from completing a task.
+    * Identify responses that are unclear or not human-readable.
+    * Ignore low-severity issues.
+    * Flag repeated tool calls that add latency without improving the result.
+
+![insights_analysis](../images/insights_analysis.png "insights_analysis")
+
+#### 4. Run an Insights scan in the portal
+##### 4b. Review generated Insights
+* Insights tab shows generated Insights for the selected agent.
+
+![generated_agent_insights](../images/generated_agent_insights.png "generated_agent_insights")
+
+* Select Metrics to open a dashboard with:
+    * Active and total insights.
+    * Traces and runs analyzed.
+    * Token usage and estimated cost.
+    * Insight trends over time.
+    * Insights grouped by category.
+    * Severity distribution.
+* The Insights generation history window includes both on-demand and scheduled runs. For each run, you can review its status, start and end times, duration, token usage, traces analyzed, new Insights, and updated Insights.
+* Start with an Insight that:
+    * Affects an important user or business workflow.
+    * Has enough linked traces to indicate repetition.
+    * Includes representative traces that your team understands.
+    * Describes a behavior that the agent owner can confirm or challenge.
+
+##### 4c. Validate an Insight
+* Review its evidence before taking action.
+1. Open the Insight.
+2. Read the description and proposed fix.
+3. Confirm the agent version, category, severity, status, and creation time.
+4. Expand the highlighted traces.
+5. For each highlighted trace, review its summary, duration, and token count. Then open the trace to verify the cited behavior.
+6. Compare problematic examples with healthy traces.
+7. Decide whether the behavior is real, important, correctly grouped, and assigned to the correct owner for further validation.
+
+#### 5. Take action on a confirmed Insight
+1. Investigate traces
+    * Open the highlighted or filtered trace cohort to review the complete execution path, including model operations, tool calls, timing, errors, and agent output.
+2. Add evaluation coverage
+    * If the Insight confirms an important expected behavior, create or update an evaluator or dataset so you can test the behavior explicitly before and after future changes.
+3. Review a proposed improvement
+* Example of Insights on an agent
+    * Description of what happened.
+        * Ex: "support.dispatch called the only configured tool, recover_ticket, with emtpy arguments; after it returned an unknown error, dispatch immediately issued the same recover_ticket call again with no changed arguments, validation, or alternate recover path. The identical retry also failed, leaving the run in error."
+    * Proposed fix:
+        * "Modify support dispatch's recover_ticket error handling path to validate that required recovery arguments are present before calling recover_ticket, and block calls with an empty argument payload. On an unknown recover_ticket error, permit at most one retry only after a defined backoff and only if the retry payload or relevant request state has changed; otherwise terminate with a structured failure outcome."
+* Some Insights include a proposed prompt or code change. Review the proposal against:
+    * The highlighted traces.
+    * The intended agent behavior.
+    * Healthy control traces.
+    * Security and policy requirements.
+    * Tests and evaluation datasets.
+    * Your normal source-control, review, and deployment process.
+4. Prompt agent proposed fix
+* For a Prompt agent, the proposed fix can show a side-by-side diff of the agent instructions (meaning updated prompt)
+
+![agent_instructions](../images/agent_instructions.png "agent_instructions")
+
+5. Code-based Hosted agent proposed fix
+
+![code_based_agent_proposed_fix](../images/code_based_agent_proposed_fix.png "code_based_agent_proposed_fix")
