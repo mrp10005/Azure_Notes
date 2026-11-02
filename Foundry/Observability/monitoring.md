@@ -276,3 +276,50 @@ print(
 1. RequestResponse: status codes and latency
 2. Trace: Detailed trace logs for debugging model inference calls.
 3. Audit: Administrative operations such as deployments, configuration changes, and access control events.
+
+___
+
+## Monitor model router in Microsoft Foundry
+* https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/monitor-model-router
+* Model router observability helps you verify routing behavior and investigate latency, errors, fallback, and session affinity (sending multiple requests from the same conversation to the same model) for individual requests. 
+* The preview metadata includes a routing_trace that describes model attempts and a session_affinity object that describes whether model router initialized, retained, or switched a model association.
+
+#### 1. Understand the response envelope
+* Use the top-level model field and the optional model_selection_details object together to understand how the model router handled a request
+
+#### 2. Inspect routing attempts and fallback
+* Send a Chat Completions request through the model router deployment. The response includes the completion and, when available, routing metadata
+
+#### 3. Review the routing trace
+* They showed code but it contains:
+    * mode is the routing mode returned for the request.
+    * routing_trace contains the routing entries returned for the request.
+    * latency_ms is the latency reported for a routing-trace entry.
+    * attempts lists model attempts in order.
+    * Each attempt contains a model and an HTTP status in result.status.
+
+#### 4. Parse routing and fallback information
+* After the Chat Completions request returns response, inspect the serving model and model selection details
+* They wrote code but here's the output:
+
+```python
+--- Chat Completions Response ---
+Response:Pike Place Market is Seattle's most popular tourist destination.
+Usage: 29 prompt + 278 completion = 307 total tokens
+
+Routed to model: example-model-b
+--- Model Selection Details ---
+Routing mode: balanced
+Routing decision 1 (latency: 19 ms)
+   Attempt 1: example-model-a - HTTP 404 (failed)
+      Error: NotFound - The request failed.
+   Attempt 2: example-model-b - HTTP 200 (selected)
+```
+
+#### 5. Interpret session affinity metadata
+1. Send related conversation turns
+    * Send the first request, append its response and a new user message to the conversation history, and send the next request with the same session affinity configuration
+2. Review session affinity metadata
+| Field | Value | Meaning |
+|-------------------------|
+| mode | sticky | Model router attempts the associated eligible model first.|
