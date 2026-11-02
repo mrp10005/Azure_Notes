@@ -322,5 +322,5 @@ Routing decision 1 (latency: 19 ms)
 2. Review session affinity metadata
 
 | Field | Value | Meaning |
-|-------------------------|
+|---| --- | --- |
 | mode | sticky | Model router attempts the associated eligible model first.|
