@@ -320,6 +320,7 @@ Routing decision 1 (latency: 19 ms)
 1. Send related conversation turns
     * Send the first request, append its response and a new user message to the conversation history, and send the next request with the same session affinity configuration
 2. Review session affinity metadata
+
 | Field | Value | Meaning |
 |-------------------------|
 | mode | sticky | Model router attempts the associated eligible model first.|
