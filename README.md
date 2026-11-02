@@ -197,6 +197,12 @@ vector_query = VectorizableTextQuery(text=query, k_nearest_neighbors=50, fields=
         5. Push to index
 ![indexer_1](Azure_AI_Search/images/indexer_1.png "indexer_1")
 6. Now I can query like a traditional RAG application
+    * **NOTE:**
+        * Relevance in Azure AI Search
+            * https://learn.microsoft.com/en-us/azure/search/search-relevance-overview
+            * Strategies for highly relevant results
+                1. Hybrid search with semantic ranker
+                    * Hybrid search (classic) delivers relevance by combining the precision of keyword queries and the semantic similarity of vector queries in a search request targeting a single index. Keyword search operates over a verbatim query. Vector search runs an identical query using a vectorized version of the same string. The queries execute in parallel, looking for precise and semantically similar matches. Results are merged, ranked, and then rescored using a semantic ranker that promotes the most relevant matches. Using keyword and vector search together offsets the weaknesses of each approach as a standalone solution. **Semantic ranker is an extra component that contributes to a better outcome.**
 7. Monitor and Evaluate
 
 
