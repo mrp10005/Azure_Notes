@@ -324,3 +324,32 @@ Routing decision 1 (latency: 19 ms)
 | Field | Value | Meaning |
 |---| --- | --- |
 | mode | sticky | Model router attempts the associated eligible model first.|
+| source | session_id_payload or session_id_header | The request body or header supplied the session ID. The response doesn't return the identifier.|
+| decision | initialize | No previous association was available, and the intially selected model served the response |
+| decision | retain | The associated model served the response |
+| decision | switch | A different model served because of eligibility or fallback |
+
+3. Parse the affinity decision
+* A typical two-turn run produces output similar to the following example:
+```python
+--- First turn ---
+Serving model: example-model-a
+Routing mode: balanced
+Affinity mode: sticky
+Affinity source: session_id_payload
+Affinity decision: initialize
+Response:
+<first-response>
+
+--- Second turn ---
+Serving model: example-model-a
+Routing mode: balanced
+Affinity mode: sticky
+Affinity source: session_id_payload
+Affinity decision: retain
+Response:
+<second-response>
+```
+
+4. Diagnose an affinity switch
+* The session_affinity and routing_trace signals complement each other and can appear in the same response. When decision is switch, check the top-level model field to identify the serving model and routing_trace to understand the attempts or fallback that caused the change
