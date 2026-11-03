@@ -56,6 +56,10 @@ ___
 | Textual Similarity | GLEU score | Measures the similarity by shared n-grams between the generated text and ground truth. | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | none | 0-1 float |
 | Textual Similarity | ROUGE score | Computes the Recall-Oriented Understudy for Gisting Evaluation (ROUGE) scores, a set of metrics used to evaluate automatic summarization and machine translation. It measures the overlap between generated text and reference summaries, with a focus on recall. Returns precision, recall, and F1 | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | Required: rouge_type; optional: precision_threshold, recall_threshold, f1_score_threshold | F1 score; precision, recall, and per-metric results in properties |
 | Textual Similarity | METEOR score | Measures the similarity by shared n-grams between the generated text and the ground truth | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | none | 0-1 float |
+| RAG - Process | Document Retrieval | How well does retrieval match ground truth labels (requires qrels)? | Retrieval quality is a bottleneck for your RAG, and you have query relevance labels (ground truth) for precise search quality metrics for debugging and parameter optimization | retrieval_ground_truth, retrieved_documents | Composite: Fidelity, NDCG, XDCG, Max Relevance, Holes (with Pass/Fail) |
+| RAG - Process | Retrieval | Measures how relevant the retrieved context chunks are to addressing a query using an LLM judge | You want to assess textual quality of retrieved context, but you don't have ground truths | query, context | Binary: Pass/Fail based on threshold (1-5 scale) |
+| RAG - System | Groundedness | Checks whether a response is supported by the retrieved context | You want a well-rounded groundedness definition that works with agent inputs, and bring your own GPT models as the LLM-judge | response and context | Binary: Pass/Fail based on threshold (1-5 scale) |
+| RAG - System | Relevance | Checks whether a response addresses the question appropriately | You want to assess how well the RAG response addresses the query but don't have ground truths | query, response, context | Binary: Pass/Fail based on threshold (1-5 scale) |
 
 ## General purpose evaluators
 * https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators
@@ -115,3 +119,9 @@ ___
     * Example input
     * Configuration example
     * Example output
+
+## Retrieval-Augmented Generation (RAG) evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
+#### Process Evaluation (retrieval and document retrieval) See rag_process_evluator.md
+#### System Evaluation (Evaluate_RAG_in_Fabric.md)
+* System evaluation examines the quality of the final response in your RAG workflow. These evaluators ensure that the AI-generated content is accurate, relevant, and complete based on the provided context and user query
