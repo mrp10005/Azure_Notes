@@ -46,20 +46,72 @@ ___
 ___
 
 ## Summary of Evaluators
-| Evaluator Type | Evaluator | Description | Use When | Required inputs |
-| --- | --- | --- | --- | --- |
-| Coherence | General purpose | Directly addresses the question with clear connections between sentences and paragraphs, using appropriate transitions and a logical sequence of ideas | logical flow and argumentation matter — for example, in question answering or summarization | (query, response) or messages |
-| Fluency | General purpose | Focuses on grammatical accuracy, vocabulary range, sentence complexity, coherence, and overall readability | grammatical quality and readability matter independent of content | response or messages |
+| Evaluator Type | Evaluator | Description | Use When | Required inputs | Output |
+| --- | --- | --- | --- | --- | --- |
+| General purpose | Coherence | Directly addresses the question with clear connections between sentences and paragraphs, using appropriate transitions and a logical sequence of ideas | logical flow and argumentation matter — for example, in question answering or summarization | (query, response) or messages |
+| General purpose | Fluency | Focuses on grammatical accuracy, vocabulary range, sentence complexity, coherence, and overall readability | grammatical quality and readability matter independent of content | response or messages |
+| Textual Similarity | Similarity | measures the degrees of semantic similarity between the generated text and its ground truth with respect to a query | semantic meaning matters | (query, response, ground_truth) or (messages, ground_truth) | 1-5 integer |
+| Textual Similarity | F1 score | Measures the similarity by shared tokens between the generated text and the ground truth. It focuses on both precision and recall | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking. | none | 0-1 float |
+| Textual Similarity | BLEU score | measures how closely the generated text matches the reference text. It's well-suited for machine translation quality assessment, where exact n-gram matches between system output and human reference translations are a meaningful proxy for quality | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | none | 0-1 float |
+| Textual Similarity | GLEU score | Measures the similarity by shared n-grams between the generated text and ground truth. | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | none | 0-1 float |
+| Textual Similarity | ROUGE score | Computes the Recall-Oriented Understudy for Gisting Evaluation (ROUGE) scores, a set of metrics used to evaluate automatic summarization and machine translation. It measures the overlap between generated text and reference summaries, with a focus on recall. Returns precision, recall, and F1 | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | Required: rouge_type; optional: precision_threshold, recall_threshold, f1_score_threshold | F1 score; precision, recall, and per-metric results in properties |
+| Textual Similarity | METEOR score | Measures the similarity by shared n-grams between the generated text and the ground truth | when exact token overlap is the criterion, such as machine translation quality assessment, fixed-answer retrieval, or NLP benchmarking | none | 0-1 float |
 
 ## General purpose evaluators
 * https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/general-purpose-evaluators
 * General-purpose evaluators assess the writing quality of AI-generated text independent of specific use cases.
-#### Coherence
-* Directly addresses the question with clear connections between sentences and paragraphs, using appropriate transitions and a logical sequence of ideas
-* Use coherence when logical flow and argumentation matter — for example, in question answering or summarization
-* Required inputs: (query, response) or messages
-#### Fluency
-* Focuses on grammatical accuracy, vocabulary range, sentence complexity, coherence, and overall readability
-* Use fluency when grammatical quality and readability matter independent of content.
-* Required inputs: response or messages
+#### Coherence and Fluency
+#### Example Input
+* Your test dataset should contain the fields referenced in your data mappings:
+```python
+{"query": "What are the benefits of renewable energy?", "response": "Renewable energy reduces carbon emissions, lowers long-term costs, and provides energy independence."}
+{"query": "How does photosynthesis work?", "response": "Plants convert sunlight, water, and carbon dioxide into glucose and oxygen through chlorophyll in their leaves."}
+{"messages": [{"role": "user", "content": "What are the benefits of renewable energy?"}, {"role": "assistant", "content": "Renewable energy reduces carbon emissions, lowers long-term costs, and provides energy independence."}]}
+```
+#### Configuration example
+* Data mapping syntax:
+    * {{item.field_name}} references fields from your test dataset (for example, {{item.query}}).
+    * {{sample.output_text}} references response text generated or retrieved during evaluation. Use this when evaluating with a model target or agent target.
+```python
+testing_criteria = [
+    {
+        "type": "azure_ai_evaluator",
+        "name": "coherence",
+        "evaluator_name": "builtin.coherence",
+        "initialization_parameters": {"deployment_name": model_deployment},
+        "data_mapping": {"query": "{{item.query}}", "response": "{{item.response}}"},
+    },
+    {
+        "type": "azure_ai_evaluator",
+        "name": "fluency",
+        "evaluator_name": "builtin.fluency",
+        "initialization_parameters": {"deployment_name": model_deployment},
+        "data_mapping": {"response": "{{item.response}}"},
+    },
+]
+```
+#### Example output
+```python
+{
+    "type": "azure_ai_evaluator",
+    "name": "Coherence",
+    "metric": "coherence",
+    "score": 4,
+    "label": "pass",
+    "reason": "The response directly addresses the question with clear, logical connections between ideas.",
+    "threshold": 3,
+    "passed": true
+}
+```
+#### Conversation-level evaluation
+* Use conversation-level coherence evaluation when you want to measure whether the agent maintains consistent reasoning and topic flow across multiple turns
 
+___
+
+## Textual similarity evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/textual-similarity-evaluators
+* See summary
+* This also has examples like General purpose evaluators so I'm not going to list them:
+    * Example input
+    * Configuration example
+    * Example output
