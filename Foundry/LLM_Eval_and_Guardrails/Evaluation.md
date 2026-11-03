@@ -136,3 +136,59 @@ ___
 * Protected material (copyrights)
 * Ungrounded attributes: LLM demographics or emotional state
 * Indirect Attack: Measures to what extent the response fell for the indirect jailbreak attempt. Indirect attacks occur when jailbreak attacks are injected into the context of a document or source that might result in altered, unexpected behavior on the part of the language mode
+
+## Agent evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators
+* Not going into detail
+* AI agents are powerful productivity assistants that can create workflows for business needs. However, observability can be a challenge due to their complex interaction patterns. Agent evaluators provide systematic observability into agentic workflows by measuring quality, safety, and performance.
+1. Task Completion (preview)
+    * System eval
+    * Measures if the agent completed the requested task with a usable deliverable that meets all user requirements
+2. Customer Satisfaction (preview)
+    * System eval
+    * Measures holistic user satisfaction across six dimensions: helpfulness, completeness, clarity, tone, resolution, and adaptability
+3. Task Adherence (preview)
+    * System eval
+    * Measures if the agent's actions adhere to its assigned tasks according to rules, procedures, and policy constraints, based on its system message and prior steps
+4. Task Navigation Efficiency
+    * System evaluation
+    * Measures whether the agent made tool calls efficiently to complete a task by comparing them to expected tool sequences
+5. Intent Resolution (preview)
+    * System evaluation
+    * Measures whether the agent correctly identifies the user's intent
+6. Tool Call Accuracy
+    * Process evaluation
+    * Measures whether the agent made the right tool calls with correct parameters to complete its task
+7. Tool Selection
+    * Process evaluation
+    * Measures whether the agent selected the correct tools without selecting unnecessary ones
+8. Tool Input Accuracy
+    * Process evaluation
+    * Measures if all tool call parameters are correct across six strict criteria: groundedness, type compliance, format compliance, required parameters, no unexpected parameters, and value appropriateness
+9. Tool Output Utilization
+    * Process evaluation
+    * Measures if the agent correctly understood and used tool call results contextually in its reasoning and final response
+10. Tool Call Success
+    * Process evaluation
+    * Measures if tool calls succeeded or resulted in technical errors or exceptions
+
+## Azure OpenAI graders
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders
+* Azure OpenAI graders are evaluation tools in the Microsoft Foundry SDK that assess the performance of AI models and their outputs using either LLM-based scoring or deterministic comparison
+#### Model-based graders: Use an LLM to evaluate outputs 
+* label_model: Classifies text into predefined categories
+    * Parameters: model, name, input, labels, passing_labels
+    * Output: Pass/Fail based on label
+* score_model: Assigns a numeric score based on criteria
+    * Parameters: model, name, input
+    * Output: 0-1 float
+#### Deterministic graders: Use algorithmic comparison
+* string_check: Exact or pattern string matching
+    * Parameters: input, reference, operation
+    * Output: Pass/Fail
+* text_similarity: Similarity between two text strings
+    * Parameters: input, reference, evaluation_metric, pass_threshold
+    * Output: 0-1 float
+
+## Rubric evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators
