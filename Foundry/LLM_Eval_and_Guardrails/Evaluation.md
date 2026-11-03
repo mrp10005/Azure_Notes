@@ -125,3 +125,14 @@ ___
 #### Process Evaluation (retrieval and document retrieval) See rag_process_evluator.md
 #### System Evaluation (Evaluate_RAG_in_Fabric.md)
 * System evaluation examines the quality of the final response in your RAG workflow. These evaluators ensure that the AI-generated content is accurate, relevant, and complete based on the provided context and user query
+
+## Risk and safety evaluators
+* https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/risk-safety-evaluators
+* Not going into detail
+* Hateful and unfairness
+* Sexual
+* Violence
+* Self harm
+* Protected material (copyrights)
+* Ungrounded attributes: LLM demographics or emotional state
+* Indirect Attack: Measures to what extent the response fell for the indirect jailbreak attempt. Indirect attacks occur when jailbreak attacks are injected into the context of a document or source that might result in altered, unexpected behavior on the part of the language mode
