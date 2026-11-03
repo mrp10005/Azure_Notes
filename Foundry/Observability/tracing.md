@@ -118,3 +118,40 @@ ___
     * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/datasets/sample_dataset_generation_job_traces_for_evaluation.py
 #### Manage data generation jobs
 * Use project_client.datasets APIs to list, inspect, cancel, and delete data generation jobs.
+
+___
+
+## Annotate traces with human feedback (preview)
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-annotations
+* Add thumbs up or thumbs down annotations to traces in Microsoft Foundry to capture human quality signals on individual agent interactions. Trace annotations let you mark whether an agent response was helpful or unhelpful, and they appear inline on the trace detail page so you can quickly identify patterns in agent behavior.
+* Two workflows
+    1. Builder Annotations: Builders and domain experts annotate traces from the Foundry portal while reviewing agent interactions. These annotations are automatically tagged with a source of builder.
+    2. End user feedback: Log annotations programmatically from your application when end users provide thumbs up or thumbs down feedback. These annotations carry a source of end_user and appear on the trace page alongside builder annotations.
+#### Annotate traces in the Foundry portal
+* It just shows you how to do it w/ a screen shot
+#### Score editing
+* Multiple users can each have their own annotation of the same type on the same trace.
+* Prior annotations aren't deleted in Application Insights. New annotations are appended, and the portal displays all annotations in the Annotation history section of the annotation panel.
+#### Log end user feedback as trace annotations
+##### Annotation attribute schema
+* It's a whole bunch of attributes, value and descriptions. A few are:
+| Attribute | Value | Description |
+| --- | --- | --- |
+| gen_ai.evaluation.name | task_completion | Evaluation metric name |
+| gen_ai.evaluation.score.value | 1.0 (thumbs up) or 0.0 (thumbs down) | Numeric score |
+| microsoft.gen_ai.evaluation.actor.type | "human" | Indicates the annotation was submitted by a human reviewer, distinguishing it from automated evaluations |
+#### View annotations on the trace page
+* After you add annotations (from the portal or programmatically), they appear on the trace detail page.
+    * It then gives you the steps to get to it
+#### Query annotations in Application Insights
+* All annotations are published to Azure Monitor / Application Insights and attached to the original trace. You can query annotations by using Kusto Query Language (KQL) to analyze feedback patterns, build dashboards, or set up alerts.
+
+___
+
+## Restrict access to sensitive content in Microsoft Foundry traces (preview)
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-sensitive-content
+* I'm not going too deep into this
+* Microsoft Foundry traces can capture sensitive information such as prompts, model responses, system instructions, and tool calls. This information can include personally identifiable information (PII) or protected health information (PHI). To restrict access to this content, Foundry stores it in a dedicated table that you can protect by using Azure role-based access control (RBAC).
+* This article summarizes the steps to route sensitive content to the dedicated table and restrict access to it, separately from the rest of your trace telemetry.
+#### Route sensitive content to the dedicated table
+#### Grant read access to authorized identities
