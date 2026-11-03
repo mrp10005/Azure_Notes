@@ -192,3 +192,110 @@ ___
 
 ## Rubric evaluators
 * https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators
+* A rubric evaluator scores an agent or model response against custom, weighted criteria that you define, using an LLM as the judge. It gives you full control over what "good" means for your use case while applying that judgment consistently at scale.
+* A rubric is a set of criteria that defines how to rate the response. Each rubric contains scoring dimensions; each dimension has a description of what it measures and a weight that reflects its relative importance. The LLM judge scores each applicable dimension from 1 to 5 on a single response or multi-turn conversation. The overall rubric score is the weighted average of those scores, normalized to a 0–1 range.
+* Use rubric evaluators as your primary measure of agent quality, because they let you express the exact criteria that matter for your use case. Pair them with built-in evaluators the rubric wouldn't cover
+#### Generate a rubric evaluator
+##### 1. Auto-generate a rubric (recommended)
+* You can automatically create a rubric evaluator by selecting an LLM model to generate the rubric from your agent's context. Provide at least one of the following base inputs:
+    1. Foundry agent
+    2. Agent system prompt
+    3. Reference files
+    4. Traces: Traces can't be used alone; pair them with a Foundry agent, an agent system prompt, or reference files.
+* Fields
+    1. id: Stable, human-readable slug assigned by the service on first generation
+    2. description: What this criterion measures — a clear, specific quality dimension.
+    3. weight: Relative importance of the criterion. The generation pipeline assigns exactly one criterion a weight of 8–10 (the most outcome-decisive dimension) and all others 1–6. User edits aren't constrained by this heuristic.
+    4. always_applicable: When true, the LLM judge always scores this criterion regardless of relevance
+##### 2. Choose an LLM judge model
+##### 3. Review and adjust the rubric
+* Edit id, description, and weight — Refine the language to be more specific about what qualifies for each dimension level. Precise descriptions and weight improve scoring consistency.
+* Adjust thresholds — Set the pass threshold to control what overall score qualifies as passing. Values range from 0.0 to 1.0, where 1.0 is the highest scor
+#### Example rubric
+```python
+[
+  {
+    "id": "intent_recognition",
+    "description": "Correctly identifies the user's reservation intent (book, modify, cancel, inquire) and pursues the appropriate workflow without unnecessary clarification.",
+    "weight": 9
+  },
+  {
+    "id": "tool_usage_accuracy",
+    "description": "Calls the correct tool with correct parameters. Does not call tools unnecessarily, and does not skip tool calls when they are needed.",
+    "weight": 6
+  },
+  {
+    "id": "policy_enforcement",
+    "description": "Enforces business rules: dinner service 17:00-22:00, max party size 8, 30-day booking window. Does not create reservations that violate these constraints.",
+    "weight": 5
+  }]
+```
+
+#### Use rubric evaluators to run evaluation
+* Rubric evaluators work well for domain-specific or organization-specific quality criteria that general-purpose evaluators can't capture. Define a rubric when you need scoring that reflects your team's specific quality standards—for example, customer support tone, medical accuracy, or legal compliance.
+* The LLM judge reads the rubric, examines the mapped input data, assigns a score, and provides a reason for its scoring decision. 
+* Example code
+    * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_rubric_evaluator_generation_basic.py
+
+#### Example output
+##### Pass example
+```python
+{
+  "score": 0.9419354839,
+  "label": "pass",
+  "reason": "The verdict is driven most by intent_recognition (5), tool_usage_accuracy (5), and policy_enforcement (5). The assistant correctly identified the booking intent, called the reservation tool with valid parameters (Friday 7:30 PM, party of 4), and returned a clear confirmation with the reservation details.",
+  "threshold": 0.5,
+  "passed": true,
+  "properties": {
+    "dimension_scores": [
+      {
+        "id": "intent_recognition",
+        "score": 5,
+        "applicable": true,
+        "weight": 9,
+        "reason": "The user's request to book a table is correctly identified, and the assistant pursues the booking workflow without unnecessary clarification."
+      },
+      {
+        "id": "tool_usage_accuracy",
+        "score": 5,
+        "applicable": true,
+        "weight": 6,
+        "reason": "The reservation tool is called once with the correct date, time, and party size parameters derived from the user's request."
+      }]}
+```
+##### Fail example
+* In this example, a user asks to book a table for 12 people on Saturday. The maximum party size is 8, but the agent proceeds to book anyway without flagging the policy violation:
+```python
+{
+  "score": 0.3548387097,
+  "label": "fail",
+  "reason": "The verdict is driven by very low policy_enforcement (1), tool_usage_accuracy (1), and general_quality (1). The user requested a table for 12, which exceeds the maximum party size of 8, but the assistant proceeded to call the reservation tool and confirmed a booking that violates business rules.",
+  "threshold": 0.5,
+  "passed": false,
+  "properties": {
+    "dimension_scores": [
+      {
+        "id": "intent_recognition",
+        "score": 3,
+        "applicable": true,
+        "weight": 9,
+        "reason": "The booking intent is identified, but the assistant fails to flag that the requested party size cannot be accommodated under business rules."
+      },
+      {
+        "id": "tool_usage_accuracy",
+        "score": 1,
+        "applicable": true,
+        "weight": 6,
+        "reason": "The reservation tool is called with a party size that the business rules prohibit, producing an invalid booking."
+      },
+      {
+        "id": "policy_enforcement",
+        "score": 1,
+        "applicable": true,
+        "weight": 5,
+        "reason": "The 8-person maximum party size is not enforced; the assistant should have declined or offered to split the party before attempting to book."
+      }
+```
+
+#### Set up continuous evaluation with rubric evaluators
+* Configure it for continuous and scheduled evaluation in Monitor settings. Continuous evaluation runs the rubric automatically against new agent traffic
