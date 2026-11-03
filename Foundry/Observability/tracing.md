@@ -93,3 +93,28 @@ ___
 ## Convert agent traces into evaluation datasets
 * https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset?tabs=python
 * This article covers trace-based dataset generation.
+* Production traces are the most representative source of how your agent behaves with real users. This article shows you how to use data generation in Microsoft Foundry to turn the traces your agent already emits into a curated, versioned dataset you can evaluate against.
+* Set max_samples to use intelligent sampling to select a representative subset, omit it to process matching traces without sampling, or provide specific trace IDs.
+* Converting traces into a dataset closes the agent improvement loop: the production behavior you capture through tracing becomes the test set you use to measure and improve quality.
+* production traces reflect real user behavior
+* synthetic generation covers prelaunch scenarios and edge cases
+#### Intelligent sampling
+* When you set max_samples, the service doesn't just randomly sample from the selected window. It autoselects a representative subset by using intelligent sampling.
+* This process matters because evaluations are expensive and most raw traces add little signal. A representative set produces better signal at lower cost than evaluating everything
+* Intelligent sampling makes trace selection practical at production scale, so you get evaluation-ready datasets without writing custom filtering or deduplication code.
+* Intelligent sampling uses the same trace-selection algorithm across three experiences in Foundry:
+    * Creating a dataset from traces - covered in this article.
+    * Creating a trace-based evaluation - evaluate against existing traces with a representative sample from the selected time range.
+    * Generating a rubric evaluator from production traces - the same sampling algorithm selects traces used as input.
+* NOTE: Use a representative time window. A seven-day window usually captures enough variety. Narrow windows around a known incident are useful for building targeted regression sets.
+#### Generate an evaluation dataset from traces (SDK)
+* Drive your deployed agent with realistic traffic, and then use those conversations to build an evaluation dataset. Define a time window or explicit trace IDs, point at your agent, configure sampling and private-content redaction, choose how to write the output dataset, and submit the job.
+* They have code to do it but I'm not putting it here
+    * The job produces a versioned dataset registered in your project. When you set max_samples, the number of rows is capped by that value but might be lower if the window doesn't contain enough distinct, high-quality traces after intelligent sampling.
+#### Run an evaluation against the generated dataset
+* The generated dataset uses the standard query-response schema, so it works directly with the evaluation APIs.
+* Pass the dataset's name and version (or its id) to your evaluation run.
+* complete runnable example that generates an evaluation dataset from traces
+    * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/datasets/sample_dataset_generation_job_traces_for_evaluation.py
+#### Manage data generation jobs
+* Use project_client.datasets APIs to list, inspect, cancel, and delete data generation jobs.
