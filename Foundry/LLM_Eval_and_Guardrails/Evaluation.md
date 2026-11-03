@@ -299,3 +299,8 @@ ___
 
 #### Set up continuous evaluation with rubric evaluators
 * Configure it for continuous and scheduled evaluation in Monitor settings. Continuous evaluation runs the rubric automatically against new agent traffic
+
+___
+
+## Evaluation datasets in Microsoft Foundry
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluation-datasets
