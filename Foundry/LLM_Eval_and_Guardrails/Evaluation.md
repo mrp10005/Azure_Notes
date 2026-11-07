@@ -457,7 +457,11 @@ ___
 * Also shows code
 ##### 4. Generate a dataset from reference files (SDK)
 * For longer source material, upload a document as an Azure OpenAI file and reference it by ID alongside a prompt or agent source. This option works best when the agent's domain knowledge lives in a spec, knowledge-base export, or policy document, because the generated questions stay grounded in that content.
-
+#### Run an evaluation against the generated dataset
+* sample_synthetic_data_agent_evaluation.py
+    * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_synthetic_data_agent_evaluation.py
+* sample_synthetic_data_model_evaluation.py
+    * https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_synthetic_data_model_evaluation.py
 __
 
 ## End Evaluation Datasets
@@ -470,3 +474,31 @@ __
 * In this quickstart, you evaluate the hosted agent you deployed in Deploy your first hosted agent (https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd).
 * You provide a test dataset, choose evaluators, run an evaluation against the deployed agent, and review the scores.
 * Evaluation establishes a quality baseline for your agent and lets you set acceptance thresholds, such as a task adherence passing rate, before you release changes to users.
+#### 1. Confirm you deployed agent
+#### 2.Set up built-in evaluators
+1. Create a JSONL file to testqueies for your agent. Each line is a JSON object with a query field. Save it inside your agent's source folder
+```python
+{"query": "Write a haiku about deploying cloud applications."}
+```
+2. Create an eval.yaml. It points to your dataset and lists the built-in evaluators to apply.
+```python
+name: agent-eval
+agent:
+  name: <your-agent-name>
+  kind: hosted
+dataset:
+  local_uri: tests/queries.jsonl
+evaluators:
+  - builtin.intent_resolution
+  - builtin.task_adherence
+options:
+  eval_model: <your-chat-completion-deployment>
+max_samples: 15
+```
+#### 3. Run the evaluation
+* Run the suite against your deployed agent. The service sends each test query to the agent, captures the response, and scores it with your selected evaluators.
+* The command below reads eval.yaml, sends each query to your agent, scores the responses, and prints a summary when it finishes
+```python
+azd ai agent eval run --config eval.yaml
+```
+#### 4. Review the results
