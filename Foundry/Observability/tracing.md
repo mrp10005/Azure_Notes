@@ -92,16 +92,13 @@ ___
 
 ## Convert agent traces into evaluation datasets
 * https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset?tabs=python
-* This article covers trace-based dataset generation.
 * Production traces are the most representative source of how your agent behaves with real users. This article shows you how to use data generation in Microsoft Foundry to turn the traces your agent already emits into a curated, versioned dataset you can evaluate against.
-* Set max_samples to use intelligent sampling to select a representative subset, omit it to process matching traces without sampling, or provide specific trace IDs.
 * Converting traces into a dataset closes the agent improvement loop: the production behavior you capture through tracing becomes the test set you use to measure and improve quality.
-* production traces reflect real user behavior
-* synthetic generation covers prelaunch scenarios and edge cases
 #### Intelligent sampling
-* When you set max_samples, the service doesn't just randomly sample from the selected window. It autoselects a representative subset by using intelligent sampling.
-* This process matters because evaluations are expensive and most raw traces add little signal. A representative set produces better signal at lower cost than evaluating everything
-* Intelligent sampling makes trace selection practical at production scale, so you get evaluation-ready datasets without writing custom filtering or deduplication code.
+* When you set max_samples, it autoselects a representative subset by using intelligent sampling
+* Filters out uninteresting traces such as single-character messages
+* Selects a diverse, representative sample by using MinHash so the result covers the range of your agent's scenarios rather than overindexing on frequent, near-identical prompts.
+* Makes trace selection practical at production scale, so you get evaluation-ready datasets without writing custom filtering or deduplication code.
 * Intelligent sampling uses the same trace-selection algorithm across three experiences in Foundry:
     * Creating a dataset from traces - covered in this article.
     * Creating a trace-based evaluation - evaluate against existing traces with a representative sample from the selected time range.
