@@ -428,3 +428,20 @@ ___
 
 ##### Conversation simulation
 * Foundry uses a simulator to play the user's role and interact with the target agent. Conversation-level evaluators then score the simulated conversation, not the seed row.
+
+___
+
+## Generate a synthetic evaluation dataset
+### **I THINK THIS SHOULD BE AVOIDED BECAUSE IT'S MADE BY THE LLM**
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluation-dataset-synthetic?tabs=python
+* Synthetic generation and trace-based generation are complementary: synthetic datasets cover edge cases and prelaunch scenarios, while trace-based datasets reflect real production behavior.
+* The Microsoft Foundry data generation service synthesizes evaluation data from material you already have: an agent's instructions, an inline prompt, or a reference document you upload
+* You can evaluate simple Q&A datasets directly. Simulation seed datasets first drive a simulator that plays the user's role against the target agent. Conversation-level evaluators then score the generated conversations.
+* Three input source types are available. Start with an agent definition or prompt, and optionally add a reference file for grounding:
+    * Agent definition—seed generation from a deployed agent's instructions or prompt.
+    * Prompt—pass an inline text prompt that describes the domain or steers difficulty.
+    * Reference file—upload a document (for example, a policy, spec, or knowledge-base export) to ground generation from an agent or prompt.
+#### When to use synthetic generation
+* You're prelaunch and have no production traces yet.
+* Your agent has low traffic and a trace window doesn't yield enough distinct samples.
+#### Choose a source type
