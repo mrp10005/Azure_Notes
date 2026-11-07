@@ -1,5 +1,7 @@
 # Evaluation
 
+# Evaluation Datasets
+
 ## Evaluation in Microsoft Foundry
 * https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview
 * In Microsoft Foundry, you can evaluate existing outputs in a test dataset, generate responses from a model or agent by using test inputs, or evaluate production traces.
@@ -458,5 +460,7 @@ ___
 
 __
 
-## Convert agent traces into evaluation datasets
-* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset?tabs=python
+## End Evaluation Datasets
+__
+
+# Run Evaluations
