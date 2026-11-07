@@ -464,3 +464,9 @@ __
 __
 
 # Run Evaluations
+
+## Quickstart: Evaluate your hosted agent
+* https://learn.microsoft.com/en-us/azure/foundry/observability/quickstarts/quickstart-evaluate-hosted-agent?tabs=azd
+* In this quickstart, you evaluate the hosted agent you deployed in Deploy your first hosted agent (https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd).
+* You provide a test dataset, choose evaluators, run an evaluation against the deployed agent, and review the scores.
+* Evaluation establishes a quality baseline for your agent and lets you set acceptance thresholds, such as a task adherence passing rate, before you release changes to users.
