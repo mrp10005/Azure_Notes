@@ -306,3 +306,125 @@ ___
 * https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluation-datasets
 * An evaluation dataset is a reusable collection of test cases for measuring model or agent quality.
 * Create a dataset when you want a stable test set that you can rerun against different model, prompt, or agent versions. Reusable datasets work well for regression testing, CI/CD quality gates, and comparisons across evaluation runs.
+#### How Foundry uses evaluation data
+* **GOOD EXAMPLE**: Consider a user who can't sign in. The agent asks which error appears, the user says their password is rejected, and the agent recommends a password reset. Turn-level evaluation scores an individual agent response, such as the password-reset guidance, by using preceding messages as context. Conversation-level evaluation scores the complete interaction.
+
+___
+
+## Evaluation dataset schema in Microsoft Foundry
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluation-dataset-schema
+#### Standard columns
+##### Model and agent evaluation columns
+* messages:
+    * Required When: Using the messages format for a stored interaction or model or agent target input
+    * What it contains:
+        * For stored interactions, input and output messages. 
+        * For a model or agent target, input messages that Foundry sends to the target to generate a response.
+        * Messages can include system instructions, conversation history, typed text content, tool calls, and tool results.
+* query:
+    * Required when: Using the separate query and response format
+    * What it contains: The input and any interaction history, provided as a string or message array, used as context when scoring response.
+* response:
+    * Required when: Evaluating a stored response; not required for a model or agent target
+    * What it contains: The response being evaluated
+* ground_truth:
+    * Required when: An evaluator compares the output with a reference answer
+    * What it contains: The expected or reference response
+* Tool_definitions:
+    * Required when: An evaluator requires the schemas of tools available to the agent
+    * What it contains: Tool names, descriptions, and parameter schemas. This column is optional for most evaluations.
+* context
+    * Required when: A specific evaluator needs it
+    * What it contains: Supporting information used mainly with string query and response values when the needed context isn't already represented in messages.
+##### Conversation simulation columns
+* test_case_descriptions:
+    * What it contains: The user's situation, goal, constraints, and behavior that the simulator should act out.
+#### Messages format
+* The messages column is an array. Each message identifies a role and its content.
+* Ex: This example includes a stored agent response, so the final message has the assistant role.
+* For turn-level evaluation, earlier messages provide context for the response being scored.
+* For conversation-level evaluation, an evaluator scores the complete interaction.
+```python
+{
+  "messages": [
+    {"role": "system", "content": "You are an account support assistant."},
+    {"role": "user", "content": "I can't sign in to my account."},
+    {"role": "assistant", "content": "What error message do you see?"},
+    {"role": "user", "content": "It says my password is incorrect."},
+    {"role": "assistant", "content": "Use the password-reset link on the sign-in page. If the reset email doesn't arrive, check your spam folder or contact account support."}
+  ]
+}
+```
+#### Message structure
+* Tool-result messages also use tool_call_id to identify the corresponding tool call.
+| Role | Description |
+| --- | --- |
+| developer | Application instructions that take precedence over user messages. |
+| system | Agent instructions. |
+| user | User messages and requests. |
+| assistant | Agent responses, including tool calls. |
+| tool | Tool execution results. |
+
+##### Messages with tool calls
+```python
+{
+  "messages": [
+    {"role": "system", "content": "You are an account support assistant."},
+    {"role": "user", "content": "I can't sign in to my account."},
+    {"role": "assistant", "content": [{"type": "tool_call", "tool_call_id": "call_123", "name": "get_sign_in_guidance", "arguments": {"error": "incorrect password"}}]},
+    {"role": "tool", "tool_call_id": "call_123", "content": [{"type": "tool_result", "tool_result": {"recommended_action": "password reset"}}]},
+    {"role": "assistant", "content": [{"type": "text", "text": "Use the password-reset link on the sign-in page. If the reset email doesn't arrive, check your spam folder or contact account support."}]}
+  ]
+}
+```
+#### **THESE ARE IMPORTANT** Evaluator-specific columns
+##### Ground truth
+* String containing the expected or reference answer. Include it when an evaluator compares the model or agent output with a known answer.
+```python
+{
+  "messages": [
+    {"role": "user", "content": "I can't sign in to my account."},
+    {"role": "assistant", "content": "Use the password-reset link on the sign-in page."}
+  ],
+  "ground_truth": "Direct the user to reset their password from the sign-in page."
+}
+```
+
+##### Tool definitions
+* Describes the tools available to the agent
+```python
+{
+  "messages": [
+    {"role": "user", "content": "I can't sign in to my account."},
+    {"role": "assistant", "content": [{"type": "tool_call", "tool_call_id": "call_123", "name": "get_sign_in_guidance", "arguments": {"error": "incorrect password"}}]},
+    {"role": "tool", "tool_call_id": "call_123", "content": [{"type": "tool_result", "tool_result": {"recommended_action": "password reset"}}]},
+    {"role": "assistant", "content": "Use the password-reset link on the sign-in page."}
+  ],
+  "tool_definitions": [
+    {
+      "name": "get_sign_in_guidance",
+      "description": "Get troubleshooting guidance for a sign-in error.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "error": {"type": "string"}
+        },
+        "required": ["error"]
+      }
+    }
+  ]
+}
+```
+
+##### Context
+* Ex: groundedness evaluator can use context as the source material that should support the response
+```python
+{
+  "query": "How can I reset my password?",
+  "response": "Use the password-reset link on the sign-in page.",
+  "context": "Users can reset their password from the sign-in page."
+}
+```
+
+##### Conversation simulation
+* Foundry uses a simulator to play the user's role and interact with the target agent. Conversation-level evaluators then score the simulated conversation, not the seed row.
