@@ -304,3 +304,5 @@ ___
 
 ## Evaluation datasets in Microsoft Foundry
 * https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluation-datasets
+* An evaluation dataset is a reusable collection of test cases for measuring model or agent quality.
+* Create a dataset when you want a stable test set that you can rerun against different model, prompt, or agent versions. Reusable datasets work well for regression testing, CI/CD quality gates, and comparisons across evaluation runs.
