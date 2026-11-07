@@ -445,3 +445,18 @@ ___
 * You're prelaunch and have no production traces yet.
 * Your agent has low traffic and a trace window doesn't yield enough distinct samples.
 #### Choose a source type
+##### 1. Generate a dataset from the portal
+* gives step by step instructions
+##### 2. Generate a dataset from an agent definition (sdk)
+* Shows code
+* The job produces a versioned dataset with single-turn query and ground_truth fields. Preview it on the Data tab in the portal to spot-check the generated rows before evaluating.
+##### 3. Generate a dataset from a prompt (SDK)
+* If you don't have a deployed agent yet, or if you want to generate data from a self-contained snippet of source material, pass the text as a PromptDataGenerationJobSource. This approach is useful for policy documents, FAQ content, or short specs.
+* Also shows code
+##### 4. Generate a dataset from reference files (SDK)
+* For longer source material, upload a document as an Azure OpenAI file and reference it by ID alongside a prompt or agent source. This option works best when the agent's domain knowledge lives in a spec, knowledge-base export, or policy document, because the generated questions stay grounded in that content.
+
+__
+
+## Convert agent traces into evaluation datasets
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset?tabs=python
