@@ -745,3 +745,25 @@ ___
 
 ### Evaluate existing datasets with Microsoft Foundry SDK
 * https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-targets?tabs=python
+* Send test queries to deployed models, prompt agents, or hosted agents and evaluate the responses generated **at run time**.
+#### Evaluate a model target
+* Send queries to a deployed model at runtime. Evaluate the responses by using the azure_ai_target_completions data source type with an azure_ai_model target. Your input data contains queries. The model generates responses, which you then evaluate.
+##### 1. Define the message template and target
+* The input_messages template controls how queries are sent to the model. Use {{item.query}} to reference fields from your input data.
+##### 2. Set up evaluators and data mappings
+* Use {{item.field}} in data_mapping to reference input data and {{sample.output_text}} to reference the model's generated response. Include the inputs required by each evaluator.
+##### 3. Create evaluation and run
+##### runnable example, sample_model_evaluation.py
+* https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_model_evaluation.py
+#### Evaluate an **agent** target
+* Send queries to a Foundry agent at runtime and evaluate the responses by using the azure_ai_target_completions data source type with an azure_ai_agent target. 
+##### 1. Define the message template and target
+* The input_messages template controls how queries are sent to the agent. Use {{item.query}} to reference fields from your input data
+##### 2. Set up evaluators and data mappings
+* When the agent generates responses at runtime, use {{sample.*}} variables in data_mapping to reference the agent's output
+##### 3. Create evaluation and run
+
+___
+
+### Evaluate individual interactions from deployed models and agents with Microsoft Foundry SDK
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-deployed-interactions?tabs=response-id-python%2Cpython
