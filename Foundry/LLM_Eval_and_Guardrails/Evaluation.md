@@ -505,6 +505,136 @@ azd ai agent eval run --config eval.yaml
 
 ___
 
+## Evaluate your AI agents **THIS IS GOOD** 
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent?tabs=python
+* By running evaluations during development, you establish a baseline for your agent's performance and can set acceptance thresholds, such as an 85% task adherence passing rate, before releasing it to users.
+* In this article, you learn how to run an agent-targeted evaluation against a Foundry agent or hosted agent. You use a rubric evaluator generated from your agent's context as the primary measure, and layer in built-in evaluators for content safety and other risks.
+#### Prerequisites
+##### Set up the client
+* Install the Foundry SDK and set up authentication
+##### 1. Choose evaluators
+* Evaluators score your agent's responses. The recommended primary measure for agent evaluation is a rubric evaluator—a set of weighted scoring dimensions that an LLM judge applies to every response, so you can express the exact criteria that matter (for example, policy enforcement, tool usage accuracy, or communication clarity) and score consistently at scale.
+    * Agent evaluators — Evaluate how effectively agents handle tasks, tools, and user intent.
+    * Quality evaluators — Measure the overall quality of generated responses.
+    * Text similarity evaluators — Compare generated text against reference answers using NLP metrics.
+    * Safety evaluators — Identify potential content and security risks in generated output.
+    * Custom evaluators — Build your own evaluators when the rubric and built-ins don't cover your criteria.
+* Example: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_rubric_evaluator_generation_all_sources.py
+* To hand-auuthor a rubric instead: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_rubric_evaluator_manual.py
+##### 2. Create a test dataset
+* Ex below. And upload this file as a dataset in your project.
+```python
+{"query": "What's the weather in Seattle?"}
+{"query": "Book a flight to Paris"}
+{"query": "Tell me a joke"}
+```
+##### 3. Run an evaluation
+* When you run an evaluation, the service sends each test query to your agent, captures the response, and applies your selected evaluators to score the results.
+1. configure your testing criteria. Reference the generated rubric evaluator by name. Each entry uses data_mapping to point at fields in the test data and agent response, and initialization_parameters to pass evaluator settings
+
+```python
+from azure.ai.projects.models import TestingCriterionAzureAIEvaluator
+
+testing_criteria = [
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="Agent Quality",
+        evaluator_name=rubric_evaluator.name,
+        initialization_parameters={"deployment_name": model_deployment},
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{sample.output_items}}",
+        },
+    ),
+]
+```
+```python
+testing_criteria.append(
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="Violence",
+        evaluator_name="builtin.violence",
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{sample.output_text}}",
+        },
+    )
+)
+
+testing_criteria.append(
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="Coherence",
+        evaluator_name="builtin.coherence",
+        initialization_parameters={"deployment_name": model_deployment},
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{sample.output_text}}",
+        },
+    )
+)
+```
+
+2. Create the evaluation
+    * An evaluation defines the test data schema and testing criteria
+    * All runs under the same evaluation conform to the same schema and produce the same set of metrics. This consistency is important for comparing results across runs.
+```python
+from openai.types.eval_create_params import DataSourceConfigCustom
+
+data_source_config = DataSourceConfigCustom(
+    type="custom",
+    item_schema={
+        "type": "object",
+        "properties": {"query": {"type": "string"}},
+        "required": ["query"],
+    },
+    include_sample_schema=True,
+)
+
+evaluation = client.evals.create(
+    name="Agent Quality Evaluation",
+    data_source_config=data_source_config,
+    testing_criteria=testing_criteria,
+)
+```
+
+3. Create a run that sends your test quries to the agent and applies the evaluators
+```python
+eval_run = client.evals.runs.create(
+    eval_id=evaluation.id,
+    name="Agent Evaluation Run",
+    data_source={
+        "type": "azure_ai_target_completions",
+        "source": {
+            "type": "file_id",
+            "id": dataset.id,
+        },
+        "input_messages": {
+            "type": "template",
+            "template": [{"type": "message", "role": "user", "content": {"type": "input_text", "text": "{{item.query}}"}}],
+        },
+        "target": {
+            "type": "azure_ai_agent",
+            "name": AGENT_NAME,
+            "version": "1",  # Optional; omit to use latest version
+        },
+    },
+)
+
+print(f"Evaluation run started: {eval_run.id}")
+```
+
+##### 4. Interpret results
+
+![evaluation_interpret_results](../images/evaluation_interpret_results.png "evaluation_interpret_results")
+
+##### 5. Aggregated results
+* At the run level, you can see aggregated data, including pass and fail counts, token usage per model, and results per evaluator
+
+##### 6. Row Level Output
+* Each evaluation run returns output items per row in your test dataset, providing detailed visibility into your agent's performance. Output items include the original query, agent response, individual evaluator results with scores and reasoning, and token usage
+___
+
 ## Optimize a Hosted Agent
 ## Quickstart: Optimize a hosted agent (I chose the Python SDK)
 * https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent?pivots=azd
@@ -531,5 +661,3 @@ azd deploy
 
 __
 
-## Quickstart: Trace your hosted agent
-* https://learn.microsoft.com/en-us/azure/foundry/observability/quickstarts/quickstart-tracing-hosted-agent?tabs=azd
