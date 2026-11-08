@@ -502,3 +502,34 @@ max_samples: 15
 azd ai agent eval run --config eval.yaml
 ```
 #### 4. Review the results
+
+___
+
+## Optimize a Hosted Agent
+## Quickstart: Optimize a hosted agent (I chose the Python SDK)
+* https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent?pivots=azd
+* In this quickstart, you deploy the optimization sample agent, run the agent optimizer to improve its instructions, deploy the winning candidate, and verify the result with an independent evaluation.
+#### 1. Create the .env file
+#### 2.Run the optimization job
+* This is a bunch of python code. I'm not going to list it.
+* It's a Python script uses the Azure AI Projects SDK to optimize a hosted agent (azure-ai-agentserver-optimization)
+* Core Workflow
+1. Setup & Configuration: Loads environment variables (project endpoint, agent name, dataset, and evaluator) and optional baseline configs (instructions, tools, skills) from a local .agent_configs folder.
+2. Job Creation: Initializes and starts an optimization job (or resumes an existing one via OPTIMIZATION_JOB_ID) using specified models like gpt-5 for optimization and gpt-4o for evaluation.
+3. Polling & Completion: Polls the job status at regular intervals until it reaches a terminal state (SUCCEEDED, FAILED, or CANCELLED).
+4. Results & Listing: Prints out a summary comparing baseline vs. best candidate scores and lists all resulting optimization candidates with their scores and metrics.
+* Run the script. The optimization job metadata stays in the returned job object and in the Foundry service response, including the baseline candidate, best candidate, and scored candidate list.
+```python
+python optimize_hosted_agent.py
+```
+#### 3. Apply the winning candiate
+* If you're also working from the local azd project used in the CLI flow above, apply the winning candidate by using the candidate_id returned by the Python script:
+```python
+azd ai agent optimize apply --candidate <candidate-id>
+azd deploy
+```
+
+__
+
+## Quickstart: Trace your hosted agent
+* https://learn.microsoft.com/en-us/azure/foundry/observability/quickstarts/quickstart-tracing-hosted-agent?tabs=azd
