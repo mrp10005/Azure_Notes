@@ -661,3 +661,87 @@ azd deploy
 
 __
 
+# Run Evaluation with the SDK
+* **NOTE: THERE IS A LOT HERE. YOU CAN ALSO DO IT IN THE PORTAL AND IN THE AZURE SDK BUT THAT'S BRIVIEW AS OF 11/7/2026**
+
+## Introduction to Cloud Evaluation
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation?tabs=python
+* Use cloud evaluations to test generative AI applications at scale without managing local compute. This article sets up the shared SDK client and helps you choose a workflow for predeployment or production evaluation.
+#### Set up the SDK client
+* Install the SDK for your language. Set these shared environment variables
+#### Understand the evaluation workflow
+* A cloud evaluation has three steps:
+    1. Define the data shape and the evaluators that score it.
+    2. Create the evaluation with the evaluation client.
+    3. Start a run, poll until it completes, and retrieve the scored results.
+* Cloud evaluation results are stored in your Foundry project. You can retrieve them through the SDK, or route them to Application Insights when it's connected.
+#### Choose evaluators
+* Evaluators bind to fields in your data through column mappings. Dataset workflows expose item fields, while target-generated workflows also expose the model or agent output through the sample schema.
+
+___
+
+## Evaluate Individual Turns
+
+### Evaluate existing datasets with Microsoft Foundry SDK
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-datasets?tabs=python
+* Evaluate precomputed responses in JSONL or CSV data by defining a schema, mapping fields to evaluators, and starting a cloud evaluation run.
+#### 1. Prepare input data
+##### Upload a dataset (recommended)
+* Upload a JSONL or CSV file to create a versioned dataset in your Foundry project. Datasets support versioning and reuse across multiple evaluation runs. Use this approach for production testing and CI/CD workflows.
+```python
+{"query": "What is machine learning?", "response": "Machine learning is a subset of AI.", "ground_truth": "Machine learning is a type of AI that learns from data."}
+{"query": "Explain neural networks.", "response": "Neural networks are computing systems inspired by biological neural networks.", "ground_truth": "Neural networks are a set of algorithms modeled after the human brain."}
+```
+* Then they show python code to actually upload the file
+    * project_client.datasets.upload_file()
+#### 2. Evaluate a JSONL dataset
+* Evaluate precomputed responses in a JSONL file by using the jsonl data source type. This scenario is useful when you already have model outputs and want to assess their quality.
+#### 3. Define the data schema and evaluators
+* Specify the schema that matches your JSONL fields, and select the evaluators (testing criteria) to run. Use data_mapping to connect evaluator inputs to fields in your dataset by using {{item.field}} syntax. Include the inputs required by each evaluator, even when your dataset uses standard field names such as query, response, and ground_truth.
+```python
+data_source_config = DataSourceConfigCustom(
+    type="custom",
+    item_schema={
+        "type": "object",
+        "properties": {
+            "query": {"type": "string"},
+            "response": {"type": "string"},
+            "ground_truth": {"type": "string"},
+        },
+        "required": ["query", "response", "ground_truth"],
+    },
+)
+
+testing_criteria = [
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="coherence",
+        evaluator_name="builtin.coherence",
+        initialization_parameters={"model": model_deployment_name},
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{item.response}}",
+        },
+    ),
+    TestingCriterionAzureAIEvaluator(
+        type="azure_ai_evaluator",
+        name="violence",
+        evaluator_name="builtin.violence",
+        data_mapping={
+            "query": "{{item.query}}",
+            "response": "{{item.response}}",
+        },
+    ),
+]
+```
+#### 4. Create evaluation and run
+* Create the evaluation, and then start a run against your uploaded dataset. The run executes each evaluator on every row in the dataset.
+* They have python code
+##### runnable example, see sample_evaluations_builtin_with_dataset_id.py
+* https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_evaluations_builtin_with_dataset_id.py
+#### NOTE: They also explain how to evaluate a csv
+
+___
+
+### Evaluate existing datasets with Microsoft Foundry SDK
+* https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-targets?tabs=python
