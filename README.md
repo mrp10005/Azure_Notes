@@ -5,6 +5,14 @@
     * azure_search_openai_demo_rag/rag_eval.ipynb
     * azure_search_openai_demo_rag/rag_process_evaluator.md
 
+# 12/3/2026:
+* During my prep for my coding interview at Oliver Wyman, that I failed, Gemini asked me a question about how to ensure someone doesn't access a document they don't have access to. Its answer may be true but was a lot, so here's another answer with a cited source from someone at MSFT:
+* https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/announcing-enterprise-grade-microsoft-entra-based-document-level-security-in-azu/4418584
+    * 5/20/2026
+    * Azure AI Search now natively supports ACL and RBAC container metadata for Microsoft Entra-based systems, enabling developers to push permissions via SDKs or REST API. Permission metadata is stored alongside text and vector data within the inde
+    * At query time, Azure AI Search validates the caller’s Microsoft Entra token and applies ACLs and RBAC roles to automatically trim the result set. This helps ensure users only access authorized documents without requiring developers to write custom filter logic or manage nested group expansions.
+* https://learn.microsoft.com/en-us/azure/developer/python/get-started-app-chat-document-security-trim?tabs=github-codespaces
+    * Detailed but I only read the top up to "Enterprise: Required account + document filter"
 # Overview for 10/30/2026 Interviews
 # NOTE VERY KEY TO UNDERSTAND
 
